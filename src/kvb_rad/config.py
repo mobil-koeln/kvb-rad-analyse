@@ -29,7 +29,7 @@ RELOCATION_GRID_DEG = 0.002  # ~200 m
 # Räder, die so lange nicht mehr im Feed waren, fallen aus dem Zustand.
 FORGET_AFTER_DAYS = 60
 
-KOELN_ROT = "#E2001A"
+ROT = "#E2001A"
 GRAU = "#6B6B6B"
 
 

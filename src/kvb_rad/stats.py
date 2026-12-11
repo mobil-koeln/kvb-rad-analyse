@@ -52,6 +52,44 @@ def load_moves() -> pd.DataFrame:
     return m
 
 
+def add_ride_time(moves: pd.DataFrame, snaps: pd.DataFrame) -> pd.DataFrame:
+    """Schätzt die Fahrzeit jeder Bewegung in Stunden (Spalte 'h') und daraus 'kmh'.
+
+    Gemessen ist nur das Fenster W = t_end - t_start. Die Ausleihe lag irgendwo zwischen t_start und
+    dem nächsten Abruf, die Rückgabe zwischen dem vorigen Abruf und t_end. Beide Zeitpunkte werden in
+    die Mitte ihres Intervalls gelegt. Liegt alles in einem einzigen Intervall, ergäbe das 0; dann gilt
+    W/3, der Erwartungswert für Start und Ende gleichverteilt im selben Intervall.
+    """
+    m = moves.copy()
+    if m.empty:
+        m["h"] = pd.Series(dtype=float)
+        m["kmh"] = pd.Series(dtype=float)
+        return m
+    ts = m["start"].dt.tz_convert("UTC").dt.as_unit("ns").astype("int64").to_numpy()
+    te = m["end"].dt.tz_convert("UTC").dt.as_unit("ns").astype("int64").to_numpy()
+    polls = np.sort(snaps["time"].dt.tz_convert("UTC").dt.as_unit("ns").astype("int64").to_numpy()) if not snaps.empty else np.array([], dtype="int64")
+    if len(polls):
+        i = np.searchsorted(polls, ts, side="right")
+        nxt = np.where(i < len(polls), polls[np.minimum(i, len(polls) - 1)], te)
+        nxt = np.minimum(nxt, te)
+        j = np.searchsorted(polls, te, side="left") - 1
+        prv = np.where(j >= 0, polls[np.maximum(j, 0)], ts)
+        prv = np.maximum(prv, ts)
+    else:
+        nxt, prv = te, ts
+    est = (prv + te) / 2 - (ts + nxt) / 2
+    ride_ns = np.maximum(est, (te - ts) / 3)
+    m["h"] = ride_ns / 3.6e12
+    m["kmh"] = m["km"] / m["h"].where(m["h"] > 0)
+    return m
+
+
+def speed(t: pd.DataFrame) -> float:
+    """Ø Geschwindigkeit = Summe der Strecken / Summe der Fahrzeiten (robust gegen kurze Ausreißer)."""
+    h = t["h"].sum() if "h" in t else 0
+    return float(t["km"].sum() / h) if h > 0 else float("nan")
+
+
 def trips(moves: pd.DataFrame) -> pd.DataFrame:
     return moves[moves["kind"] == "trip"]
 
@@ -82,6 +120,7 @@ def hourly(t: pd.DataFrame, snaps: pd.DataFrame, now: datetime, ref_days: int = 
     out = pd.DataFrame(index=hours)
     out["heute_fahrten"] = today.groupby(today["start"].dt.hour).size().reindex(hours, fill_value=0)
     out["heute_km"] = today.groupby(today["start"].dt.hour)["km"].mean().reindex(hours)
+    out["heute_kmh"] = today.groupby(today["start"].dt.hour).apply(speed, include_groups=False).reindex(hours) if len(today) else np.nan
     # Durchschnitt nur über Tage, an denen in dieser Stunde tatsächlich gemessen wurde.
     s = snaps[(snaps["time"] < day) & (snaps["time"] >= day - pd.Timedelta(days=ref_days))]
     hd = pd.DataFrame({"h": s["time"].dt.hour, "d": s["time"].dt.date}).drop_duplicates()
@@ -89,6 +128,7 @@ def hourly(t: pd.DataFrame, snaps: pd.DataFrame, now: datetime, ref_days: int = 
     counts = ref.groupby(ref["start"].dt.hour).size().reindex(hours, fill_value=0)
     out["schnitt_fahrten"] = (counts / covered.replace(0, np.nan))
     out["schnitt_km"] = ref.groupby(ref["start"].dt.hour)["km"].mean().reindex(hours)
+    out["schnitt_kmh"] = ref.groupby(ref["start"].dt.hour).apply(speed, include_groups=False).reindex(hours) if len(ref) else np.nan
     out["ref_tage"] = int(covered.max()) if len(covered) else 0
     return out
 
@@ -160,6 +200,7 @@ def daily(t: pd.DataFrame, moves: pd.DataFrame, snaps: pd.DataFrame) -> pd.DataF
 def headline(t: pd.DataFrame, moves: pd.DataFrame, snaps: pd.DataFrame, now: datetime) -> dict:
     p = periods(now)[0]
     today = in_period(t, p)
+    week = t[t["start"] >= p.start - pd.Timedelta(days=6)]
     last = snaps.iloc[-1] if not snaps.empty else None
     return {
         "raeder_sichtbar": int(last["bikes_visible"]) if last is not None else 0,
@@ -171,6 +212,9 @@ def headline(t: pd.DataFrame, moves: pd.DataFrame, snaps: pd.DataFrame, now: dat
         "km_heute": float(today["km"].sum()),
         "km_schnitt_heute": float(today["km"].mean()) if len(today) else float("nan"),
         "raeder_bewegt_heute": int(today["bike"].nunique()),
+        "kmh_heute": speed(today),
+        "kmh_7tage": speed(week),
+        "min_median_heute": float(today["h"].median() * 60) if len(today) else float("nan"),
         "fahrten_gesamt": len(t),
         "km_gesamt": float(t["km"].sum()),
         "seit": snaps["time"].min() if not snaps.empty else None,

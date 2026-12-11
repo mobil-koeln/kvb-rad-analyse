@@ -68,4 +68,4 @@ Neu laden mit `make geo`.
 
 ### `data/state/meta.json`
 
-`last_run` (letzter Abruf), `last_stadtteile_hour` und `last_published` (letzter Tagesbericht).
+`last_run` (letzter Abruf) und `last_stadtteile_hour` (letzte stündliche Stadtteil-Zählung).

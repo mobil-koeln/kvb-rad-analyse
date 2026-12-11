@@ -30,6 +30,20 @@ Eine Bewegung gilt als **Umsetzung** (`relocation`), wenn mindestens eins zutrif
 Die Geschwindigkeit ist eine Untergrenze, denn die gemessene Dauer ist länger als die Fahrt. Alles
 andere zählt als **Fahrt** (`trip`). Die Statistiken in der README verwenden nur Fahrten.
 
+## Fahrzeit und Geschwindigkeit
+
+Gemessen ist nur das Fenster `W = t_end − t_start`. Die Ausleihe lag irgendwo zwischen `t_start` und dem
+nächsten Abruf, die Rückgabe zwischen dem vorigen Abruf und `t_end`. Die Schätzung legt beide in die Mitte
+ihres Intervalls; bei gleichmäßigen Abständen Δ ist das `W − Δ`. Liegen Ausleihe und Rückgabe im selben
+Intervall (`W = Δ`), ergäbe das null. Dann gilt `W / 3`, der Erwartungswert für zwei gleichverteilte
+Zeitpunkte im selben Intervall. Insgesamt: `Fahrzeit = max(Mitte-zu-Mitte, W / 3)`.
+
+Die **Ø Geschwindigkeit** ist `Σ Strecke / Σ Fahrzeit` über alle Fahrten eines Zeitraums, nicht der
+Mittelwert der Einzelgeschwindigkeiten. Einzelne sehr kurze Fahrten mit grob geschätzter Zeit verzerren sie so
+kaum. Sie beruht auf der Luftlinie und liegt deshalb unter der echten Fahrgeschwindigkeit. Für die Zuordnung
+zu Fahrt oder Umsetzung (25 km/h) zählt dagegen das volle Fenster `W`, damit keine schnelle Fahrt
+fälschlich als Umsetzung gilt.
+
 ## Grenzen
 
 * **Luftlinie:** Die echte Strecke ist länger, oft um 20 bis 40 Prozent.
@@ -43,7 +57,7 @@ andere zählt als **Fahrt** (`trip`). Die Statistiken in der README verwenden nu
 
 ## Grafiken
 
-* Karten: Stadtteile bzw. Waben eingefärbt von Weiß (keine Räder) bis Kölner Rot (`#E2001A`, die meisten).
+* Karten: Stadtteile bzw. Waben eingefärbt von Weiß (keine Räder) bis Rot (`#E2001A`, die meisten).
   Die Dichtekarte nutzt eine Wurzelskala, damit neben der Innenstadt auch die Außenbezirke unterscheidbar bleiben.
-* Die Karten sind PNG mit reduzierter Farbpalette, die Diagramme SVG. So wächst das Repository durch die
-  täglichen Commits nur langsam.
+* Alle Grafiken sind SVG ohne Zeitstempel. Die Geometrie bleibt von Lauf zu Lauf gleich, es ändern sich
+  nur Farben und Zahlen. Git speichert deshalb bei den Commits alle zehn Minuten nur kleine Deltas.

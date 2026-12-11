@@ -30,6 +30,8 @@ def when(ts) -> str:
 
 
 def hours_text(h: float) -> str:
+    if h < 1:
+        return f"{de(h * 60)} min"
     if h < 48:
         return f"{de(h)} Std."
     return f"{de(h / 24, 1)} Tage"
@@ -64,9 +66,9 @@ def build(now: datetime | None = None) -> None:
     if now.tzinfo is None:
         now = now.replace(tzinfo=TZ)
     img = images_dir()
-    moves = stats.load_moves()
-    t = stats.trips(moves)
     snaps = stats.snapshots()
+    moves = stats.add_ride_time(stats.load_moves(), snaps)
+    t = stats.trips(moves)
     vis = stats.visible_state()
     h = stats.headline(t, moves, snaps, now)
     pers = stats.periods(now)
@@ -96,6 +98,9 @@ def build(now: datetime | None = None) -> None:
                 ("Bewegte Räder heute", de(h["raeder_bewegt_heute"])),
                 ("Gefahrene Strecke heute (Luftlinie)", f"{de(h['km_heute'], 1)} km"),
                 ("Ø Strecke je Fahrt heute (Luftlinie)", f"{de(h['km_schnitt_heute'] * 1000)} m" if h["fahrten_heute"] else "–"),
+                ("Typische Fahrzeit heute (Median, geschätzt)", f"{de(h['min_median_heute'])} min" if h["fahrten_heute"] else "–"),
+                ("Ø Geschwindigkeit heute (Luftlinie)", f"{de(h['kmh_heute'], 1)} km/h"),
+                ("Ø Geschwindigkeit letzte 7 Tage (Luftlinie)", f"{de(h['kmh_7tage'], 1)} km/h"),
                 (f"Fahrten seit Beginn ({seit})", de(h["fahrten_gesamt"])),
                 ("Abrufe des Live-Feeds", de(h["abrufe"])),
             ]
@@ -129,13 +134,13 @@ def build(now: datetime | None = None) -> None:
     st = stats.stadtteil_table(vis)
     stand = when(h["letzter_abruf"])
     charts.choropleth(
-        st.set_index("nummer")["raeder"], img / "karte-stadtteile.png",
-        "KVB-Räder je Stadtteil", f"Abgestellte Räder, Stand {stand} · Weiß = keine, Kölner Rot = die meisten",
+        st.set_index("nummer")["raeder"], img / "karte-stadtteile.svg",
+        "KVB-Räder je Stadtteil", f"Abgestellte Räder, Stand {stand} · Weiß = keine, Rot = die meisten",
         "Räder im Stadtteil",
     )
     charts.density(
-        vis["lat"].astype(float), vis["lng"].astype(float), img / "karte-dichte.png",
-        "Wo die KVB-Räder stehen", f"Dichte der abgestellten Räder, Stand {stand} · Weiß = keine, Kölner Rot = die meisten",
+        vis["lat"].astype(float), vis["lng"].astype(float), img / "karte-dichte.svg",
+        "Wo die KVB-Räder stehen", f"Dichte der abgestellten Räder, Stand {stand} · Weiß = keine, Rot = die meisten",
     )
     top_st = st.sort_values("raeder", ascending=False).head(15)
     top_st = top_st.assign(
@@ -170,6 +175,11 @@ def build(now: datetime | None = None) -> None:
         "Ø Strecke je Fahrt nach Stunde", f"Luftlinie zwischen Start- und Zielort in Metern, {pers[0].label}",
         "Meter", "heute", avg_label,
     )
+    charts.hourly_bars(
+        hr["heute_kmh"], hr["schnitt_kmh"], img / "geschwindigkeit-pro-stunde.svg",
+        "Ø Geschwindigkeit nach Stunde", f"Luftlinie geteilt durch geschätzte Fahrzeit in km/h, {pers[0].label}",
+        "km/h", "heute", avg_label,
+    )
     ht = pd.DataFrame(
         {
             "stunde": [f"{i:02d}–{i + 1:02d} Uhr" for i in range(24)],
@@ -177,16 +187,21 @@ def build(now: datetime | None = None) -> None:
             "fs": hr["schnitt_fahrten"].map(lambda v: de(v, 1)).to_numpy(),
             "m": (hr["heute_km"] * 1000).map(de).to_numpy(),
             "ms": (hr["schnitt_km"] * 1000).map(de).to_numpy(),
+            "v": hr["heute_kmh"].map(lambda v: de(v, 1)).to_numpy(),
+            "vs": hr["schnitt_kmh"].map(lambda v: de(v, 1)).to_numpy(),
         }
     )
     peak = int(hr["heute_fahrten"].idxmax()) if hr["heute_fahrten"].sum() else None
     peak_txt = f"Meiste Fahrten heute: **{peak:02d}–{peak + 1:02d} Uhr** ({de(hr['heute_fahrten'].max())} Fahrten). " if peak is not None else ""
     all_mean = t[t["start"] >= day0]["km"].mean()
     blocks["stunden"] = (
-        f"{peak_txt}Ø Strecke heute: **{de(all_mean * 1000) if not np.isnan(all_mean) else '–'} m** Luftlinie.\n\n"
-        "<details>\n<summary>Tabelle: Fahrten und Ø Strecke je Stunde</summary>\n\n"
-        + table(ht, ["Stunde", "Fahrten heute", avg_label, "Ø m heute", "Ø m " + avg_label.removeprefix("Ø ")],
-                ["l", "r", "r", "r", "r"])
+        f"{peak_txt}Ø Strecke heute: **{de(all_mean * 1000) if not np.isnan(all_mean) else '–'} m** Luftlinie, "
+        f"Ø Geschwindigkeit: **{de(h['kmh_heute'], 1)} km/h**.\n\n"
+        "<details>\n<summary>Tabelle: Fahrten, Ø Strecke und Ø Geschwindigkeit je Stunde</summary>\n\n"
+        + (f"„Vortage“ = Durchschnitt der letzten {ref_days} Tage.\n\n" if ref_days else "Noch keine Vortage erfasst.\n\n")
+        + table(ht, ["Stunde", "Fahrten heute", "Fahrten Vortage", "Ø Meter heute", "Ø Meter Vortage",
+                     "Ø km/h heute", "Ø km/h Vortage"],
+                ["l", "r", "r", "r", "r", "r", "r"])
         + "\n\n</details>"
     )
 
@@ -194,8 +209,8 @@ def build(now: datetime | None = None) -> None:
     since30 = day0 - pd.Timedelta(days=29)
     starts = stats.starts_per_stadtteil(t, since30)
     charts.choropleth(
-        starts, img / "karte-fahrten.png", "Wo Fahrten beginnen",
-        "Begonnene Fahrten je Stadtteil, letzte 30 Tage · Weiß = keine, Kölner Rot = die meisten",
+        starts, img / "karte-fahrten.svg", "Wo Fahrten beginnen",
+        "Begonnene Fahrten je Stadtteil, letzte 30 Tage · Weiß = keine, Rot = die meisten",
         "Begonnene Fahrten",
     )
     con = stats.connections(t, since30)

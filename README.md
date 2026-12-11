@@ -1,16 +1,16 @@
 # KVB-Rad Analyse · Köln
 
 <!-- generated:lastrun -->
-<p align="center"><img src="https://img.shields.io/badge/Stand-11.%20Dezember%202026%2C%2019%3A51%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 11. Dezember 2026, 19:51 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.339-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.339"> <img src="https://img.shields.io/badge/Fahrten%20heute-1-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 1"></p>
+<p align="center"><img src="https://img.shields.io/badge/Stand-11.%20Dezember%202026%2C%2019%3A56%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 11. Dezember 2026, 19:56 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.367-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.367"> <img src="https://img.shields.io/badge/Fahrten%20heute-17-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 17"></p>
 <!-- /generated:lastrun -->
 
 Ein offenes Datenprodukt zu den **KVB-Rädern in Köln**. Alle zehn Minuten liest eine Pipeline den
-Live-Feed von nextbike und schreibt mit, **wo jedes Rad steht** und **wann es sich bewegt hat**.
-Einmal am Tag landen die neuen Daten im Repository, und diese Seite wird neu erzeugt.
+Live-Feed von nextbike, schreibt mit, **wo jedes Rad steht** und **wann es sich bewegt hat**, und erzeugt
+diese Seite neu.
 
 * **Wer fährt am meisten:** die meistgefahrenen Räder heute, diese Woche, diesen Monat und dieses Jahr.
-* **Wo die Räder stehen:** je Stadtteil und Stadtbezirk, als Karte von Weiß (keine) bis Kölner Rot (die meisten).
-* **Wann gefahren wird:** Fahrten pro Stunde und die Ø Strecke einer Fahrt je Stunde.
+* **Wo die Räder stehen:** je Stadtteil und Stadtbezirk, als Karte von Weiß (keine) bis Rot (die meisten).
+* **Wann gefahren wird:** Fahrten pro Stunde, Ø Strecke und Ø Geschwindigkeit je Stunde.
 * **Offene Historie:** alle Positionswechsel als CSV in [`data/`](data), frei weiterverwendbar.
 
 ## Auf einen Blick
@@ -18,16 +18,19 @@ Einmal am Tag landen die neuen Daten im Repository, und diese Seite wird neu erz
 <!-- generated:kennzahlen -->
 | Kennzahl | Wert |
 | :--- | ---: |
-| Räder im Feed (abgestellt, nicht in Fahrt) | 2.339 |
-| … davon an einer Station | 724 |
-| … davon frei im Stadtgebiet abgestellt | 1.615 |
+| Räder im Feed (abgestellt, nicht in Fahrt) | 2.367 |
+| … davon an einer Station | 725 |
+| … davon frei im Stadtgebiet abgestellt | 1.642 |
 | … davon außerhalb der Kölner Stadtgrenze | 83 |
-| Fahrten heute | 1 |
-| Bewegte Räder heute | 1 |
-| Gefahrene Strecke heute (Luftlinie) | 0,1 km |
-| Ø Strecke je Fahrt heute (Luftlinie) | 101 m |
-| Fahrten seit Beginn (11. Dezember 2026) | 1 |
-| Abrufe des Live-Feeds | 2 |
+| Fahrten heute | 17 |
+| Bewegte Räder heute | 16 |
+| Gefahrene Strecke heute (Luftlinie) | 11,8 km |
+| Ø Strecke je Fahrt heute (Luftlinie) | 696 m |
+| Typische Fahrzeit heute (Median, geschätzt) | 4 min |
+| Ø Geschwindigkeit heute (Luftlinie) | 11,4 km/h |
+| Ø Geschwindigkeit letzte 7 Tage (Luftlinie) | 11,4 km/h |
+| Fahrten seit Beginn (11. Dezember 2026) | 17 |
+| Abrufe des Live-Feeds | 3 |
 <!-- /generated:kennzahlen -->
 
 ## Welche Räder fahren am meisten?
@@ -43,7 +46,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220820` | 1 | 0,1 | 0,1 |
+| 1 | `220858` | 1 | 1,7 | 1,7 |
+| 2 | `222634` | 1 | 1,0 | 1,0 |
+| 3 | `223100` | 1 | 0,9 | 0,9 |
+| 4 | `220214` | 1 | 0,9 | 0,9 |
+| 5 | `223897` | 1 | 0,9 | 0,9 |
+| 6 | `223787` | 1 | 0,8 | 0,8 |
+| 7 | `221047` | 1 | 0,8 | 0,8 |
+| 8 | `223429` | 1 | 0,7 | 0,7 |
+| 9 | `220086` | 1 | 0,7 | 0,7 |
+| 10 | `223948` | 1 | 0,7 | 0,7 |
 
 </td>
 <td valign="top">
@@ -52,7 +64,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220820` | 1 | 0,1 | 0,1 |
+| 1 | `220858` | 1 | 1,7 | 1,7 |
+| 2 | `222634` | 1 | 1,0 | 1,0 |
+| 3 | `223100` | 1 | 0,9 | 0,9 |
+| 4 | `220214` | 1 | 0,9 | 0,9 |
+| 5 | `223897` | 1 | 0,9 | 0,9 |
+| 6 | `223787` | 1 | 0,8 | 0,8 |
+| 7 | `221047` | 1 | 0,8 | 0,8 |
+| 8 | `223429` | 1 | 0,7 | 0,7 |
+| 9 | `220086` | 1 | 0,7 | 0,7 |
+| 10 | `223948` | 1 | 0,7 | 0,7 |
 
 </td>
 </tr>
@@ -63,7 +84,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220820` | 1 | 0,1 | 0,1 |
+| 1 | `220858` | 1 | 1,7 | 1,7 |
+| 2 | `222634` | 1 | 1,0 | 1,0 |
+| 3 | `223100` | 1 | 0,9 | 0,9 |
+| 4 | `220214` | 1 | 0,9 | 0,9 |
+| 5 | `223897` | 1 | 0,9 | 0,9 |
+| 6 | `223787` | 1 | 0,8 | 0,8 |
+| 7 | `221047` | 1 | 0,8 | 0,8 |
+| 8 | `223429` | 1 | 0,7 | 0,7 |
+| 9 | `220086` | 1 | 0,7 | 0,7 |
+| 10 | `223948` | 1 | 0,7 | 0,7 |
 
 </td>
 <td valign="top">
@@ -72,7 +102,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220820` | 1 | 0,1 | 0,1 |
+| 1 | `220858` | 1 | 1,7 | 1,7 |
+| 2 | `222634` | 1 | 1,0 | 1,0 |
+| 3 | `223100` | 1 | 0,9 | 0,9 |
+| 4 | `220214` | 1 | 0,9 | 0,9 |
+| 5 | `223897` | 1 | 0,9 | 0,9 |
+| 6 | `223787` | 1 | 0,8 | 0,8 |
+| 7 | `221047` | 1 | 0,8 | 0,8 |
+| 8 | `223429` | 1 | 0,7 | 0,7 |
+| 9 | `220086` | 1 | 0,7 | 0,7 |
+| 10 | `223948` | 1 | 0,7 | 0,7 |
 
 </td>
 </tr>
@@ -82,13 +121,13 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 ## Wo stehen die Räder?
 
 <p align="center">
-  <img src="docs/images/karte-stadtteile.png" width="800"
-       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Kölner Rot (die meisten)">
+  <img src="docs/images/karte-stadtteile.svg" width="800"
+       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten)">
 </p>
 
 <p align="center">
-  <img src="docs/images/karte-dichte.png" width="800"
-       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Kölner Rot (die meisten)">
+  <img src="docs/images/karte-dichte.svg" width="800"
+       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten)">
 </p>
 
 <!-- generated:stadtteile -->
@@ -96,20 +135,20 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Stadtteil | Stadtbezirk | Räder | je km² |
 | ---: | :--- | :--- | ---: | ---: |
-| 1 | Altstadt/Nord | Innenstadt | 239 | 96,8 |
-| 2 | Mülheim | Mülheim | 150 | 20,9 |
-| 3 | Ehrenfeld | Ehrenfeld | 142 | 37,5 |
-| 4 | Neustadt/Süd | Innenstadt | 121 | 42,3 |
-| 5 | Altstadt/Süd | Innenstadt | 100 | 43,2 |
-| 6 | Deutz | Innenstadt | 88 | 16,6 |
-| 7 | Bickendorf | Ehrenfeld | 75 | 32,5 |
-| 8 | Niehl | Nippes | 74 | 6,2 |
-| 9 | Kalk | Kalk | 67 | 23,0 |
-| 10 | Neustadt/Nord | Innenstadt | 66 | 19,1 |
-| 11 | Sülz | Lindenthal | 64 | 12,4 |
-| 12 | Nippes | Nippes | 63 | 21,0 |
-| 13 | Riehl | Nippes | 55 | 22,7 |
-| 14 | Ossendorf | Ehrenfeld | 49 | 7,2 |
+| 1 | Altstadt/Nord | Innenstadt | 235 | 95,2 |
+| 2 | Mülheim | Mülheim | 155 | 21,6 |
+| 3 | Ehrenfeld | Ehrenfeld | 147 | 38,8 |
+| 4 | Neustadt/Süd | Innenstadt | 127 | 44,4 |
+| 5 | Altstadt/Süd | Innenstadt | 102 | 44,1 |
+| 6 | Deutz | Innenstadt | 87 | 16,4 |
+| 7 | Bickendorf | Ehrenfeld | 76 | 32,9 |
+| 8 | Niehl | Nippes | 71 | 5,9 |
+| 9 | Neustadt/Nord | Innenstadt | 70 | 20,2 |
+| 10 | Nippes | Nippes | 68 | 22,7 |
+| 11 | Kalk | Kalk | 68 | 23,4 |
+| 12 | Sülz | Lindenthal | 64 | 12,4 |
+| 13 | Riehl | Nippes | 54 | 22,3 |
+| 14 | Ossendorf | Ehrenfeld | 52 | 7,6 |
 | 15 | Bilderstöckchen | Nippes | 49 | 13,1 |
 
 In 13 von 86 Stadtteilen steht gerade kein einziges Rad.
@@ -118,15 +157,15 @@ In 13 von 86 Stadtteilen steht gerade kein einziges Rad.
 
 | Stadtbezirk | Räder | Anteil | je km² |
 | :--- | ---: | ---: | ---: |
-| Innenstadt | 614 | 27,2 % | 37,4 |
-| Ehrenfeld | 330 | 14,6 % | 13,7 |
-| Nippes | 288 | 12,8 % | 9,1 |
-| Mülheim | 277 | 12,3 % | 5,3 |
-| Lindenthal | 257 | 11,4 % | 6,2 |
-| Kalk | 194 | 8,6 % | 5,1 |
-| Rodenkirchen | 173 | 7,7 % | 3,2 |
-| Porz | 75 | 3,3 % | 1,0 |
-| Chorweiler | 48 | 2,1 % | 0,7 |
+| Innenstadt | 621 | 27,2 % | 37,8 |
+| Ehrenfeld | 343 | 15,0 % | 14,2 |
+| Nippes | 288 | 12,6 % | 9,1 |
+| Mülheim | 283 | 12,4 % | 5,4 |
+| Lindenthal | 256 | 11,2 % | 6,2 |
+| Kalk | 197 | 8,6 % | 5,2 |
+| Rodenkirchen | 171 | 7,5 % | 3,1 |
+| Porz | 76 | 3,3 % | 1,0 |
+| Chorweiler | 49 | 2,1 % | 0,7 |
 <!-- /generated:stadtteile -->
 
 ## Wann wird gefahren?
@@ -141,38 +180,48 @@ In 13 von 86 Stadtteilen steht gerade kein einziges Rad.
        alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als Linie">
 </p>
 
+<p align="center">
+  <img src="docs/images/geschwindigkeit-pro-stunde.svg" width="800"
+       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als Linie">
+</p>
+
+Die Geschwindigkeit ist Luftlinie geteilt durch die geschätzte Fahrzeit. Weil echte Wege länger sind als die
+Luftlinie, liegt die tatsächliche Fahrgeschwindigkeit etwas höher.
+
 <!-- generated:stunden -->
-Meiste Fahrten heute: **19–20 Uhr** (1 Fahrten). Ø Strecke heute: **101 m** Luftlinie.
+Meiste Fahrten heute: **19–20 Uhr** (17 Fahrten). Ø Strecke heute: **696 m** Luftlinie, Ø Geschwindigkeit: **11,4 km/h**.
 
 <details>
-<summary>Tabelle: Fahrten und Ø Strecke je Stunde</summary>
+<summary>Tabelle: Fahrten, Ø Strecke und Ø Geschwindigkeit je Stunde</summary>
 
-| Stunde | Fahrten heute | Ø (noch keine Vortage) | Ø m heute | Ø m (noch keine Vortage) |
-| :--- | ---: | ---: | ---: | ---: |
-| 00–01 Uhr | 0 | – | – | – |
-| 01–02 Uhr | 0 | – | – | – |
-| 02–03 Uhr | 0 | – | – | – |
-| 03–04 Uhr | 0 | – | – | – |
-| 04–05 Uhr | 0 | – | – | – |
-| 05–06 Uhr | 0 | – | – | – |
-| 06–07 Uhr | 0 | – | – | – |
-| 07–08 Uhr | 0 | – | – | – |
-| 08–09 Uhr | 0 | – | – | – |
-| 09–10 Uhr | 0 | – | – | – |
-| 10–11 Uhr | 0 | – | – | – |
-| 11–12 Uhr | 0 | – | – | – |
-| 12–13 Uhr | 0 | – | – | – |
-| 13–14 Uhr | 0 | – | – | – |
-| 14–15 Uhr | 0 | – | – | – |
-| 15–16 Uhr | 0 | – | – | – |
-| 16–17 Uhr | 0 | – | – | – |
-| 17–18 Uhr | 0 | – | – | – |
-| 18–19 Uhr | 0 | – | – | – |
-| 19–20 Uhr | 1 | – | 101 | – |
-| 20–21 Uhr | 0 | – | – | – |
-| 21–22 Uhr | 0 | – | – | – |
-| 22–23 Uhr | 0 | – | – | – |
-| 23–24 Uhr | 0 | – | – | – |
+Noch keine Vortage erfasst.
+
+| Stunde | Fahrten heute | Fahrten Vortage | Ø Meter heute | Ø Meter Vortage | Ø km/h heute | Ø km/h Vortage |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 00–01 Uhr | 0 | – | – | – | – | – |
+| 01–02 Uhr | 0 | – | – | – | – | – |
+| 02–03 Uhr | 0 | – | – | – | – | – |
+| 03–04 Uhr | 0 | – | – | – | – | – |
+| 04–05 Uhr | 0 | – | – | – | – | – |
+| 05–06 Uhr | 0 | – | – | – | – | – |
+| 06–07 Uhr | 0 | – | – | – | – | – |
+| 07–08 Uhr | 0 | – | – | – | – | – |
+| 08–09 Uhr | 0 | – | – | – | – | – |
+| 09–10 Uhr | 0 | – | – | – | – | – |
+| 10–11 Uhr | 0 | – | – | – | – | – |
+| 11–12 Uhr | 0 | – | – | – | – | – |
+| 12–13 Uhr | 0 | – | – | – | – | – |
+| 13–14 Uhr | 0 | – | – | – | – | – |
+| 14–15 Uhr | 0 | – | – | – | – | – |
+| 15–16 Uhr | 0 | – | – | – | – | – |
+| 16–17 Uhr | 0 | – | – | – | – | – |
+| 17–18 Uhr | 0 | – | – | – | – | – |
+| 18–19 Uhr | 0 | – | – | – | – | – |
+| 19–20 Uhr | 17 | – | 696 | – | 11,4 | – |
+| 20–21 Uhr | 0 | – | – | – | – | – |
+| 21–22 Uhr | 0 | – | – | – | – | – |
+| 22–23 Uhr | 0 | – | – | – | – | – |
+| 23–24 Uhr | 0 | – | – | – | – | – |
 
 </details>
 <!-- /generated:stunden -->
@@ -180,14 +229,21 @@ Meiste Fahrten heute: **19–20 Uhr** (1 Fahrten). Ø Strecke heute: **101 m** L
 ## Wohin wird gefahren?
 
 <p align="center">
-  <img src="docs/images/karte-fahrten.png" width="800"
+  <img src="docs/images/karte-fahrten.svg" width="800"
        alt="Karte der Kölner Stadtteile, eingefärbt nach der Zahl der dort begonnenen Fahrten in den letzten 30 Tagen">
 </p>
 
 **Häufigste Verbindungen zwischen zwei Stadtteilen** (letzte 30 Tage, beide Richtungen zusammen)
 
 <!-- generated:verbindungen -->
-_Noch keine Fahrten zwischen Stadtteilen erfasst._
+| # | Verbindung | Fahrten | Ø km |
+| ---: | :--- | ---: | ---: |
+| 1 | Ehrenfeld ↔ Neuehrenfeld | 2 | 0,6 |
+| 2 | Altstadt/Nord ↔ Neustadt/Nord | 1 | 0,9 |
+| 3 | Bilderstöckchen ↔ Nippes | 1 | 1,7 |
+| 4 | Merkenich ↔ Niehl | 1 | 0,7 |
+| 5 | Neuehrenfeld ↔ Ossendorf | 1 | 0,9 |
+| 6 | Neustadt/Süd ↔ Sülz | 1 | 0,9 |
 <!-- /generated:verbindungen -->
 
 **Am längsten unbewegt** (Räder, die gerade im Feed stehen; gemessen seit Beginn der Aufzeichnung)
@@ -195,16 +251,16 @@ _Noch keine Fahrten zwischen Stadtteilen erfasst._
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `29852` | Bickendorf | 0 Std. |
-| 2 | `223892` | Buchheim | 0 Std. |
-| 3 | `223800` | Raderberg | 0 Std. |
-| 4 | `223801` | Raderthal | 0 Std. |
-| 5 | `223803` | Bilderstöckchen | 0 Std. |
-| 6 | `223804` | Höhenberg | 0 Std. |
-| 7 | `223805` | Zollstock | 0 Std. |
-| 8 | `223806` | Altstadt/Süd | 0 Std. |
-| 9 | `223808` | Mülheim | 0 Std. |
-| 10 | `223810` | Mülheim | 0 Std. |
+| 1 | `29852` | Bickendorf | 11 min |
+| 2 | `223776` | Mauenheim | 11 min |
+| 3 | `223769` | Birkenallee, Junkersdorf | 11 min |
+| 4 | `223770` | Altstadt/Süd | 11 min |
+| 5 | `223771` | Weidenpesch | 11 min |
+| 6 | `223772` | Mülheim | 11 min |
+| 7 | `223773` | Große Sandkaul | 11 min |
+| 8 | `223775` | Mülheim | 11 min |
+| 9 | `223777` | (H) Weiden Zentrum | 11 min |
+| 10 | `223766` | Altstadt/Süd | 11 min |
 <!-- /generated:standzeit -->
 
 ## Verlauf
@@ -216,7 +272,7 @@ _Noch keine Fahrten zwischen Stadtteilen erfasst._
 <!-- generated:verlauf -->
 | Tag | Fahrten | km | Umsetzungen | Ø Räder im Feed | Abrufe |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Fr 11.12. | 1 | 0,1 | 1 | 2.342 | 2 |
+| Fr 11.12. | 17 | 11,8 | 1 | 2.351 | 3 |
 <!-- /generated:verlauf -->
 
 ## So entstehen die Zahlen
@@ -228,6 +284,8 @@ wieder auf. Die Pipeline vergleicht deshalb jeden Abruf mit der letzten bekannte
 * **Start** ist der letzte Abruf, in dem das Rad noch am alten Ort stand, **Ende** der erste Abruf am neuen Ort.
   Bei zehn Minuten Abstand sind Zeiten also auf etwa zehn Minuten genau.
 * Die **Strecke** ist die Luftlinie zwischen Start und Ziel. Die echte Fahrstrecke ist länger.
+* Die **Fahrzeit** wird geschätzt: Ausleihe und Rückgabe liegen jeweils in der Mitte zwischen zwei Abrufen.
+  Die **Ø Geschwindigkeit** ist die Summe aller Strecken geteilt durch die Summe aller Fahrzeiten.
 * Nicht jede Bewegung ist eine Fahrt. Als **Umsetzung** durch den Betreiber gilt sie, wenn das Rad
   schneller als 25 km/h, weiter als 20 km oder länger als 24 Stunden unterwegs war, oder wenn mindestens drei
   Räder im selben Abruf vom selben Ort zum selben Ort wechseln (Transporter). Umsetzungen fehlen in allen Fahrten-Statistiken.
@@ -245,7 +303,7 @@ Voraussetzung ist [uv](https://docs.astral.sh/uv/).
 make setup     # Abhängigkeiten installieren (uv sync)
 make collect   # einen Abruf machen und die Historie fortschreiben
 make report    # Statistiken, Grafiken und diese README neu erzeugen
-make update    # beides
+make update    # beides (wie die Pipeline)
 make watch     # alle 10 Minuten abrufen, bis Strg+C
 make test      # Tests
 make geo       # Stadtteil-Grenzen neu vom Geoportal Köln laden
@@ -253,10 +311,10 @@ make geo       # Stadtteil-Grenzen neu vom Geoportal Köln laden
 
 ## Automatisierung
 
-[`.github/workflows/collect.yml`](.github/workflows/collect.yml) läuft alle zehn Minuten. Zwischen den Läufen
-liegen die Daten im GitHub-Actions-Cache. Ab 23:40 Uhr Berliner Zeit erzeugt der erste Lauf des Tages den
-Bericht und committet Daten, Grafiken und README. Über *Actions → Collect KVB-Rad data → Run workflow* lässt
-sich das auch von Hand auslösen.
+[`.github/workflows/collect.yml`](.github/workflows/collect.yml) läuft alle zehn Minuten: Feed abrufen,
+Historie fortschreiben, Grafiken und README neu erzeugen, committen. GitHub startet geplante Läufe
+manchmal verspätet, dann sind die Abstände größer. Über *Actions → Update KVB-Rad data → Run workflow*
+lässt sich ein Lauf auch von Hand starten.
 
 ## Quellen und Lizenz
 

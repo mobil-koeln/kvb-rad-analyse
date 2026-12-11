@@ -13,17 +13,17 @@ import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, Normalize, PowerNorm  # noqa: E402
 from matplotlib.patches import PathPatch  # noqa: E402
 from matplotlib.path import Path as MplPath  # noqa: E402
+from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 from . import geo  # noqa: E402
-from .config import GRAU, KOELN_ROT  # noqa: E402
+from .config import GRAU, ROT  # noqa: E402
 
 INK = "#1A1A1A"
 MUTED = "#6B6B6B"
 GRID = "#E6E6E6"
 LAT0 = 50.94
 
-KOELN_CMAP = LinearSegmentedColormap.from_list("koeln", ["#FFFFFF", "#F7C6CB", KOELN_ROT, "#8C0010"])
-KOELN_CMAP_WR = LinearSegmentedColormap.from_list("koeln_wr", ["#FFFFFF", KOELN_ROT])
+ROT_CMAP = LinearSegmentedColormap.from_list("weiss_rot", ["#FFFFFF", ROT])
 
 plt.rcParams.update(
     {
@@ -40,19 +40,10 @@ plt.rcParams.update(
 
 
 def _save(fig, path: Path) -> None:
-    """Diagramme als SVG; Karten als PNG mit reduzierter Palette, damit das Repo klein bleibt."""
+    """SVG ohne Zeitstempel: bei unveränderter Geometrie unterscheiden sich zwei Läufe nur in
+    Farben und Zahlen, das hält die Git-Deltas klein."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.suffix == ".png":
-        import io
-
-        from PIL import Image
-
-        buf = io.BytesIO()
-        fig.savefig(buf, format="png", dpi=160, bbox_inches="tight", facecolor="white")
-        img = Image.open(buf).convert("RGB").quantize(colors=256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)
-        img.save(path, format="PNG", optimize=True)
-    else:
-        fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None}, facecolor="white")
+    fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None}, facecolor="white")
     plt.close(fig)
 
 
@@ -82,14 +73,14 @@ def _bezirk_outlines(ax) -> None:
 
 
 def choropleth(values: pd.Series, path: Path, title: str, subtitle: str, legend: str) -> None:
-    """Stadtteile eingefärbt von Weiß (0) bis Kölner Rot (Maximum), mit Namen."""
+    """Stadtteile eingefärbt von Weiß (0) bis Rot (Maximum), mit Namen."""
     props, geoms = geo.load()
     v = values.reindex(props["nummer"]).fillna(0).to_numpy(dtype=float)
     vmax = max(v.max(), 1)
     norm = Normalize(0, vmax)
     fig, ax = _map_axes(title, subtitle)
     for g, val in zip(geoms, v):
-        ax.add_patch(PathPatch(_geom_path(g), facecolor=KOELN_CMAP_WR(norm(val)), edgecolor="#9A9A9A", linewidth=0.4, zorder=2))
+        ax.add_patch(PathPatch(_geom_path(g), facecolor=ROT_CMAP(norm(val)), edgecolor="#9A9A9A", linewidth=0.4, zorder=2))
     _bezirk_outlines(ax)
     for (_, row), g, val in zip(props.iterrows(), geoms, v):
         pt = g.representative_point()
@@ -99,7 +90,7 @@ def choropleth(values: pd.Series, path: Path, title: str, subtitle: str, legend:
     minx, miny, maxx, maxy = geo.city_outline().bounds
     ax.set_xlim(minx - 0.005, maxx + 0.005)
     ax.set_ylim(miny - 0.005, maxy + 0.005)
-    sm = plt.cm.ScalarMappable(cmap=KOELN_CMAP_WR, norm=norm)
+    sm = plt.cm.ScalarMappable(cmap=ROT_CMAP, norm=norm)
     cax = fig.add_axes([0.62, 0.10, 0.3, 0.015])
     cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cb.outline.set_edgecolor(GRID)
@@ -118,7 +109,7 @@ def density(lat, lng, path: Path, title: str, subtitle: str) -> None:
     lng = np.asarray(lng, float)
     lat = np.asarray(lat, float)
     hb = ax.hexbin(
-        lng, lat, gridsize=(46, 30), extent=(minx, maxx, miny, maxy), cmap=KOELN_CMAP_WR,
+        lng, lat, gridsize=(46, 30), extent=(minx, maxx, miny, maxy), cmap=ROT_CMAP,
         mincnt=0, linewidths=0.2, edgecolors="#F2F2F2", zorder=1, norm=PowerNorm(0.5),
     )
     hb.set_clip_path(clip)
@@ -143,6 +134,7 @@ def _bar_axes(title: str, subtitle: str, figsize=(9, 3.6)):
     ax.grid(axis="y", color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", ".")))
     fig.text(0.0, 1.06, title, fontsize=13, fontweight="bold", transform=ax.transAxes)
     fig.text(0.0, 1.0, subtitle, fontsize=9, color=MUTED, transform=ax.transAxes)
     return fig, ax
@@ -152,7 +144,7 @@ def hourly_bars(today: pd.Series, avg: pd.Series, path: Path, title: str, subtit
                 ylabel: str, today_label: str, avg_label: str, fmt: str = "{:.0f}") -> None:
     fig, ax = _bar_axes(title, subtitle)
     x = np.arange(24)
-    ax.bar(x, today.fillna(0).to_numpy(), width=0.72, color=KOELN_ROT, label=today_label, zorder=2)
+    ax.bar(x, today.fillna(0).to_numpy(), width=0.72, color=ROT, label=today_label, zorder=2)
     if avg.notna().any():
         ax.step(np.r_[x - 0.5, 23.5], np.r_[avg.to_numpy(), avg.to_numpy()[-1]], where="post",
                 color=INK, linewidth=1.6, label=avg_label, zorder=3)
@@ -169,13 +161,14 @@ def daily_bars(daily: pd.DataFrame, path: Path, title: str, subtitle: str) -> No
     fig, ax = _bar_axes(title, subtitle)
     d = daily.tail(90)
     x = pd.to_datetime(d["datum"])
-    ax.bar(x, d["fahrten"], width=0.75, color=KOELN_ROT, zorder=2)
+    ax.bar(x, d["fahrten"], width=0.75, color=ROT, zorder=2)
     ax.set_ylabel("Fahrten pro Tag")
     if len(d) <= 14:
         ax.set_xticks(x, [t.strftime("%-d.%-m.") for t in x])
     else:
         import matplotlib.dates as mdates
 
+        ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 8, 15, 22]))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d.%-m."))
     ax.set_ylim(0, max(d["fahrten"].max() * 1.15, 1))
     _save(fig, path)

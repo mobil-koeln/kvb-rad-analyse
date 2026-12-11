@@ -21,8 +21,8 @@ def test_report_fills_readme(project):
     text = (project / "README.md").read_text()
     assert "`7`" in text and "| 1 | `7` | 2 | 6,2 | 3,1 |" in text
     assert "Ehrenfeld ↔ Altstadt/Nord" in text or "Altstadt/Nord ↔ Ehrenfeld" in text
-    for img in ["karte-stadtteile.png", "karte-dichte.png", "karte-fahrten.png",
-                "fahrten-pro-stunde.svg", "distanz-pro-stunde.svg", "verlauf.svg"]:
+    for img in ["karte-stadtteile.svg", "karte-dichte.svg", "karte-fahrten.svg",
+                "fahrten-pro-stunde.svg", "distanz-pro-stunde.svg", "geschwindigkeit-pro-stunde.svg", "verlauf.svg"]:
         assert (project / "docs" / "images" / img).stat().st_size > 1000
 
 
@@ -31,3 +31,22 @@ def test_periods_start_on_monday():
     assert [x.key for x in p] == ["heute", "woche", "monat", "jahr"]
     assert p[1].start.weekday() == 0 and p[1].start.day == 7
     assert p[3].start.month == 1
+
+
+def test_ride_time_estimate():
+    import pandas as pd
+
+    tz = "Europe/Berlin"
+    polls = pd.date_range("2026-12-11 08:00", periods=7, freq="10min", tz=tz)
+    snaps = pd.DataFrame({"time": polls, "ts": polls.astype(str)})
+    moves = pd.DataFrame(
+        {
+            "start": [polls[0], polls[0]],
+            "end": [polls[1], polls[3]],  # ein Intervall bzw. drei Intervalle
+            "km": [1.0, 3.0],
+        }
+    )
+    m = stats.add_ride_time(moves, snaps)
+    assert abs(m.loc[0, "h"] * 60 - 10 / 3) < 1e-6  # W/3
+    assert abs(m.loc[1, "h"] * 60 - 20) < 1e-6  # W - Δ
+    assert abs(stats.speed(m) - 4.0 / (m["h"].sum())) < 1e-9
