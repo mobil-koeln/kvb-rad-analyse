@@ -13,13 +13,15 @@ from . import charts, geo, stats
 from .config import ROT, root
 
 INK = "#1A1A1A"
+W, H, PAD = 1280, 640, 95  # Pixel; oben und unten bleiben PAD Pixel frei
+TOP, BOTTOM = 1 - PAD / H, PAD / H
 MUTED = "#6B6B6B"
 
 
 def build(path: Path | None = None) -> Path:
     path = path or root() / "docs" / "social.png"
     vis = stats.visible_state()
-    fig = plt.figure(figsize=(12.8, 6.4), dpi=100, facecolor="white")
+    fig = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor="white")
 
     # Roter Balken links
     fig.add_axes([0, 0, 0.012, 1]).set_facecolor(ROT)
@@ -27,8 +29,8 @@ def build(path: Path | None = None) -> Path:
         ax.set_axis_off()
         ax.add_patch(plt.Rectangle((0, 0), 1, 1, color=ROT, transform=ax.transAxes))
 
-    fig.text(0.06, 0.80, "KVB-Rad Analyse", fontsize=46, fontweight="bold", color=INK, va="top")
-    fig.text(0.06, 0.655, "Köln", fontsize=46, fontweight="bold", color=ROT, va="top")
+    fig.text(0.06, TOP, "KVB-Rad Analyse", fontsize=46, fontweight="bold", color=INK, va="top")
+    fig.text(0.06, TOP - 0.13, "Köln", fontsize=46, fontweight="bold", color=ROT, va="top")
     lines = [
         "Wo stehen die Räder, welche fahren am meisten,",
         "wann und wie schnell wird gefahren?",
@@ -36,10 +38,10 @@ def build(path: Path | None = None) -> Path:
         "Offene Daten · alle 10 Minuten aktualisiert",
     ]
     for i, line in enumerate(lines):
-        fig.text(0.06, 0.45 - i * 0.06, line, fontsize=19, color=INK if i < 2 else MUTED, va="top")
-    fig.text(0.06, 0.08, "github.com/mobil-koeln/kvb-rad-analyse", fontsize=15, color=MUTED, va="bottom")
+        fig.text(0.06, TOP - 0.34 - i * 0.055, line, fontsize=19, color=INK if i < 2 else MUTED, va="top")
+    fig.text(0.06, BOTTOM, "github.com/mobil-koeln/kvb-rad-analyse", fontsize=15, color=MUTED, va="bottom")
 
-    ax = fig.add_axes([0.56, 0.03, 0.42, 0.94])
+    ax = fig.add_axes([0.56, BOTTOM, 0.42, TOP - BOTTOM])
     ax.set_axis_off()
     ax.set_aspect(1 / np.cos(np.radians(charts.LAT0)))
     outline = geo.city_outline()
