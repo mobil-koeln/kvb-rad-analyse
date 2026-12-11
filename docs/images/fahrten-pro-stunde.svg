@@ -831,30 +831,31 @@ L 545.988281 228.637009
     </g>
     <g id="ytick_2">
      <g id="line2d_27">
-      <path d="M 43.788281 195.373009 
-L 545.988281 195.373009 
+      <path d="M 43.788281 186.948445 
+L 545.988281 186.948445 
 " clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_28"/>
      <g id="text_27">
-      <!-- 50 -->
-      <g style="fill: #6b6b6b" transform="translate(27.563281 199.171837) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-18"/>
+      <!-- 100 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 190.747273) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-14"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_29">
-      <path d="M 43.788281 162.109009 
-L 545.988281 162.109009 
+      <path d="M 43.788281 145.259881 
+L 545.988281 145.259881 
 " clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_30"/>
      <g id="text_28">
-      <!-- 100 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 165.907837) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-14"/>
+      <!-- 200 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 149.058709) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-15"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
       </g>
@@ -862,69 +863,37 @@ L 545.988281 162.109009
     </g>
     <g id="ytick_4">
      <g id="line2d_31">
-      <path d="M 43.788281 128.845009 
-L 545.988281 128.845009 
+      <path d="M 43.788281 103.571317 
+L 545.988281 103.571317 
 " clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_32"/>
      <g id="text_29">
-      <!-- 150 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 132.643837) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-14"/>
-       <use xlink:href="#DejaVuSans-18" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_33">
-      <path d="M 43.788281 95.581009 
-L 545.988281 95.581009 
-" clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_34"/>
-     <g id="text_30">
-      <!-- 200 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 99.379837) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-15"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_35">
-      <path d="M 43.788281 62.317009 
-L 545.988281 62.317009 
-" clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_36"/>
-     <g id="text_31">
-      <!-- 250 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 66.115837) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-15"/>
-       <use xlink:href="#DejaVuSans-18" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_37">
-      <path d="M 43.788281 29.053009 
-L 545.988281 29.053009 
-" clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_38"/>
-     <g id="text_32">
       <!-- 300 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 32.851837) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(21.200781 107.370145) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-16"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
       </g>
      </g>
     </g>
-    <g id="text_33">
+    <g id="ytick_5">
+     <g id="line2d_33">
+      <path d="M 43.788281 61.882753 
+L 545.988281 61.882753 
+" clip-path="url(#pc8d50014a2)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34"/>
+     <g id="text_30">
+      <!-- 400 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 65.681581) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-17"/>
+       <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
+       <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_31">
      <!-- Fahrten -->
      <g style="fill: #6b6b6b" transform="translate(14.798438 147.755946) rotate(-90) scale(0.1 -0.1)">
       <defs>
@@ -1159,8 +1128,8 @@ z
    <g id="patch_22">
     <path d="M 443.058033 228.637009 
 L 457.999521 228.637009 
-L 457.999521 108.221329 
-L 443.058033 108.221329 
+L 457.999521 150.679394 
+L 443.058033 150.679394 
 z
 " clip-path="url(#pc8d50014a2)" style="fill: #e2001a"/>
    </g>
@@ -1210,7 +1179,7 @@ L 51.888281 39.687443
 z
 " style="fill: #e2001a"/>
     </g>
-    <g id="text_34">
+    <g id="text_32">
      <!-- heute -->
      <g style="fill: #1a1a1a" transform="translate(77.088281 45.987443) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-4b"/>
@@ -1222,7 +1191,7 @@ z
     </g>
    </g>
   </g>
-  <g id="text_35">
+  <g id="text_33">
    <!-- Fahrten pro Stunde -->
    <g style="fill: #1a1a1a" transform="translate(43.788281 17.077969) scale(0.13 -0.13)">
     <defs>
@@ -1528,7 +1497,7 @@ z
     <use xlink:href="#DejaVuSans-Bold-48" transform="translate(1030.234375 0)"/>
    </g>
   </g>
-  <g id="text_36">
+  <g id="text_34">
    <!-- Begonnene Fahrten je Stunde, Heute (Fr, 11. Dezember) -->
    <g style="fill: #6b6b6b" transform="translate(43.788281 29.053009) scale(0.09 -0.09)">
     <defs>
