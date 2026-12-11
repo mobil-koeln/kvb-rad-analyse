@@ -28,6 +28,12 @@ def cmd_report(args):
     print("README.md und docs/images aktualisiert")
 
 
+def cmd_social(_):
+    from . import social
+
+    print(f"Social-Preview gespeichert: {social.build()}")
+
+
 def cmd_run(args):
     cmd_collect(args)
     cmd_report(args)
@@ -41,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("report", help="Statistiken, Grafiken und README erzeugen")
     r.add_argument("--now", help="Stichzeitpunkt (ISO, Standard: jetzt)")
     r.set_defaults(func=cmd_report)
+    sub.add_parser("social", help="Social-Preview-Bild für GitHub erzeugen").set_defaults(func=cmd_social)
     sub.add_parser("run", help="Abruf und Bericht").set_defaults(func=cmd_run, now=None)
     args = p.parse_args(argv)
     args.func(args)

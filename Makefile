@@ -1,5 +1,5 @@
 # KVB-Rad Analyse – lokale Befehle. Alles läuft über uv.
-.PHONY: help setup geo collect report update watch test lint commit clean
+.PHONY: help setup geo collect report update watch test social commit clean
 
 # Editable-Installationen werden unter macOS teils als "hidden" markiert und dann ignoriert;
 # mit src im Pfad läuft das Paket unabhängig davon.
@@ -26,6 +26,9 @@ update: collect report ## Abruf und Bericht
 
 watch: ## Alle INTERVAL Sekunden (Standard 600) abrufen, bis Strg+C
 	@while true; do $(UV) kvb-rad collect || true; sleep $(INTERVAL); done
+
+social: ## Social-Preview-Bild (docs/social.png) erzeugen
+	$(UV) kvb-rad social
 
 test: ## Tests
 	$(UV) pytest -q
