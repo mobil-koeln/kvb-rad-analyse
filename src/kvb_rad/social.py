@@ -29,17 +29,18 @@ def build(path: Path | None = None) -> Path:
         ax.set_axis_off()
         ax.add_patch(plt.Rectangle((0, 0), 1, 1, color=ROT, transform=ax.transAxes))
 
-    fig.text(0.06, TOP, "KVB-Rad Analyse", fontsize=46, fontweight="bold", color=INK, va="top")
-    fig.text(0.06, TOP - 0.13, "Köln", fontsize=46, fontweight="bold", color=ROT, va="top")
-    lines = [
-        "Wo stehen die Räder, welche fahren am meisten,",
-        "wann und wie schnell wird gefahren?",
-        "",
-        "Offene Daten · alle 10 Minuten aktualisiert",
+    # Textblock kompakt und vertikal mittig: GitHub schneidet das Bild oben und unten ab.
+    x, top = 0.06, 0.75
+    fig.text(x, top, "KVB-Rad Analyse", fontsize=40, fontweight="bold", color=INK, va="top")
+    fig.text(x, top - 0.105, "Köln", fontsize=40, fontweight="bold", color=ROT, va="top")
+    body = [
+        ("Wo stehen die Räder, welche fahren am meisten,", INK, 0.0),
+        ("wann und wie schnell wird gefahren?", INK, 0.048),
+        ("Offene Daten · alle 10 Minuten aktualisiert", MUTED, 0.115),
     ]
-    for i, line in enumerate(lines):
-        fig.text(0.06, TOP - 0.34 - i * 0.055, line, fontsize=19, color=INK if i < 2 else MUTED, va="top")
-    fig.text(0.06, BOTTOM, "github.com/mobil-koeln/kvb-rad-analyse", fontsize=15, color=MUTED, va="bottom")
+    for text, color, dy in body:
+        fig.text(x, top - 0.26 - dy, text, fontsize=17, color=color, va="top")
+    fig.text(x, 1 - top - 0.015, "github.com/mobil-koeln/kvb-rad-analyse", fontsize=13, color=MUTED, va="bottom")
 
     ax = fig.add_axes([0.56, BOTTOM, 0.42, TOP - BOTTOM])
     ax.set_axis_off()
