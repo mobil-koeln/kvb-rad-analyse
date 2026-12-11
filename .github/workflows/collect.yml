@@ -8,7 +8,7 @@ on:
   # Minute 3, 13, 23, …: GitHub verzögert oder überspringt geplante Läufe zur vollen und halben Stunde
   # am häufigsten. Ein neuer Zeitplan kann außerdem eine Weile brauchen, bis er zum ersten Mal startet.
   schedule:
-    - cron: "3-59/10 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
 
 # Läufe dürfen sich nicht überholen, sonst fehlen Zeilen in den Logs.
