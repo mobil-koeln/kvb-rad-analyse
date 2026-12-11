@@ -1,5 +1,5 @@
 # Liest alle zehn Minuten den KVB-Rad-Live-Feed, schreibt die Historie fort, erzeugt Statistiken,
-# Grafiken und README neu und committet alles nach main.
+# Grafiken und README neu und committet alles direkt nach main (kein Pull Request).
 #
 # Von Hand: Actions -> "Update KVB-Rad data" -> Run workflow.
 name: Update KVB-Rad data
@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       - uses: astral-sh/setup-uv@v10.4.2
         with:
@@ -48,7 +50,7 @@ jobs:
           fi
           git commit -q -m "data: $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do
-            git pull --rebase --quiet && git push --quiet && exit 0
+            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
             sleep $((i * 5))
           done
           echo "::error::Push failed after three attempts."
