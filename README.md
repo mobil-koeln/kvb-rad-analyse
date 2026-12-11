@@ -173,20 +173,21 @@ In 13 von 86 Stadtteilen steht gerade kein einziges Rad.
 
 ## Wann wird gefahren?
 
-<p align="center">
-  <img src="docs/images/fahrten-pro-stunde.svg" width="800"
-       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als Linie">
-</p>
-
-<p align="center">
-  <img src="docs/images/distanz-pro-stunde.svg" width="800"
-       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als Linie">
-</p>
-
-<p align="center">
-  <img src="docs/images/geschwindigkeit-pro-stunde.svg" width="800"
-       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als Linie">
-</p>
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/fahrten-pro-stunde.svg" width="100%"
+       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+    <td width="33%"><img src="docs/images/distanz-pro-stunde.svg" width="100%"
+       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+    <td width="33%"><img src="docs/images/geschwindigkeit-pro-stunde.svg" width="100%"
+       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Fahrten pro Stunde</sub></td>
+    <td align="center"><sub>Ø Strecke je Fahrt</sub></td>
+    <td align="center"><sub>Ø Geschwindigkeit</sub></td>
+  </tr>
+</table>
 
 Die Geschwindigkeit ist Luftlinie geteilt durch die geschätzte Fahrzeit. Weil echte Wege länger sind als die
 Luftlinie, liegt die tatsächliche Fahrgeschwindigkeit etwas höher.
