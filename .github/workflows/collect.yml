@@ -1,0 +1,114 @@
+# Liest alle zehn Minuten den KVB-Rad-Live-Feed und schreibt die Historie fort.
+#
+#   * Zwischen den Läufen liegen die Daten im Actions-Cache (.buffer). Jeder Lauf stellt den
+#     neuesten Stand wieder her, ruft den Feed ab und speichert einen neuen Cache-Eintrag.
+#   * Einmal am Tag (erster Lauf ab 23:40 Uhr Berliner Zeit) erzeugt er Statistiken, Grafiken und
+#     README und committet alles nach main. Fällt ein Tag aus, holt der nächste Lauf das nach.
+#   * Von Hand: Actions -> "Collect KVB-Rad data" -> Run workflow (mit oder ohne Veröffentlichung).
+#
+# Geht der Cache verloren, fehlen höchstens die Abrufe seit der letzten Veröffentlichung.
+name: Collect KVB-Rad data
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Bericht erzeugen und Daten committen"
+        type: boolean
+        default: true
+
+concurrency:
+  group: kvb-rad-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Restore data buffer
+        uses: actions/cache/restore@v6
+        with:
+          path: .buffer
+          key: buffer-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: buffer-
+
+      # Der Cache gewinnt nur, wenn sein letzter Abruf jünger ist als der im Repository.
+      # Die Stadtteil-Geometrie kommt immer aus dem Repository.
+      - name: Apply buffer if newer than the repository
+        run: |
+          repo=$(jq -r '.last_run // ""' data/state/meta.json 2>/dev/null || true)
+          buf=$(jq -r '.last_run // ""' .buffer/data/state/meta.json 2>/dev/null || true)
+          if [[ -n "$buf" && "$buf" > "$repo" ]]; then
+            rsync -a --delete --exclude geo/ .buffer/data/ data/
+            echo "Buffer from $buf applied (repository: ${repo:-none})."
+          else
+            echo "Repository is current (repository: ${repo:-none}, buffer: ${buf:-none})."
+          fi
+
+      - name: Collect
+        id: collect
+        run: uv run --frozen kvb-rad collect
+
+      - name: Decide on publishing
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "go=$PUBLISH" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=$(uv run --frozen kvb-rad should-publish)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report
+        if: steps.due.outputs.go == 'true'
+        run: uv run --frozen kvb-rad report --mark-published
+
+      - name: Tests
+        if: steps.due.outputs.go == 'true'
+        run: uv run --frozen pytest -q
+
+      - name: Commit and push
+        if: steps.due.outputs.go == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/images data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "data: daily update $(TZ=Europe/Berlin date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Push failed after three attempts."
+          exit 1
+
+      - name: Store data in buffer
+        if: always() && steps.collect.outcome == 'success'
+        run: mkdir -p .buffer && rsync -a --delete data/ .buffer/data/
+
+      - name: Save data buffer
+        if: always() && steps.collect.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: .buffer
+          key: buffer-${{ github.run_id }}-${{ github.run_attempt }}
