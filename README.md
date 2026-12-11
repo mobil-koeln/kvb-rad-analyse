@@ -120,15 +120,18 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 ## Wo stehen die Räder?
 
-<p align="center">
-  <img src="docs/images/karte-stadtteile.svg" width="800"
-       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten)">
-</p>
-
-<p align="center">
-  <img src="docs/images/karte-dichte.svg" width="800"
-       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten)">
-</p>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/karte-stadtteile.svg" width="100%"
+       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten)"></td>
+    <td width="50%"><img src="docs/images/karte-dichte.svg" width="100%"
+       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten)"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Räder je Stadtteil</sub></td>
+    <td align="center"><sub>Dichte der Räder in Waben</sub></td>
+  </tr>
+</table>
 
 <!-- generated:stadtteile -->
 **Die 15 Stadtteile mit den meisten Rädern**
@@ -251,16 +254,16 @@ Noch keine Vortage erfasst.
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `29852` | Bickendorf | 11 min |
-| 2 | `223776` | Mauenheim | 11 min |
-| 3 | `223769` | Birkenallee, Junkersdorf | 11 min |
-| 4 | `223770` | Altstadt/Süd | 11 min |
-| 5 | `223771` | Weidenpesch | 11 min |
-| 6 | `223772` | Mülheim | 11 min |
-| 7 | `223773` | Große Sandkaul | 11 min |
-| 8 | `223775` | Mülheim | 11 min |
-| 9 | `223777` | (H) Weiden Zentrum | 11 min |
-| 10 | `223766` | Altstadt/Süd | 11 min |
+| 1 | `29852` | Bickendorf | 12 min |
+| 2 | `223776` | Mauenheim | 12 min |
+| 3 | `223769` | Birkenallee, Junkersdorf | 12 min |
+| 4 | `223770` | Altstadt/Süd | 12 min |
+| 5 | `223771` | Weidenpesch | 12 min |
+| 6 | `223772` | Mülheim | 12 min |
+| 7 | `223773` | Große Sandkaul | 12 min |
+| 8 | `223775` | Mülheim | 12 min |
+| 9 | `223777` | (H) Weiden Zentrum | 12 min |
+| 10 | `223766` | Altstadt/Süd | 12 min |
 <!-- /generated:standzeit -->
 
 ## Verlauf
