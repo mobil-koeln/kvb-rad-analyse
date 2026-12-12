@@ -31,16 +31,23 @@ def short_when(ts) -> str:
     return f"{t.day}. {stats.MONATE[t.month - 1][:3]} {t.year} · {t:%H:%M} Uhr"
 
 
+RAW_IMAGES = "https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/main/docs/images/"
+
+
 def bust_cache(text: str, img_dir) -> str:
-    """Hängt an jede Bild-URL in der README einen Hash des Inhalts (?v=…). GitHub und Browser cachen
-    Bilder unter derselben URL; mit neuem Inhalt ändert sich die URL, und die neue Grafik wird geladen."""
+    """Verlinkt jedes Bild der README direkt auf raw.githubusercontent.com mit einem Hash des Inhalts (?v=…).
+
+    Ein relativer Pfad (docs/images/x.svg?v=…) hilft nicht: GitHub leitet ihn auf raw.githubusercontent.com
+    um und verwirft dabei die Query, der Browser cacht das Bild dann fünf Minuten unter derselben URL. Mit
+    der direkten URL bleibt ?v= erhalten, und neuer Inhalt bekommt eine neue URL."""
     def repl(m: re.Match) -> str:
-        f = img_dir / m.group(2)
+        f = img_dir / m.group(1)
         if not f.exists():
             return m.group(0)
-        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"'
+        return f'src="{RAW_IMAGES}{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"'
 
-    return re.sub(r'(src="docs/images/)([\w.-]+\.(?:svg|png))(?:\?v=[0-9a-f]+)?"', repl, text)
+    pat = r'src="(?:docs/images/|' + re.escape(RAW_IMAGES) + r')([\w.-]+\.(?:svg|png))(?:\?v=[0-9a-f]+)?"'
+    return re.sub(pat, repl, text)
 
 
 def hours_text(h: float) -> str:
