@@ -27,7 +27,8 @@ FONT = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 LAT0 = 50.94
 KX = math.cos(math.radians(LAT0))  # Längengrade sind in Köln kürzer als Breitengrade
 
-_WHITE = np.array([255, 255, 255])
+_BASE = np.array([0x2A, 0x30, 0x38])  # „keine“: dunkles Panel-Grau der Karten
+LINE = "#4A525C"     # Grenzen der Stadtteile auf dunklem Grund
 _RED = np.array([int(ROT[i:i + 2], 16) for i in (1, 3, 5)])
 
 
@@ -42,9 +43,9 @@ def de(x: float | None, nd: int = 0) -> str:
 
 
 def ramp(t: float) -> str:
-    """Weiß (0) bis Rot (1)."""
+    """Dunkelgrau (0, keine) bis Rot (1, die meisten)."""
     t = min(max(float(t), 0.0), 1.0)
-    r, g, b = np.rint(_WHITE + (_RED - _WHITE) * t).astype(int)
+    r, g, b = np.rint(_BASE + (_RED - _BASE) * t).astype(int)
     return f"#{r:02X}{g:02X}{b:02X}"
 
 
@@ -169,7 +170,7 @@ def _legend_ramp(out: list[str], x: float, y: float, w: float, lo: str, hi: str,
 
 
 def _label(out: list[str], x: float, y: float, s: str) -> None:
-    """Ortsname auf der Karte, mit dunkler Kontur lesbar auf Weiß und auf Rot."""
+    """Ortsname auf der Karte, mit dunkler Kontur lesbar auf Grau und auf Rot."""
     out.append(_text(x, y, s, 10.5, TEXT, "700", "middle",
                      extra=f' stroke="{CARD}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"'))
 
@@ -215,7 +216,7 @@ def _panel(out: list[str], L: dict, hero_value: str, hero_label: str, list_title
 
 def choropleth(values: pd.Series, path: Path, title: str, meta: str, hero_value: str, hero_label: str,
                legend: str, unit: str, list_title: str = "Die meisten", layout: str = "wide") -> None:
-    """Stadtteile eingefärbt von Weiß (keine) bis Rot (die meisten), dazu die Rangliste."""
+    """Stadtteile eingefärbt von Dunkelgrau (keine) bis Rot (die meisten), dazu die Rangliste."""
     L = LAYOUTS[layout]
     props, geoms = geo.load()
     v = values.reindex(props["nummer"]).fillna(0).to_numpy(dtype=float)
@@ -224,16 +225,24 @@ def choropleth(values: pd.Series, path: Path, title: str, meta: str, hero_value:
     out = _open(L["w"], L["h"], f"{title}: {hero_value} {hero_label}")
     _header(out, L["w"], title, meta)
     for g, val in zip(geoms, v):
-        out.append(f'<path d="{_path(g, proj)}" fill="{ramp(val / vmax)}" stroke="{CARD}" '
-                   f'stroke-width="0.7" stroke-opacity="0.5" stroke-linejoin="round"/>')
+        out.append(f'<path d="{_path(g, proj)}" fill="{ramp(val / vmax)}" stroke="{LINE}" '
+                   f'stroke-width="0.6" stroke-linejoin="round"/>')
     for d in _bezirk_paths(proj):
-        out.append(f'<path d="{d}" fill="none" stroke="{CARD}" stroke-width="2" stroke-linejoin="round"/>')
+        out.append(f'<path d="{d}" fill="none" stroke="{MUTED}" stroke-width="1.3" stroke-linejoin="round"/>')
     order = np.argsort(-v, kind="stable")
+    placed: list[tuple[float, float, float]] = []  # x, y, halbe Breite
     for i in order[:L["labels"]]:
-        if v[i] > 0:
-            pt = geoms[i].representative_point()
-            x, y = proj.xy(pt.x, pt.y)
-            _label(out, float(x), float(y) + 4, props["name"].iloc[i])
+        if v[i] <= 0:
+            continue
+        name = props["name"].iloc[i]
+        pt = geoms[i].representative_point()
+        x, y = (float(c) for c in proj.xy(pt.x, pt.y))
+        half = 3.2 * len(name) + 4
+        # Namen, die einen schon gesetzten überdecken würden, weglassen (Innenstadt ist eng).
+        if any(abs(x - px) < half + ph and abs(y - py) < 14 for px, py, ph in placed):
+            continue
+        placed.append((x, y, half))
+        _label(out, x, y + 4, name)
     ranking = [(props["name"].iloc[i], v[i]) for i in order if v[i] > 0]
     _panel(out, L, hero_value, hero_label, list_title, ranking, ("0", f"{de(vmax)}{unit}", legend))
     _write(out, path)
@@ -280,17 +289,17 @@ def density(lat, lng, path: Path, title: str, meta: str, bezirke: list[tuple[str
     _header(out, L["w"], title, meta)
     city = _path(outline, proj, 0.00008)
     out.append(f'<defs><clipPath id="stadt"><path d="{city}"/></clipPath></defs>')
-    out.append(f'<path d="{city}" fill="#FFFFFF"/>')
+    out.append(f'<path d="{city}" fill="{ramp(0)}"/>')
     out.append('<g clip-path="url(#stadt)">')
     corners = [(r_px * math.cos(math.radians(60 * k - 30)), r_px * math.sin(math.radians(60 * k - 30)))
                for k in range(6)]
     for (q, r), n in cells.sort_index().items():
         hx, hy = center(q, r)
         pts = " ".join(f"{hx + a:.1f},{hy + b:.1f}" for a, b in corners)
-        out.append(f'<polygon points="{pts}" fill="{ramp(math.sqrt(n / cmax))}" stroke="#FFFFFF" stroke-width="0.4"/>')
+        out.append(f'<polygon points="{pts}" fill="{ramp(math.sqrt(n / cmax))}" stroke="{CARD}" stroke-width="0.5"/>')
     out.append("</g>")
     for d in _bezirk_paths(proj):
-        out.append(f'<path d="{d}" fill="none" stroke="{CARD}" stroke-width="1.3" stroke-opacity="0.8" '
+        out.append(f'<path d="{d}" fill="none" stroke="{MUTED}" stroke-width="1.1" stroke-opacity="0.9" '
                    f'stroke-linejoin="round"/>')
     out.append(f'<path d="{city}" fill="none" stroke="{TEXT2}" stroke-width="1"/>')
     name = ""

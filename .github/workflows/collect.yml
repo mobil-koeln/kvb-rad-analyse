@@ -41,11 +41,33 @@ jobs:
       - name: Report
         run: uv run --frozen kvb-rad report
 
+      # Die Grafiken liegen nicht auf main, sondern als ein einzelner Commit im Branch images, der bei jedem
+      # Lauf ersetzt wird. Die README verlinkt diesen Commit per SHA: Solche URLs ändern sich nie, GitHubs
+      # CDN kann also weder eine veraltete Grafik noch ein 404 ausliefern. main wächst nicht mit den SVGs.
+      - name: Publish images
+        id: images
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          dir=$(mktemp -d)
+          mkdir -p "$dir/docs/images"
+          cp docs/images/*.svg "$dir/docs/images/"
+          cd "$dir"
+          git init -q -b images
+          git add docs/images
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "images: $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M')"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" images
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Pin README images
+        run: uv run --frozen kvb-rad pin-images "${{ steps.images.outputs.sha }}"
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/images data
+          git add README.md data
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

@@ -34,6 +34,15 @@ def cmd_social(_):
     print(f"Social-Preview gespeichert: {social.build()}")
 
 
+def cmd_pin_images(args):
+    from . import report
+    from .config import root
+
+    readme = root() / "README.md"
+    readme.write_text(report.pin_images(readme.read_text(encoding="utf-8"), args.sha), encoding="utf-8")
+    print(f"README-Bilder auf Commit {args.sha[:10]} gesetzt")
+
+
 def cmd_run(args):
     cmd_collect(args)
     cmd_report(args)
@@ -48,6 +57,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--now", help="Stichzeitpunkt (ISO, Standard: jetzt)")
     r.set_defaults(func=cmd_report)
     sub.add_parser("social", help="Social-Preview-Bild für GitHub erzeugen").set_defaults(func=cmd_social)
+    pi = sub.add_parser("pin-images", help="README-Bilder auf einen Commit im Branch images verlinken")
+    pi.add_argument("sha", help="Commit-SHA im Branch images")
+    pi.set_defaults(func=cmd_pin_images)
     sub.add_parser("run", help="Abruf und Bericht").set_defaults(func=cmd_run, now=None)
     args = p.parse_args(argv)
     args.func(args)

@@ -34,7 +34,7 @@ test: ## Tests
 	$(UV) pytest -q
 
 commit: ## Daten, Grafiken und README committen
-	git add data docs/images README.md
+	git add data README.md
 	git diff --cached --quiet || git commit -m "data: update $$(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M')"
 
 clean: ## Python-Caches löschen

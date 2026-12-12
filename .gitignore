@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 .buffer/
 .DS_Store
+# Grafiken werden erzeugt und im Branch images veröffentlicht, nicht auf main
+docs/images/

@@ -34,12 +34,15 @@ def test_report_without_history(project):
     assert (project / "docs" / "images" / "verlauf.svg").exists()
 
 
-def test_image_urls_carry_content_hash(project):
-    report.build(now=datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc))
-    text = (project / "README.md").read_text()
-    assert re.search(r'src="https://raw\.githubusercontent\.com/[^"]+/docs/images/karte-dichte\.svg\?v=[0-9a-f]{10}"', text)
-    again = report.bust_cache(text, project / "docs" / "images")
-    assert again == text  # erneuter Lauf ohne neue Grafik ändert die URL nicht
+def test_pin_images_to_commit():
+    sha = "a" * 40
+    text = ('<img src="docs/images/karte-dichte.svg">'
+            f'<img src="{report.RAW}{"b" * 40}/docs/images/verlauf.svg">'
+            f'<img src="docs/images/top-raeder.svg?v=0123456789">')
+    out = report.pin_images(text, sha)
+    assert out.count(f'{report.RAW}{sha}/docs/images/') == 3
+    assert "?v=" not in out and "b" * 40 not in out
+    assert report.pin_images(out, sha) == out
 
 
 def test_periods_start_on_monday():

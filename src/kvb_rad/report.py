@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import math
 import re
 from datetime import datetime, timezone
@@ -31,23 +30,19 @@ def short_when(ts) -> str:
     return f"{t.day}. {stats.MONATE[t.month - 1][:3]} {t.year} · {t:%H:%M} Uhr"
 
 
-RAW_IMAGES = "https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/main/docs/images/"
+RAW = "https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/"
+_IMG_SRC = re.compile(r'src="(?:docs/images/|' + re.escape(RAW) + r'[0-9a-f]{40}/docs/images/)([\w.-]+\.(?:svg|png))(?:\?v=[0-9a-f]+)?"')
 
 
-def bust_cache(text: str, img_dir) -> str:
-    """Verlinkt jedes Bild der README direkt auf raw.githubusercontent.com mit einem Hash des Inhalts (?v=…).
+def pin_images(text: str, sha: str) -> str:
+    """Verlinkt jedes Bild der README auf einen festen Commit im Branch images:
+    raw.githubusercontent.com/…/<sha>/docs/images/x.svg.
 
-    Ein relativer Pfad (docs/images/x.svg?v=…) hilft nicht: GitHub leitet ihn auf raw.githubusercontent.com
-    um und verwirft dabei die Query, der Browser cacht das Bild dann fünf Minuten unter derselben URL. Mit
-    der direkten URL bleibt ?v= erhalten, und neuer Inhalt bekommt eine neue URL."""
-    def repl(m: re.Match) -> str:
-        f = img_dir / m.group(1)
-        if not f.exists():
-            return m.group(0)
-        return f'src="{RAW_IMAGES}{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"'
-
-    pat = r'src="(?:docs/images/|' + re.escape(RAW_IMAGES) + r')([\w.-]+\.(?:svg|png))(?:\?v=[0-9a-f]+)?"'
-    return re.sub(pat, repl, text)
+    Eine URL mit Commit-SHA ändert sich nie, GitHubs CDN kann also weder eine alte Grafik noch ein
+    404 ausliefern. Unter …/main/… cacht das CDN bis zu fünf Minuten und ignoriert dabei ?v=…."""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError(f"keine Commit-SHA: {sha!r}")
+    return _IMG_SRC.sub(lambda m: f'src="{RAW}{sha}/docs/images/{m.group(1)}"', text)
 
 
 def hours_text(h: float) -> str:
@@ -320,4 +315,4 @@ def build(now: datetime | None = None) -> None:
     text = readme.read_text(encoding="utf-8")
     for name, body in blocks.items():
         text = replace_block(text, name, body)
-    readme.write_text(bust_cache(text, img), encoding="utf-8")
+    readme.write_text(text, encoding="utf-8")

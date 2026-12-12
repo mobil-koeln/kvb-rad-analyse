@@ -57,11 +57,13 @@ fälschlich als Umsetzung gilt.
 
 ## Grafiken
 
-* Karten: Stadtteile bzw. Waben eingefärbt von Weiß (keine Räder) bis Rot (`#E2001A`, die meisten).
+* Karten: Stadtteile bzw. Waben eingefärbt von Dunkelgrau (keine Räder) bis Rot (`#E2001A`, die meisten).
   Die Dichtekarte nutzt eine Wurzelskala, damit neben der Innenstadt auch die Außenbezirke unterscheidbar bleiben.
 * Alle Grafiken sind dunkle Karten im Stil von [bvb-forecast](https://github.com/messeb/bvb-forecast),
   direkt als SVG geschrieben ([`charts.py`](../src/kvb_rad/charts.py)): Kopfzeile, große Kennzahlen, darunter
   Diagramm oder Karte. Die Stadtteil-Geometrie wird für die Darstellung leicht vereinfacht.
-* Die SVGs enthalten keine Zeitstempel und keine Zufalls-IDs. Die Geometrie bleibt von Lauf zu Lauf gleich, es
-  ändern sich nur Farben, Zahlen und Texte. Git speichert deshalb bei den Commits alle fünf Minuten nur kleine
-  Deltas; eine Karte ist rund 90 KB groß statt vorher 450–950 KB.
+* Die Grafiken liegen nicht auf `main`, sondern im Branch `images`, als ein einziger Commit, den jeder Lauf
+  ersetzt. Die README verlinkt diesen Commit per SHA (`raw.githubusercontent.com/…/<sha>/docs/images/…`).
+  Solche URLs ändern sich nie: GitHubs CDN, das Bilder unter `…/main/…` bis zu fünf Minuten cacht und dabei
+  Query-Parameter wie `?v=` ignoriert, kann so weder eine veraltete Grafik noch ein 404 ausliefern. `main`
+  wächst außerdem nicht mit den SVG-Änderungen alle fünf Minuten.
