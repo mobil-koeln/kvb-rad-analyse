@@ -4,32 +4,18 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import PathPatch
+from matplotlib.colors import PowerNorm
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap, PowerNorm  # noqa: E402
-from matplotlib.patches import PathPatch  # noqa: E402
-from matplotlib.path import Path as MplPath  # noqa: E402
-
-from . import geo, stats  # noqa: E402
-from .config import ROT, root  # noqa: E402
+from . import charts, geo, stats
+from .config import ROT, root
 
 INK = "#1A1A1A"
 W, H, PAD = 1280, 640, 95  # Pixel; oben und unten bleiben PAD Pixel frei
 TOP, BOTTOM = 1 - PAD / H, PAD / H
 MUTED = "#6B6B6B"
-LAT0 = 50.94
-ROT_CMAP = LinearSegmentedColormap.from_list("weiss_rot", ["#FFFFFF", ROT])
-
-
-def _geom_path(geom) -> MplPath:
-    paths = []
-    for p in getattr(geom, "geoms", [geom]):
-        for ring in [p.exterior, *p.interiors]:
-            paths.append(MplPath(np.asarray(ring.coords)[:, :2], closed=True))
-    return MplPath.make_compound_path(*paths)
 
 
 def build(path: Path | None = None) -> Path:
@@ -58,18 +44,18 @@ def build(path: Path | None = None) -> Path:
 
     ax = fig.add_axes([0.56, BOTTOM, 0.42, TOP - BOTTOM])
     ax.set_axis_off()
-    ax.set_aspect(1 / np.cos(np.radians(LAT0)))
+    ax.set_aspect(1 / np.cos(np.radians(charts.LAT0)))
     outline = geo.city_outline()
     minx, miny, maxx, maxy = outline.bounds
-    clip = PathPatch(_geom_path(outline), facecolor="none", edgecolor="none")
+    clip = PathPatch(charts._geom_path(outline), facecolor="none", edgecolor="none")
     ax.add_patch(clip)
     hb = ax.hexbin(
         vis["lng"].astype(float), vis["lat"].astype(float), gridsize=(40, 26),
-        extent=(minx, maxx, miny, maxy), cmap=ROT_CMAP, norm=PowerNorm(0.5),
+        extent=(minx, maxx, miny, maxy), cmap=charts.ROT_CMAP, norm=PowerNorm(0.5),
         mincnt=0, linewidths=0.3, edgecolors="#F2F2F2",
     )
     hb.set_clip_path(clip)
-    ax.add_patch(PathPatch(_geom_path(outline), facecolor="none", edgecolor=INK, linewidth=1.6))
+    ax.add_patch(PathPatch(charts._geom_path(outline), facecolor="none", edgecolor=INK, linewidth=1.6))
     ax.set_xlim(minx - 0.005, maxx + 0.005)
     ax.set_ylim(miny - 0.005, maxy + 0.005)
 

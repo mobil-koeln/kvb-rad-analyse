@@ -59,9 +59,5 @@ fälschlich als Umsetzung gilt.
 
 * Karten: Stadtteile bzw. Waben eingefärbt von Weiß (keine Räder) bis Rot (`#E2001A`, die meisten).
   Die Dichtekarte nutzt eine Wurzelskala, damit neben der Innenstadt auch die Außenbezirke unterscheidbar bleiben.
-* Alle Grafiken sind dunkle Karten im Stil von [bvb-forecast](https://github.com/messeb/bvb-forecast),
-  direkt als SVG geschrieben ([`charts.py`](../src/kvb_rad/charts.py)): Kopfzeile, große Kennzahlen, darunter
-  Diagramm oder Karte. Die Stadtteil-Geometrie wird für die Darstellung leicht vereinfacht.
-* Die SVGs enthalten keine Zeitstempel und keine Zufalls-IDs. Die Geometrie bleibt von Lauf zu Lauf gleich, es
-  ändern sich nur Farben, Zahlen und Texte. Git speichert deshalb bei den Commits alle fünf Minuten nur kleine
-  Deltas; eine Karte ist rund 90 KB groß statt vorher 450–950 KB.
+* Alle Grafiken sind SVG ohne Zeitstempel. Die Geometrie bleibt von Lauf zu Lauf gleich, es ändern sich
+  nur Farben und Zahlen. Git speichert deshalb bei den Commits alle fünf Minuten nur kleine Deltas.

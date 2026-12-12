@@ -11,8 +11,15 @@ import numpy as np
 import pandas as pd
 
 from . import charts, stats
-from .charts import de
 from .config import TZ, images_dir, root
+
+
+def de(x: float, nd: int = 0) -> str:
+    """Deutsche Zahlenschreibweise: 12.345,6"""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "–"
+    s = f"{x:,.{nd}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def when(ts) -> str:
@@ -20,14 +27,6 @@ def when(ts) -> str:
         return "–"
     t = pd.Timestamp(ts).tz_convert(TZ)
     return f"{t.day}. {stats.MONATE[t.month - 1]} {t.year}, {t:%H:%M} Uhr"
-
-
-def short_when(ts) -> str:
-    """Kurzer Stand für Kartenköpfe: 12. Dez 2026 · 07:37 Uhr"""
-    if ts is None:
-        return "noch kein Abruf"
-    t = pd.Timestamp(ts).tz_convert(TZ)
-    return f"{t.day}. {stats.MONATE[t.month - 1][:3]} {t.year} · {t:%H:%M} Uhr"
 
 
 def hours_text(h: float) -> str:
@@ -110,26 +109,6 @@ def build(now: datetime | None = None) -> None:
         ["l", "r"],
     )
 
-    stand_kurz = short_when(h["letzter_abruf"])
-    charts.overview_card(
-        img / "auf-einen-blick.svg",
-        f"Stand {stand_kurz}",
-        [
-            (de(h["raeder_sichtbar"]), "Räder im Feed"),
-            (de(h["fahrten_heute"]), "Fahrten heute"),
-            (f"{de(h['km_heute'], 1 if h['km_heute'] < 100 else 0)} km", "Strecke heute (Luftlinie)"),
-            (f"{de(h['kmh_heute'], 1)} km/h" if h["fahrten_heute"] else "– km/h", "Ø Tempo heute"),
-        ],
-        [
-            (f"an Station {de(h['an_station'])}", h["an_station"], charts.ROT),
-            (f"frei abgestellt {de(h['frei'])}", h["frei"], charts.TEXT2),
-        ],
-        (f"{de(h['raeder_bewegt_heute'])} Räder heute bewegt"
-         + (f" · Ø {de(h['km_schnitt_heute'] * 1000)} m je Fahrt · typisch {de(h['min_median_heute'])} min"
-            if h["fahrten_heute"] else "")),
-        f"davon {de(h['ausserhalb'])} außerhalb der Stadtgrenze",
-    )
-
     # --- Wer fährt am meisten --------------------------------------------------
     cells = []
     for p in pers:
@@ -154,13 +133,14 @@ def build(now: datetime | None = None) -> None:
     # --- Stadtteile -----------------------------------------------------------
     st = stats.stadtteil_table(vis)
     stand = when(h["letzter_abruf"])
-    uhr = pd.Timestamp(h["letzter_abruf"]).tz_convert(TZ).strftime("%H:%M Uhr") if h["letzter_abruf"] is not None else ""
     charts.choropleth(
-        st.set_index("nummer")["raeder"], img / "karte-stadtteile.svg", "Räder je Stadtteil", uhr,
-        de(int(st["raeder"].sum())), "Räder in Kölner Stadtteilen", "abgestellte Räder", "",
+        st.set_index("nummer")["raeder"], img / "karte-stadtteile.svg",
+        "KVB-Räder je Stadtteil", f"Abgestellte Räder, Stand {stand} · Weiß = keine, Rot = die meisten",
+        "Räder im Stadtteil",
     )
     charts.density(
-        vis["lat"].astype(float), vis["lng"].astype(float), img / "karte-dichte.svg", "Dichte", uhr,
+        vis["lat"].astype(float), vis["lng"].astype(float), img / "karte-dichte.svg",
+        "Wo die KVB-Räder stehen", f"Dichte der abgestellten Räder, Stand {stand} · Weiß = keine, Rot = die meisten",
     )
     top_st = st.sort_values("raeder", ascending=False).head(15)
     top_st = top_st.assign(
@@ -186,27 +166,19 @@ def build(now: datetime | None = None) -> None:
     hr = stats.hourly(t, snaps, now)
     ref_days = int(hr["ref_tage"].max())
     avg_label = f"Ø der letzten {ref_days} Tage" if ref_days else "Ø (noch keine Vortage)"
-    avg_short = f"Ø {ref_days} {'Tag' if ref_days == 1 else 'Tage'}" if ref_days else "Ø Vortage (noch keine)"
-    hf = hr["heute_fahrten"]
-    peak_h = int(hf.idxmax()) if hf.sum() else None
-    today_t = t[t["start"] >= day0]
-    ref_t = t[(t["start"] < day0) & (t["start"] >= day0 - pd.Timedelta(days=28))]
-    ref_m = ref_t["km"].mean() * 1000 if len(ref_t) else float("nan")
-    charts.hourly_card(
-        hf, hr["schnitt_fahrten"], img / "fahrten-pro-stunde.svg", "Fahrten", "pro Stunde",
-        de(int(hf.sum())), "Fahrten heute",
-        f"{peak_h:02d}–{peak_h + 1:02d} Uhr" if peak_h is not None else "–", "meiste Fahrten", avg_short,
+    charts.hourly_bars(
+        hr["heute_fahrten"], hr["schnitt_fahrten"], img / "fahrten-pro-stunde.svg",
+        "Fahrten pro Stunde", f"Begonnene Fahrten je Stunde, {pers[0].label}", "Fahrten", "heute", avg_label,
     )
-    charts.hourly_card(
-        hr["heute_km"] * 1000, hr["schnitt_km"] * 1000, img / "distanz-pro-stunde.svg", "Strecke",
-        "Ø Meter je Fahrt",
-        f"{de(today_t['km'].mean() * 1000)} m" if len(today_t) else "– m", "Ø je Fahrt heute",
-        f"{de(ref_m)} m" if not math.isnan(ref_m) else "–", avg_short, avg_short,
+    charts.hourly_bars(
+        hr["heute_km"] * 1000, hr["schnitt_km"] * 1000, img / "distanz-pro-stunde.svg",
+        "Ø Strecke je Fahrt nach Stunde", f"Luftlinie zwischen Start- und Zielort in Metern, {pers[0].label}",
+        "Meter", "heute", avg_label,
     )
-    charts.hourly_card(
-        hr["heute_kmh"], hr["schnitt_kmh"], img / "geschwindigkeit-pro-stunde.svg", "Tempo", "Ø km/h",
-        f"{de(h['kmh_heute'], 1)} km/h" if len(today_t) else "– km/h", "Ø heute (Luftlinie)",
-        f"{de(stats.speed(ref_t), 1)} km/h" if len(ref_t) else "–", avg_short, avg_short, nd=1,
+    charts.hourly_bars(
+        hr["heute_kmh"], hr["schnitt_kmh"], img / "geschwindigkeit-pro-stunde.svg",
+        "Ø Geschwindigkeit nach Stunde", f"Luftlinie geteilt durch geschätzte Fahrzeit in km/h, {pers[0].label}",
+        "km/h", "heute", avg_label,
     )
     ht = pd.DataFrame(
         {
@@ -237,8 +209,9 @@ def build(now: datetime | None = None) -> None:
     since30 = day0 - pd.Timedelta(days=29)
     starts = stats.starts_per_stadtteil(t, since30)
     charts.choropleth(
-        starts, img / "karte-fahrten.svg", "Wo Fahrten beginnen", "letzte 30 Tage",
-        de(int(starts.sum())), "begonnene Fahrten in Köln", "Fahrtbeginne je Stadtteil", "",
+        starts, img / "karte-fahrten.svg", "Wo Fahrten beginnen",
+        "Begonnene Fahrten je Stadtteil, letzte 30 Tage · Weiß = keine, Rot = die meisten",
+        "Begonnene Fahrten",
     )
     con = stats.connections(t, since30)
     if con.empty:
@@ -263,7 +236,7 @@ def build(now: datetime | None = None) -> None:
 
     # --- Verlauf --------------------------------------------------------------
     d = stats.daily(t, moves, snaps)
-    charts.daily_card(d, img / "verlauf.svg", "Fahrten pro Tag", stand_kurz, stats.WOCHENTAGE)
+    charts.daily_bars(d, img / "verlauf.svg", "Fahrten pro Tag", "Erkannte Fahrten je Kalendertag, höchstens die letzten 90 Tage")
     last = d.tail(14).iloc[::-1]
     if last.empty:
         blocks["verlauf"] = "_Noch keine Daten._"
