@@ -36,7 +36,7 @@ def build(path: Path | None = None) -> Path:
     body = [
         ("Wo stehen die Räder, welche fahren am meisten,", INK, 0.0),
         ("wann und wie schnell wird gefahren?", INK, 0.048),
-        ("Offene Daten · alle 10 Minuten aktualisiert", MUTED, 0.115),
+        ("Offene Daten · alle 5 Minuten aktualisiert", MUTED, 0.115),
     ]
     for text, color, dy in body:
         fig.text(x, top - 0.26 - dy, text, fontsize=17, color=color, va="top")

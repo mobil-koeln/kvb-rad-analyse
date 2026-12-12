@@ -8,7 +8,7 @@ nicht im Feed, sie lassen sich nur aus Positionswechseln ableiten.
 
 ## Bewegungen erkennen
 
-Jeder Abruf (alle zehn Minuten) wird mit der letzten bekannten Position jedes Rades verglichen
+Jeder Abruf (alle fünf Minuten) wird mit der letzten bekannten Position jedes Rades verglichen
 ([`collect.py`](../src/kvb_rad/collect.py)):
 
 1. Liegt die neue Position **mindestens 100 m** (Luftlinie) von der alten entfernt, entsteht eine Bewegung.
@@ -60,4 +60,4 @@ fälschlich als Umsetzung gilt.
 * Karten: Stadtteile bzw. Waben eingefärbt von Weiß (keine Räder) bis Rot (`#E2001A`, die meisten).
   Die Dichtekarte nutzt eine Wurzelskala, damit neben der Innenstadt auch die Außenbezirke unterscheidbar bleiben.
 * Alle Grafiken sind SVG ohne Zeitstempel. Die Geometrie bleibt von Lauf zu Lauf gleich, es ändern sich
-  nur Farben und Zahlen. Git speichert deshalb bei den Commits alle zehn Minuten nur kleine Deltas.
+  nur Farben und Zahlen. Git speichert deshalb bei den Commits alle fünf Minuten nur kleine Deltas.

@@ -5,7 +5,7 @@
 # mit src im Pfad läuft das Paket unabhängig davon.
 export PYTHONPATH := src
 UV := uv run --frozen
-INTERVAL ?= 600
+INTERVAL ?= 300
 
 help: ## Diese Hilfe
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
@@ -24,7 +24,7 @@ report: ## Statistiken, Grafiken und README neu erzeugen
 
 update: collect report ## Abruf und Bericht
 
-watch: ## Alle INTERVAL Sekunden (Standard 600) abrufen, bis Strg+C
+watch: ## Alle INTERVAL Sekunden (Standard 300) abrufen, bis Strg+C
 	@while true; do $(UV) kvb-rad collect || true; sleep $(INTERVAL); done
 
 social: ## Social-Preview-Bild (docs/social.png) erzeugen

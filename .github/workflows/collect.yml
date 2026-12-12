@@ -1,14 +1,14 @@
-# Liest alle zehn Minuten den KVB-Rad-Live-Feed, schreibt die Historie fort, erzeugt Statistiken,
+# Liest alle fünf Minuten den KVB-Rad-Live-Feed, schreibt die Historie fort, erzeugt Statistiken,
 # Grafiken und README neu und committet alles direkt nach main (kein Pull Request).
 #
 # Von Hand: Actions -> "Update KVB-Rad data" -> Run workflow.
 name: Update KVB-Rad data
 
 on:
-  # Minute 3, 13, 23, …: GitHub verzögert oder überspringt geplante Läufe zur vollen und halben Stunde
-  # am häufigsten. Ein neuer Zeitplan kann außerdem eine Weile brauchen, bis er zum ersten Mal startet.
+  # Den Takt gibt eine Azure Logic App vor: Sie startet alle fünf Minuten workflow_dispatch über die
+  # GitHub-API. GitHubs eigener Zeitplan hat in diesem Repo nie ausgelöst; er bleibt als Reserve stehen.
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"
+    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch:
 
 # Läufe dürfen sich nicht überholen, sonst fehlen Zeilen in den Logs.

@@ -4,7 +4,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Stand-12.%20Dezember%202026%2C%2007%3A33%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 12. Dezember 2026, 07:33 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.534-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.534"> <img src="https://img.shields.io/badge/Fahrten%20heute-0-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 0"></p>
 <!-- /generated:lastrun -->
 
-Ein offenes Datenprodukt zu den **KVB-Rädern in Köln**. Alle zehn Minuten liest eine Pipeline den
+Ein offenes Datenprodukt zu den **KVB-Rädern in Köln**. Alle fünf Minuten liest eine Pipeline den
 Live-Feed von nextbike, schreibt mit, **wo jedes Rad steht** und **wann es sich bewegt hat**, und erzeugt
 diese Seite neu.
 
@@ -235,7 +235,7 @@ wieder auf. Die Pipeline vergleicht deshalb jeden Abruf mit der letzten bekannte
 
 * Steht ein Rad **mindestens 100 m** vom letzten Ort entfernt, zählt das als Bewegung. Kleinere Sprünge sind GPS-Rauschen.
 * **Start** ist der letzte Abruf, in dem das Rad noch am alten Ort stand, **Ende** der erste Abruf am neuen Ort.
-  Bei zehn Minuten Abstand sind Zeiten also auf etwa zehn Minuten genau.
+  Bei fünf Minuten Abstand sind Zeiten also auf etwa fünf Minuten genau.
 * Die **Strecke** ist die Luftlinie zwischen Start und Ziel. Die echte Fahrstrecke ist länger.
 * Die **Fahrzeit** wird geschätzt: Ausleihe und Rückgabe liegen jeweils in der Mitte zwischen zwei Abrufen.
   Die **Ø Geschwindigkeit** ist die Summe aller Strecken geteilt durch die Summe aller Fahrzeiten.
@@ -257,16 +257,17 @@ make setup     # Abhängigkeiten installieren (uv sync)
 make collect   # einen Abruf machen und die Historie fortschreiben
 make report    # Statistiken, Grafiken und diese README neu erzeugen
 make update    # beides (wie die Pipeline)
-make watch     # alle 10 Minuten abrufen, bis Strg+C
+make watch     # alle 5 Minuten abrufen, bis Strg+C
 make test      # Tests
 make geo       # Stadtteil-Grenzen neu vom Geoportal Köln laden
 ```
 
 ## Automatisierung
 
-[`.github/workflows/collect.yml`](.github/workflows/collect.yml) läuft alle zehn Minuten: Feed abrufen,
-Historie fortschreiben, Grafiken und README neu erzeugen, committen. GitHub startet geplante Läufe
-manchmal verspätet, dann sind die Abstände größer. Über *Actions → Update KVB-Rad data → Run workflow*
+[`.github/workflows/collect.yml`](.github/workflows/collect.yml) läuft alle fünf Minuten: Feed abrufen,
+Historie fortschreiben, Grafiken und README neu erzeugen, committen. Den Takt gibt eine Azure Logic App
+vor, die den Workflow über die GitHub-API startet; GitHubs eigener Zeitplan bleibt als Reserve eingetragen.
+Fällt ein Lauf aus, ist der Abstand bis zum nächsten Abruf größer. Über *Actions → Update KVB-Rad data → Run workflow*
 lässt sich ein Lauf auch von Hand starten.
 
 ## Quellen und Lizenz
