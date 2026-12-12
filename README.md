@@ -1,7 +1,7 @@
 # KVB-Rad Analyse · Köln
 
 <!-- generated:lastrun -->
-<p align="center"><img src="https://img.shields.io/badge/Stand-12.%20Dezember%202026%2C%2007%3A47%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 12. Dezember 2026, 07:47 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.532-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.532"> <img src="https://img.shields.io/badge/Fahrten%20heute-14-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 14"></p>
+<p align="center"><img src="https://img.shields.io/badge/Stand-12.%20Dezember%202026%2C%2007%3A52%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 12. Dezember 2026, 07:52 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.536-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.536"> <img src="https://img.shields.io/badge/Fahrten%20heute-26-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 26"></p>
 <!-- /generated:lastrun -->
 
 Ein offenes Datenprodukt zu den **KVB-Rädern in Köln**. Alle fünf Minuten liest eine Pipeline den
@@ -26,19 +26,19 @@ diese Seite neu.
 <!-- generated:kennzahlen -->
 | Kennzahl | Wert |
 | :--- | ---: |
-| Räder im Feed (abgestellt, nicht in Fahrt) | 2.532 |
-| … davon an einer Station | 658 |
-| … davon frei im Stadtgebiet abgestellt | 1.874 |
+| Räder im Feed (abgestellt, nicht in Fahrt) | 2.536 |
+| … davon an einer Station | 661 |
+| … davon frei im Stadtgebiet abgestellt | 1.875 |
 | … davon außerhalb der Kölner Stadtgrenze | 84 |
-| Fahrten heute | 14 |
-| Bewegte Räder heute | 13 |
-| Gefahrene Strecke heute (Luftlinie) | 13,9 km |
-| Ø Strecke je Fahrt heute (Luftlinie) | 992 m |
-| Typische Fahrzeit heute (Median, geschätzt) | 4 min |
-| Ø Geschwindigkeit heute (Luftlinie) | 12,3 km/h |
-| Ø Geschwindigkeit letzte 7 Tage (Luftlinie) | 12,3 km/h |
-| Fahrten seit Beginn (12. Dezember 2026) | 14 |
-| Abrufe des Live-Feeds | 4 |
+| Fahrten heute | 26 |
+| Bewegte Räder heute | 25 |
+| Gefahrene Strecke heute (Luftlinie) | 36,2 km |
+| Ø Strecke je Fahrt heute (Luftlinie) | 1.391 m |
+| Typische Fahrzeit heute (Median, geschätzt) | 5 min |
+| Ø Geschwindigkeit heute (Luftlinie) | 12,6 km/h |
+| Ø Geschwindigkeit letzte 7 Tage (Luftlinie) | 12,6 km/h |
+| Fahrten seit Beginn (12. Dezember 2026) | 26 |
+| Abrufe des Live-Feeds | 5 |
 <!-- /generated:kennzahlen -->
 
 </details>
@@ -56,16 +56,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220119` | 1 | 2,1 | 2,1 |
-| 2 | `223801` | 1 | 2,0 | 2,0 |
-| 3 | `223092` | 1 | 1,8 | 1,8 |
-| 4 | `221602` | 1 | 1,6 | 1,6 |
-| 5 | `222196` | 1 | 1,5 | 1,5 |
-| 6 | `224346` | 1 | 1,4 | 1,4 |
-| 7 | `221774` | 1 | 0,9 | 0,9 |
-| 8 | `221154` | 1 | 0,8 | 0,8 |
-| 9 | `220381` | 1 | 0,6 | 0,6 |
-| 10 | `221499` | 1 | 0,5 | 0,5 |
+| 1 | `223874` | 1 | 4,0 | 4,0 |
+| 2 | `220027` | 1 | 3,5 | 3,5 |
+| 3 | `221807` | 1 | 2,9 | 2,9 |
+| 4 | `222315` | 1 | 2,7 | 2,7 |
+| 5 | `224667` | 1 | 2,6 | 2,6 |
+| 6 | `220119` | 1 | 2,1 | 2,1 |
+| 7 | `223801` | 1 | 2,0 | 2,0 |
+| 8 | `223092` | 1 | 1,8 | 1,8 |
+| 9 | `221602` | 1 | 1,6 | 1,6 |
+| 10 | `222196` | 1 | 1,5 | 1,5 |
 
 </td>
 <td valign="top">
@@ -74,16 +74,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220119` | 1 | 2,1 | 2,1 |
-| 2 | `223801` | 1 | 2,0 | 2,0 |
-| 3 | `223092` | 1 | 1,8 | 1,8 |
-| 4 | `221602` | 1 | 1,6 | 1,6 |
-| 5 | `222196` | 1 | 1,5 | 1,5 |
-| 6 | `224346` | 1 | 1,4 | 1,4 |
-| 7 | `221774` | 1 | 0,9 | 0,9 |
-| 8 | `221154` | 1 | 0,8 | 0,8 |
-| 9 | `220381` | 1 | 0,6 | 0,6 |
-| 10 | `221499` | 1 | 0,5 | 0,5 |
+| 1 | `223874` | 1 | 4,0 | 4,0 |
+| 2 | `220027` | 1 | 3,5 | 3,5 |
+| 3 | `221807` | 1 | 2,9 | 2,9 |
+| 4 | `222315` | 1 | 2,7 | 2,7 |
+| 5 | `224667` | 1 | 2,6 | 2,6 |
+| 6 | `220119` | 1 | 2,1 | 2,1 |
+| 7 | `223801` | 1 | 2,0 | 2,0 |
+| 8 | `223092` | 1 | 1,8 | 1,8 |
+| 9 | `221602` | 1 | 1,6 | 1,6 |
+| 10 | `222196` | 1 | 1,5 | 1,5 |
 
 </td>
 </tr>
@@ -94,16 +94,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220119` | 1 | 2,1 | 2,1 |
-| 2 | `223801` | 1 | 2,0 | 2,0 |
-| 3 | `223092` | 1 | 1,8 | 1,8 |
-| 4 | `221602` | 1 | 1,6 | 1,6 |
-| 5 | `222196` | 1 | 1,5 | 1,5 |
-| 6 | `224346` | 1 | 1,4 | 1,4 |
-| 7 | `221774` | 1 | 0,9 | 0,9 |
-| 8 | `221154` | 1 | 0,8 | 0,8 |
-| 9 | `220381` | 1 | 0,6 | 0,6 |
-| 10 | `221499` | 1 | 0,5 | 0,5 |
+| 1 | `223874` | 1 | 4,0 | 4,0 |
+| 2 | `220027` | 1 | 3,5 | 3,5 |
+| 3 | `221807` | 1 | 2,9 | 2,9 |
+| 4 | `222315` | 1 | 2,7 | 2,7 |
+| 5 | `224667` | 1 | 2,6 | 2,6 |
+| 6 | `220119` | 1 | 2,1 | 2,1 |
+| 7 | `223801` | 1 | 2,0 | 2,0 |
+| 8 | `223092` | 1 | 1,8 | 1,8 |
+| 9 | `221602` | 1 | 1,6 | 1,6 |
+| 10 | `222196` | 1 | 1,5 | 1,5 |
 
 </td>
 <td valign="top">
@@ -112,16 +112,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 
 | # | Rad | Fahrten | km | längste km |
 | ---: | :--- | ---: | ---: | ---: |
-| 1 | `220119` | 1 | 2,1 | 2,1 |
-| 2 | `223801` | 1 | 2,0 | 2,0 |
-| 3 | `223092` | 1 | 1,8 | 1,8 |
-| 4 | `221602` | 1 | 1,6 | 1,6 |
-| 5 | `222196` | 1 | 1,5 | 1,5 |
-| 6 | `224346` | 1 | 1,4 | 1,4 |
-| 7 | `221774` | 1 | 0,9 | 0,9 |
-| 8 | `221154` | 1 | 0,8 | 0,8 |
-| 9 | `220381` | 1 | 0,6 | 0,6 |
-| 10 | `221499` | 1 | 0,5 | 0,5 |
+| 1 | `223874` | 1 | 4,0 | 4,0 |
+| 2 | `220027` | 1 | 3,5 | 3,5 |
+| 3 | `221807` | 1 | 2,9 | 2,9 |
+| 4 | `222315` | 1 | 2,7 | 2,7 |
+| 5 | `224667` | 1 | 2,6 | 2,6 |
+| 6 | `220119` | 1 | 2,1 | 2,1 |
+| 7 | `223801` | 1 | 2,0 | 2,0 |
+| 8 | `223092` | 1 | 1,8 | 1,8 |
+| 9 | `221602` | 1 | 1,6 | 1,6 |
+| 10 | `222196` | 1 | 1,5 | 1,5 |
 
 </td>
 </tr>
@@ -145,16 +145,16 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 | # | Stadtteil | Stadtbezirk | Räder | je km² |
 | ---: | :--- | :--- | ---: | ---: |
 | 1 | Mülheim | Mülheim | 162 | 22,6 |
-| 2 | Sülz | Lindenthal | 125 | 24,2 |
-| 3 | Nippes | Nippes | 121 | 40,3 |
-| 4 | Altstadt/Nord | Innenstadt | 119 | 48,2 |
+| 2 | Sülz | Lindenthal | 124 | 24,0 |
+| 3 | Nippes | Nippes | 123 | 41,0 |
+| 4 | Altstadt/Nord | Innenstadt | 120 | 48,6 |
 | 5 | Zollstock | Rodenkirchen | 117 | 23,2 |
 | 6 | Lindenthal | Lindenthal | 94 | 12,3 |
-| 7 | Niehl | Nippes | 94 | 7,9 |
-| 8 | Ehrenfeld | Ehrenfeld | 94 | 24,8 |
-| 9 | Altstadt/Süd | Innenstadt | 79 | 34,1 |
-| 10 | Kalk | Kalk | 78 | 26,8 |
-| 11 | Neuehrenfeld | Ehrenfeld | 78 | 30,8 |
+| 7 | Ehrenfeld | Ehrenfeld | 94 | 24,8 |
+| 8 | Niehl | Nippes | 93 | 7,8 |
+| 9 | Kalk | Kalk | 79 | 27,2 |
+| 10 | Altstadt/Süd | Innenstadt | 78 | 33,7 |
+| 11 | Neuehrenfeld | Ehrenfeld | 77 | 30,4 |
 | 12 | Deutz | Innenstadt | 76 | 14,3 |
 | 13 | Neustadt/Süd | Innenstadt | 63 | 22,0 |
 | 14 | Bickendorf | Ehrenfeld | 59 | 25,6 |
@@ -166,13 +166,13 @@ In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 
 | Stadtbezirk | Räder | Anteil | je km² |
 | :--- | ---: | ---: | ---: |
-| Lindenthal | 404 | 16,5 % | 9,7 |
-| Innenstadt | 385 | 15,7 % | 23,5 |
-| Nippes | 376 | 15,4 % | 11,9 |
+| Lindenthal | 405 | 16,5 % | 9,7 |
+| Innenstadt | 386 | 15,7 % | 23,5 |
+| Nippes | 377 | 15,4 % | 11,9 |
 | Rodenkirchen | 312 | 12,7 % | 5,7 |
-| Ehrenfeld | 312 | 12,7 % | 13,0 |
-| Mülheim | 304 | 12,4 % | 5,8 |
-| Kalk | 224 | 9,2 % | 5,9 |
+| Ehrenfeld | 311 | 12,7 % | 12,9 |
+| Mülheim | 303 | 12,4 % | 5,7 |
+| Kalk | 227 | 9,3 % | 6,0 |
 | Porz | 81 | 3,3 % | 1,0 |
 | Chorweiler | 50 | 2,0 % | 0,7 |
 <!-- /generated:stadtteile -->
@@ -194,7 +194,7 @@ Die Geschwindigkeit ist Luftlinie geteilt durch die geschätzte Fahrzeit. Weil e
 Luftlinie, liegt die tatsächliche Fahrgeschwindigkeit etwas höher.
 
 <!-- generated:stunden -->
-Meiste Fahrten heute: **07–08 Uhr** (14 Fahrten). Ø Strecke heute: **992 m** Luftlinie, Ø Geschwindigkeit: **12,3 km/h**.
+Meiste Fahrten heute: **07–08 Uhr** (26 Fahrten). Ø Strecke heute: **1.391 m** Luftlinie, Ø Geschwindigkeit: **12,6 km/h**.
 
 <details>
 <summary>Tabelle: Fahrten, Ø Strecke und Ø Geschwindigkeit je Stunde</summary>
@@ -210,7 +210,7 @@ Noch keine Vortage erfasst.
 | 04–05 Uhr | 0 | – | – | – | – | – |
 | 05–06 Uhr | 0 | – | – | – | – | – |
 | 06–07 Uhr | 0 | – | – | – | – | – |
-| 07–08 Uhr | 14 | – | 992 | – | 12,3 | – |
+| 07–08 Uhr | 26 | – | 1.391 | – | 12,6 | – |
 | 08–09 Uhr | 0 | – | – | – | – | – |
 | 09–10 Uhr | 0 | – | – | – | – | – |
 | 10–11 Uhr | 0 | – | – | – | – | – |
@@ -244,12 +244,15 @@ Noch keine Vortage erfasst.
 | # | Verbindung | Fahrten | Ø km |
 | ---: | :--- | ---: | ---: |
 | 1 | Ehrenfeld ↔ Neuehrenfeld | 3 | 0,4 |
-| 2 | Lindenthal ↔ Neustadt/Süd | 2 | 0,8 |
-| 3 | Bickendorf ↔ Ossendorf | 1 | 0,9 |
-| 4 | Braunsfeld ↔ Ehrenfeld | 1 | 2,0 |
-| 5 | Ehrenfeld ↔ Lindenthal | 1 | 2,1 |
-| 6 | Neustadt/Süd ↔ Zollstock | 1 | 1,8 |
-| 7 | Nippes ↔ Weidenpesch | 1 | 1,5 |
+| 2 | Altstadt/Nord ↔ Nippes | 2 | 2,5 |
+| 3 | Junkersdorf ↔ Müngersdorf | 2 | 1,3 |
+| 4 | Humboldt/Gremberg ↔ Kalk | 2 | 0,6 |
+| 5 | Lindenthal ↔ Neustadt/Süd | 2 | 0,8 |
+| 6 | Braunsfeld ↔ Ehrenfeld | 1 | 2,0 |
+| 7 | Bickendorf ↔ Ossendorf | 1 | 0,9 |
+| 8 | Altstadt/Nord ↔ Altstadt/Süd | 1 | 0,2 |
+| 9 | Ehrenfeld ↔ Nippes | 1 | 2,7 |
+| 10 | Ehrenfeld ↔ Lindenthal | 1 | 2,1 |
 <!-- /generated:verbindungen -->
 
 **Am längsten unbewegt** (Räder, die gerade im Feed stehen; gemessen seit Beginn der Aufzeichnung)
@@ -257,16 +260,16 @@ Noch keine Vortage erfasst.
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `29852` | Bickendorf | 17 min |
-| 2 | `223805` | Zollstock | 17 min |
-| 3 | `223796` | Anna-Lindh-Str. | 17 min |
-| 4 | `223797` | Sülz | 17 min |
-| 5 | `223798` | Sülz | 17 min |
-| 6 | `223799` | Neuehrenfeld | 17 min |
-| 7 | `223800` | Raderberg | 17 min |
-| 8 | `223803` | Bilderstöckchen | 17 min |
-| 9 | `223804` | Kalk | 17 min |
-| 10 | `223806` | Zollstock | 17 min |
+| 1 | `225108` | Ehrenfeld | 19 min |
+| 2 | `29852` | Bickendorf | 19 min |
+| 3 | `220000` | außerhalb Kölns | 19 min |
+| 4 | `220001` | Maritim | 19 min |
+| 5 | `220003` | Ehrenfeld | 19 min |
+| 6 | `220004` | Zollstock | 19 min |
+| 7 | `220005` | Obenmarspforten | 19 min |
+| 8 | `220006` | Zündorf Ranzeler Str. | 19 min |
+| 9 | `225054` | Mülheim | 19 min |
+| 10 | `225056` | Neustadt/Nord | 19 min |
 <!-- /generated:standzeit -->
 
 ## Verlauf
@@ -278,7 +281,7 @@ Noch keine Vortage erfasst.
 <!-- generated:verlauf -->
 | Tag | Fahrten | km | Umsetzungen | Ø Räder im Feed | Abrufe |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Sa 12.12. | 14 | 13,9 | 0 | 2.532 | 4 |
+| Sa 12.12. | 26 | 36,2 | 0 | 2.533 | 5 |
 <!-- /generated:verlauf -->
 
 ## So entstehen die Zahlen
