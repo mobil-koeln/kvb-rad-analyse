@@ -153,14 +153,14 @@ z
     </g>
     <g id="ytick_2">
      <g id="line2d_5">
-      <path d="M 53.328906 188.758492 
-L 555.528906 188.758492 
+      <path d="M 53.328906 190.510624 
+L 555.528906 190.510624 
 " clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_4">
       <!-- 500 -->
-      <g style="fill: #6b6b6b" transform="translate(30.741406 192.55732) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(30.741406 194.309452) scale(0.1 -0.1)">
        <defs>
         <path id="DejaVuSans-18" d="M 691 4666 
 L 3169 4666 
@@ -196,14 +196,14 @@ z
     </g>
     <g id="ytick_3">
      <g id="line2d_7">
-      <path d="M 53.328906 148.879976 
-L 555.528906 148.879976 
+      <path d="M 53.328906 152.384239 
+L 555.528906 152.384239 
 " clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_5">
       <!-- 1.000 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 152.678804) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(21.200781 156.183067) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-14"/>
        <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(95.40625 0)"/>
@@ -214,14 +214,14 @@ L 555.528906 148.879976
     </g>
     <g id="ytick_4">
      <g id="line2d_9">
-      <path d="M 53.328906 109.001459 
-L 555.528906 109.001459 
+      <path d="M 53.328906 114.257854 
+L 555.528906 114.257854 
 " clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_6">
       <!-- 1.500 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 112.800287) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(21.200781 118.056682) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-14"/>
        <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-18" transform="translate(95.40625 0)"/>
@@ -232,14 +232,14 @@ L 555.528906 109.001459
     </g>
     <g id="ytick_5">
      <g id="line2d_11">
-      <path d="M 53.328906 69.122942 
-L 555.528906 69.122942 
+      <path d="M 53.328906 76.131469 
+L 555.528906 76.131469 
 " clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_7">
       <!-- 2.000 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 72.92177) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(21.200781 79.930297) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-15"/>
        <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-13" transform="translate(95.40625 0)"/>
@@ -250,14 +250,14 @@ L 555.528906 69.122942
     </g>
     <g id="ytick_6">
      <g id="line2d_13">
-      <path d="M 53.328906 29.244426 
-L 555.528906 29.244426 
+      <path d="M 53.328906 38.005084 
+L 555.528906 38.005084 
 " clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_8">
       <!-- 2.500 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 33.043254) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(21.200781 41.803912) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-15"/>
        <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-18" transform="translate(95.40625 0)"/>
@@ -540,8 +540,8 @@ z
    <g id="patch_4">
     <path d="M 337.039296 228.637009 
 L 532.701634 228.637009 
-L 532.701634 228.637009 
-L 337.039296 228.637009 
+L 532.701634 168.473573 
+L 337.039296 168.473573 
 z
 " clip-path="url(#pee769665f4)" style="fill: #e2001a"/>
    </g>
