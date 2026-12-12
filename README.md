@@ -1,7 +1,7 @@
 # KVB-Rad Analyse · Köln
 
 <!-- generated:lastrun -->
-<p align="center"><img src="https://img.shields.io/badge/Stand-12.%20Dezember%202026%2C%2007%3A27%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 12. Dezember 2026, 07:27 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.533-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.533"> <img src="https://img.shields.io/badge/Fahrten%20heute-791-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 791"></p>
+<p align="center"><img src="https://img.shields.io/badge/Stand-12.%20Dezember%202026%2C%2007%3A32%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 12. Dezember 2026, 07:32 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.540-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.540"> <img src="https://img.shields.io/badge/Fahrten%20heute-803-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 803"></p>
 <!-- /generated:lastrun -->
 
 Ein offenes Datenprodukt zu den **KVB-Rädern in Köln**. Alle zehn Minuten liest eine Pipeline den
@@ -18,19 +18,19 @@ diese Seite neu.
 <!-- generated:kennzahlen -->
 | Kennzahl | Wert |
 | :--- | ---: |
-| Räder im Feed (abgestellt, nicht in Fahrt) | 2.533 |
-| … davon an einer Station | 657 |
-| … davon frei im Stadtgebiet abgestellt | 1.876 |
+| Räder im Feed (abgestellt, nicht in Fahrt) | 2.540 |
+| … davon an einer Station | 660 |
+| … davon frei im Stadtgebiet abgestellt | 1.880 |
 | … davon außerhalb der Kölner Stadtgrenze | 83 |
-| Fahrten heute | 791 |
-| Bewegte Räder heute | 791 |
-| Gefahrene Strecke heute (Luftlinie) | 1.823,0 km |
-| Ø Strecke je Fahrt heute (Luftlinie) | 2.305 m |
+| Fahrten heute | 803 |
+| Bewegte Räder heute | 801 |
+| Gefahrene Strecke heute (Luftlinie) | 1.846,1 km |
+| Ø Strecke je Fahrt heute (Luftlinie) | 2.299 m |
 | Typische Fahrzeit heute (Median, geschätzt) | 143 min |
 | Ø Geschwindigkeit heute (Luftlinie) | 1,0 km/h |
 | Ø Geschwindigkeit letzte 7 Tage (Luftlinie) | 1,8 km/h |
-| Fahrten seit Beginn (11. Dezember 2026) | 3.067 |
-| Abrufe des Live-Feeds | 16 |
+| Fahrten seit Beginn (11. Dezember 2026) | 3.079 |
+| Abrufe des Live-Feeds | 17 |
 <!-- /generated:kennzahlen -->
 
 ## Welche Räder fahren am meisten?
@@ -142,17 +142,17 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 | 2 | Sülz | Lindenthal | 126 | 24,4 |
 | 3 | Nippes | Nippes | 123 | 41,0 |
 | 4 | Zollstock | Rodenkirchen | 119 | 23,6 |
-| 5 | Altstadt/Nord | Innenstadt | 115 | 46,6 |
+| 5 | Altstadt/Nord | Innenstadt | 117 | 47,4 |
 | 6 | Lindenthal | Lindenthal | 95 | 12,4 |
-| 7 | Niehl | Nippes | 94 | 7,9 |
-| 8 | Ehrenfeld | Ehrenfeld | 93 | 24,6 |
+| 7 | Ehrenfeld | Ehrenfeld | 94 | 24,8 |
+| 8 | Niehl | Nippes | 94 | 7,9 |
 | 9 | Kalk | Kalk | 80 | 27,5 |
 | 10 | Altstadt/Süd | Innenstadt | 79 | 34,1 |
 | 11 | Neuehrenfeld | Ehrenfeld | 78 | 30,8 |
 | 12 | Deutz | Innenstadt | 77 | 14,5 |
 | 13 | Humboldt/Gremberg | Kalk | 60 | 21,1 |
-| 14 | Bilderstöckchen | Nippes | 59 | 15,8 |
-| 15 | Neustadt/Süd | Innenstadt | 57 | 19,9 |
+| 14 | Bilderstöckchen | Nippes | 60 | 16,0 |
+| 15 | Neustadt/Süd | Innenstadt | 59 | 20,6 |
 
 In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 
@@ -160,12 +160,12 @@ In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 
 | Stadtbezirk | Räder | Anteil | je km² |
 | :--- | ---: | ---: | ---: |
-| Lindenthal | 407 | 16,6 % | 9,8 |
-| Innenstadt | 379 | 15,5 % | 23,1 |
-| Nippes | 376 | 15,3 % | 11,9 |
-| Rodenkirchen | 315 | 12,9 % | 5,8 |
-| Ehrenfeld | 310 | 12,7 % | 12,9 |
-| Mülheim | 303 | 12,4 % | 5,7 |
+| Lindenthal | 408 | 16,6 % | 9,8 |
+| Innenstadt | 382 | 15,5 % | 23,3 |
+| Nippes | 377 | 15,3 % | 11,9 |
+| Rodenkirchen | 315 | 12,8 % | 5,8 |
+| Ehrenfeld | 312 | 12,7 % | 13,0 |
+| Mülheim | 303 | 12,3 % | 5,7 |
 | Kalk | 230 | 9,4 % | 6,1 |
 | Porz | 80 | 3,3 % | 1,0 |
 | Chorweiler | 50 | 2,0 % | 0,7 |
@@ -193,7 +193,7 @@ Die Geschwindigkeit ist Luftlinie geteilt durch die geschätzte Fahrzeit. Weil e
 Luftlinie, liegt die tatsächliche Fahrgeschwindigkeit etwas höher.
 
 <!-- generated:stunden -->
-Meiste Fahrten heute: **00–01 Uhr** (791 Fahrten). Ø Strecke heute: **2.305 m** Luftlinie, Ø Geschwindigkeit: **1,0 km/h**.
+Meiste Fahrten heute: **00–01 Uhr** (801 Fahrten). Ø Strecke heute: **2.299 m** Luftlinie, Ø Geschwindigkeit: **1,0 km/h**.
 
 <details>
 <summary>Tabelle: Fahrten, Ø Strecke und Ø Geschwindigkeit je Stunde</summary>
@@ -202,14 +202,14 @@ Meiste Fahrten heute: **00–01 Uhr** (791 Fahrten). Ø Strecke heute: **2.305 m
 
 | Stunde | Fahrten heute | Fahrten Vortage | Ø Meter heute | Ø Meter Vortage | Ø km/h heute | Ø km/h Vortage |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 00–01 Uhr | 791 | – | 2.305 | – | 1,0 | – |
+| 00–01 Uhr | 801 | – | 2.302 | – | 1,0 | – |
 | 01–02 Uhr | 0 | – | – | – | – | – |
 | 02–03 Uhr | 0 | – | – | – | – | – |
 | 03–04 Uhr | 0 | – | – | – | – | – |
 | 04–05 Uhr | 0 | – | – | – | – | – |
 | 05–06 Uhr | 0 | – | – | – | – | – |
 | 06–07 Uhr | 0 | – | – | – | – | – |
-| 07–08 Uhr | 0 | – | – | – | – | – |
+| 07–08 Uhr | 2 | – | 1.010 | – | 26,0 | – |
 | 08–09 Uhr | 0 | – | – | – | – | – |
 | 09–10 Uhr | 0 | – | – | – | – | – |
 | 10–11 Uhr | 0 | – | – | – | – | – |
@@ -246,10 +246,10 @@ Meiste Fahrten heute: **00–01 Uhr** (791 Fahrten). Ø Strecke heute: **2.305 m
 | 2 | Altstadt/Süd ↔ Neustadt/Süd | 81 | 1,1 |
 | 3 | Ehrenfeld ↔ Neustadt/Nord | 78 | 2,1 |
 | 4 | Ehrenfeld ↔ Neuehrenfeld | 65 | 1,1 |
-| 5 | Lindenthal ↔ Sülz | 56 | 1,4 |
+| 5 | Lindenthal ↔ Sülz | 57 | 1,4 |
 | 6 | Neustadt/Nord ↔ Nippes | 55 | 1,5 |
-| 7 | Altstadt/Nord ↔ Altstadt/Süd | 52 | 1,4 |
-| 8 | Ehrenfeld ↔ Neustadt/Süd | 51 | 2,7 |
+| 7 | Ehrenfeld ↔ Neustadt/Süd | 52 | 2,7 |
+| 8 | Altstadt/Nord ↔ Altstadt/Süd | 52 | 1,4 |
 | 9 | Lindenthal ↔ Neustadt/Süd | 48 | 1,8 |
 | 10 | Neustadt/Süd ↔ Zollstock | 44 | 1,7 |
 <!-- /generated:verbindungen -->
@@ -262,13 +262,13 @@ Meiste Fahrten heute: **00–01 Uhr** (791 Fahrten). Ø Strecke heute: **2.305 m
 | 1 | `225106` | Urbach | 12 Std. |
 | 2 | `29852` | Bickendorf | 12 Std. |
 | 3 | `220000` | außerhalb Kölns | 12 Std. |
-| 4 | `225058` | Mülheim | 12 Std. |
-| 5 | `225041` | Feuerbachstraße/Böcklinstr | 12 Std. |
-| 6 | `225042` | Klettenberg | 12 Std. |
-| 7 | `225046` | St Andreas (R) | 12 Std. |
-| 8 | `225047` | Humboldt/Gremberg | 12 Std. |
-| 9 | `225050` | Zollstock | 12 Std. |
-| 10 | `225035` | (H) Humboldtstr | 12 Std. |
+| 4 | `225100` | Longerich (R) | 12 Std. |
+| 5 | `220003` | Ehrenfeld | 12 Std. |
+| 6 | `225046` | St Andreas (R) | 12 Std. |
+| 7 | `225047` | Humboldt/Gremberg | 12 Std. |
+| 8 | `225050` | Zollstock | 12 Std. |
+| 9 | `225039` | Lindenthal | 12 Std. |
+| 10 | `225041` | Feuerbachstraße/Böcklinstr | 12 Std. |
 <!-- /generated:standzeit -->
 
 ## Verlauf
@@ -280,7 +280,7 @@ Meiste Fahrten heute: **00–01 Uhr** (791 Fahrten). Ø Strecke heute: **2.305 m
 <!-- generated:verlauf -->
 | Tag | Fahrten | km | Umsetzungen | Ø Räder im Feed | Abrufe |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Sa 12.12. | 791 | 1.823,0 | 10 | 2.511 | 3 |
+| Sa 12.12. | 803 | 1.846,1 | 10 | 2.518 | 4 |
 | Fr 11.12. | 2.276 | 4.041,2 | 19 | 2.403 | 13 |
 <!-- /generated:verlauf -->
 
