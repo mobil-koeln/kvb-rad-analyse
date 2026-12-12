@@ -15,6 +15,14 @@ diese Seite neu.
 
 ## Auf einen Blick
 
+<p align="center">
+  <img src="docs/images/auf-einen-blick.svg" width="800"
+       alt="Übersichtskarte: Räder im Feed, Fahrten heute, gefahrene Strecke und Ø Tempo heute, dazu die Aufteilung der Räder auf Stationen und frei abgestellte Räder">
+</p>
+
+<details>
+<summary>Alle Kennzahlen als Tabelle</summary>
+
 <!-- generated:kennzahlen -->
 | Kennzahl | Wert |
 | :--- | ---: |
@@ -32,6 +40,8 @@ diese Seite neu.
 | Fahrten seit Beginn (12. Dezember 2026) | 14 |
 | Abrufe des Live-Feeds | 4 |
 <!-- /generated:kennzahlen -->
+
+</details>
 
 ## Welche Räder fahren am meisten?
 
@@ -123,13 +133,9 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 <table>
   <tr>
     <td width="50%"><img src="docs/images/karte-stadtteile.svg" width="100%"
-       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten)"></td>
+       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten), daneben die Stadtteile mit den meisten Rädern"></td>
     <td width="50%"><img src="docs/images/karte-dichte.svg" width="100%"
-       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten)"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Räder je Stadtteil</sub></td>
-    <td align="center"><sub>Dichte der Räder in Waben</sub></td>
+       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten), daneben die Räder je Stadtbezirk"></td>
   </tr>
 </table>
 
@@ -144,8 +150,8 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 | 4 | Altstadt/Nord | Innenstadt | 119 | 48,2 |
 | 5 | Zollstock | Rodenkirchen | 117 | 23,2 |
 | 6 | Lindenthal | Lindenthal | 94 | 12,3 |
-| 7 | Ehrenfeld | Ehrenfeld | 94 | 24,8 |
-| 8 | Niehl | Nippes | 94 | 7,9 |
+| 7 | Niehl | Nippes | 94 | 7,9 |
+| 8 | Ehrenfeld | Ehrenfeld | 94 | 24,8 |
 | 9 | Altstadt/Süd | Innenstadt | 79 | 34,1 |
 | 10 | Kalk | Kalk | 78 | 26,8 |
 | 11 | Neuehrenfeld | Ehrenfeld | 78 | 30,8 |
@@ -176,16 +182,11 @@ In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 <table>
   <tr>
     <td width="33%"><img src="docs/images/fahrten-pro-stunde.svg" width="100%"
-       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
     <td width="33%"><img src="docs/images/distanz-pro-stunde.svg" width="100%"
-       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
     <td width="33%"><img src="docs/images/geschwindigkeit-pro-stunde.svg" width="100%"
-       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Fahrten pro Stunde</sub></td>
-    <td align="center"><sub>Ø Strecke je Fahrt</sub></td>
-    <td align="center"><sub>Ø Geschwindigkeit</sub></td>
+       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
   </tr>
 </table>
 
@@ -245,8 +246,8 @@ Noch keine Vortage erfasst.
 | 1 | Ehrenfeld ↔ Neuehrenfeld | 3 | 0,4 |
 | 2 | Lindenthal ↔ Neustadt/Süd | 2 | 0,8 |
 | 3 | Bickendorf ↔ Ossendorf | 1 | 0,9 |
-| 4 | Ehrenfeld ↔ Lindenthal | 1 | 2,1 |
-| 5 | Braunsfeld ↔ Ehrenfeld | 1 | 2,0 |
+| 4 | Braunsfeld ↔ Ehrenfeld | 1 | 2,0 |
+| 5 | Ehrenfeld ↔ Lindenthal | 1 | 2,1 |
 | 6 | Neustadt/Süd ↔ Zollstock | 1 | 1,8 |
 | 7 | Nippes ↔ Weidenpesch | 1 | 1,5 |
 <!-- /generated:verbindungen -->
@@ -256,16 +257,16 @@ Noch keine Vortage erfasst.
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `225108` | Ehrenfeld | 14 min |
-| 2 | `29852` | Bickendorf | 14 min |
-| 3 | `220000` | außerhalb Kölns | 14 min |
-| 4 | `220001` | Maritim | 14 min |
-| 5 | `225054` | Mülheim | 14 min |
-| 6 | `225056` | Neustadt/Nord | 14 min |
-| 7 | `225057` | Neuehrenfeld | 14 min |
-| 8 | `225058` | Mülheim | 14 min |
-| 9 | `225061` | Humboldt/Gremberg | 14 min |
-| 10 | `225064` | Niehl | 14 min |
+| 1 | `29852` | Bickendorf | 17 min |
+| 2 | `223805` | Zollstock | 17 min |
+| 3 | `223796` | Anna-Lindh-Str. | 17 min |
+| 4 | `223797` | Sülz | 17 min |
+| 5 | `223798` | Sülz | 17 min |
+| 6 | `223799` | Neuehrenfeld | 17 min |
+| 7 | `223800` | Raderberg | 17 min |
+| 8 | `223803` | Bilderstöckchen | 17 min |
+| 9 | `223804` | Kalk | 17 min |
+| 10 | `223806` | Zollstock | 17 min |
 <!-- /generated:standzeit -->
 
 ## Verlauf
