@@ -15,6 +15,14 @@ diese Seite neu.
 
 ## Auf einen Blick
 
+<p align="center">
+  <img src="docs/images/auf-einen-blick.svg" width="800"
+       alt="Übersichtskarte: Räder im Feed, Fahrten heute, gefahrene Strecke und Ø Tempo heute, dazu die Aufteilung der Räder auf Stationen und frei abgestellte Räder">
+</p>
+
+<details>
+<summary>Alle Kennzahlen als Tabelle</summary>
+
 <!-- generated:kennzahlen -->
 | Kennzahl | Wert |
 | :--- | ---: |
@@ -32,6 +40,8 @@ diese Seite neu.
 | Fahrten seit Beginn (12. Dezember 2026) | 7 |
 | Abrufe des Live-Feeds | 3 |
 <!-- /generated:kennzahlen -->
+
+</details>
 
 ## Welche Räder fahren am meisten?
 
@@ -111,10 +121,6 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
     <td width="50%"><img src="docs/images/karte-dichte.svg" width="100%"
        alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten)"></td>
   </tr>
-  <tr>
-    <td align="center"><sub>Räder je Stadtteil</sub></td>
-    <td align="center"><sub>Dichte der Räder in Waben</sub></td>
-  </tr>
 </table>
 
 <!-- generated:stadtteile -->
@@ -130,13 +136,13 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 | 6 | Niehl | Nippes | 94 | 7,9 |
 | 7 | Ehrenfeld | Ehrenfeld | 94 | 24,8 |
 | 8 | Lindenthal | Lindenthal | 93 | 12,2 |
-| 9 | Altstadt/Süd | Innenstadt | 79 | 34,1 |
-| 10 | Kalk | Kalk | 79 | 27,2 |
+| 9 | Kalk | Kalk | 79 | 27,2 |
+| 10 | Altstadt/Süd | Innenstadt | 79 | 34,1 |
 | 11 | Neuehrenfeld | Ehrenfeld | 77 | 30,4 |
 | 12 | Deutz | Innenstadt | 76 | 14,3 |
 | 13 | Neustadt/Süd | Innenstadt | 64 | 22,4 |
-| 14 | Bickendorf | Ehrenfeld | 59 | 25,6 |
-| 15 | Bilderstöckchen | Nippes | 59 | 15,8 |
+| 14 | Bilderstöckchen | Nippes | 59 | 15,8 |
+| 15 | Bickendorf | Ehrenfeld | 59 | 25,6 |
 
 In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 
@@ -160,16 +166,11 @@ In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 <table>
   <tr>
     <td width="33%"><img src="docs/images/fahrten-pro-stunde.svg" width="100%"
-       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
     <td width="33%"><img src="docs/images/distanz-pro-stunde.svg" width="100%"
-       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
+       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
     <td width="33%"><img src="docs/images/geschwindigkeit-pro-stunde.svg" width="100%"
-       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als Linie"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Fahrten pro Stunde</sub></td>
-    <td align="center"><sub>Ø Strecke je Fahrt</sub></td>
-    <td align="center"><sub>Ø Geschwindigkeit</sub></td>
+       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
   </tr>
 </table>
 
@@ -217,7 +218,7 @@ Noch keine Vortage erfasst.
 ## Wohin wird gefahren?
 
 <p align="center">
-  <img src="docs/images/karte-fahrten.svg" width="800"
+  <img src="docs/images/karte-fahrten.svg" width="400"
        alt="Karte der Kölner Stadtteile, eingefärbt nach der Zahl der dort begonnenen Fahrten in den letzten 30 Tagen">
 </p>
 
@@ -237,16 +238,16 @@ Noch keine Vortage erfasst.
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `225108` | Ehrenfeld | 9 min |
-| 2 | `29852` | Bickendorf | 9 min |
-| 3 | `220000` | außerhalb Kölns | 9 min |
-| 4 | `220001` | Maritim | 9 min |
-| 5 | `220003` | Ehrenfeld | 9 min |
-| 6 | `225054` | Mülheim | 9 min |
-| 7 | `225056` | Neustadt/Nord | 9 min |
-| 8 | `225057` | Neuehrenfeld | 9 min |
-| 9 | `225058` | Mülheim | 9 min |
-| 10 | `225061` | Humboldt/Gremberg | 9 min |
+| 1 | `29852` | Bickendorf | 12 min |
+| 2 | `223812` | Humboldt/Gremberg | 12 min |
+| 3 | `223800` | Raderberg | 12 min |
+| 4 | `223803` | Bilderstöckchen | 12 min |
+| 5 | `223804` | Kalk | 12 min |
+| 6 | `223805` | Zollstock | 12 min |
+| 7 | `223806` | Zollstock | 12 min |
+| 8 | `223808` | Mülheim | 12 min |
+| 9 | `223810` | Mülheim | 12 min |
+| 10 | `223813` | Humboldt/Gremberg | 12 min |
 <!-- /generated:standzeit -->
 
 ## Verlauf

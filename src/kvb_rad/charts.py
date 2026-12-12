@@ -1,177 +1,397 @@
-"""SVG-Grafiken für die README (matplotlib, deterministisch)."""
+"""Grafiken für die README als handgeschriebene SVG-Karten im dunklen Kartenstil.
+
+Jede Grafik ist eine abgerundete dunkle Karte mit Kopfzeile, großen Kennzahlen und dem Diagramm bzw. der
+Karte darunter. Die Dateien enthalten keine Zeitstempel oder Zufalls-IDs: Zwei Läufe unterscheiden sich nur in
+Farben, Zahlen und Texten, das hält die Git-Deltas bei Commits alle fünf Minuten klein.
+"""
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
+from xml.sax.saxutils import escape
 
-import matplotlib
+import numpy as np
+import pandas as pd
+from shapely.geometry import Point
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap, Normalize, PowerNorm  # noqa: E402
-from matplotlib.patches import PathPatch  # noqa: E402
-from matplotlib.path import Path as MplPath  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
+from . import geo
+from .config import ROT
 
-from . import geo  # noqa: E402
-from .config import GRAU, ROT  # noqa: E402
-
-INK = "#1A1A1A"
-MUTED = "#6B6B6B"
-GRID = "#E6E6E6"
+# Kartenstil, abgestimmt auf die Karten in messeb/bvb-forecast; Akzent ist Rot statt Gelb.
+CARD, BORDER, PANEL = "#161B22", "#30363D", "#2A3038"
+TEXT, TEXT2, MUTED, FAINT = "#FFFFFF", "#C9D1D9", "#9AA4B2", "#6E7681"
+AVG = "#AEB7C2"
+ROT_DUNKEL = "#B3172B"
+FONT = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 LAT0 = 50.94
+KX = math.cos(math.radians(LAT0))  # Längengrade sind in Köln kürzer als Breitengrade
 
-ROT_CMAP = LinearSegmentedColormap.from_list("weiss_rot", ["#FFFFFF", ROT])
-
-plt.rcParams.update(
-    {
-        "svg.hashsalt": "kvb-rad",
-        "font.family": "DejaVu Sans",
-        "font.size": 10,
-        "axes.edgecolor": GRID,
-        "axes.labelcolor": MUTED,
-        "xtick.color": MUTED,
-        "ytick.color": MUTED,
-        "text.color": INK,
-    }
-)
+_WHITE = np.array([255, 255, 255])
+_RED = np.array([int(ROT[i:i + 2], 16) for i in (1, 3, 5)])
 
 
-def _save(fig, path: Path) -> None:
-    """SVG ohne Zeitstempel: bei unveränderter Geometrie unterscheiden sich zwei Läufe nur in
-    Farben und Zahlen, das hält die Git-Deltas klein."""
+# --- Grundbausteine -------------------------------------------------------------------------------
+
+def de(x: float | None, nd: int = 0) -> str:
+    """Deutsche Zahlenschreibweise: 12.345,6"""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "–"
+    s = f"{x:,.{nd}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def ramp(t: float) -> str:
+    """Weiß (0) bis Rot (1)."""
+    t = min(max(float(t), 0.0), 1.0)
+    r, g, b = np.rint(_WHITE + (_RED - _WHITE) * t).astype(int)
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+def _text(x, y, s, size, fill, weight="normal", anchor="start", spacing=0.0, extra="") -> str:
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" '
+            f'fill="{fill}" text-anchor="{anchor}" letter-spacing="{spacing}"{extra}>{escape(str(s))}</text>')
+
+
+def _open(w: int, h: int, label: str) -> list[str]:
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+            f'role="img" aria-label="{escape(label, {chr(34): "&quot;"})}">',
+            f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{CARD}" stroke="{BORDER}"/>']
+
+
+def _header(out: list[str], w: int, title: str, meta: str) -> None:
+    out.append(f'<rect x="24" y="21" width="4" height="17" rx="2" fill="{ROT}"/>')
+    out.append(_text(36, 35, title.upper(), 13, TEXT, "700", spacing=1.4))
+    if meta:
+        out.append(_text(w - 24, 35, meta.upper(), 11.5, MUTED, "600", "end", 1.1))
+
+
+def _hero(out: list[str], x: float, value: str, label: str, size: float = 32, anchor="start",
+          color: str = TEXT, y: float = 84) -> None:
+    out.append(_text(x, y, value, size, color, "800", anchor))
+    out.append(_text(x, y + 20, label, 12, MUTED, anchor=anchor))
+
+
+def _write(out: list[str], path: Path) -> None:
+    out.append("</svg>")
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None}, facecolor="white")
-    plt.close(fig)
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
-def _geom_path(geom) -> MplPath:
-    polys = getattr(geom, "geoms", [geom])
-    paths = []
-    for p in polys:
-        for ring in [p.exterior, *p.interiors]:
-            paths.append(MplPath(np.asarray(ring.coords)[:, :2], closed=True))
-    return MplPath.make_compound_path(*paths)
+def _nice(v: float) -> float:
+    if not v or v <= 0 or math.isnan(v):
+        return 1.0
+    e = 10 ** math.floor(math.log10(v))
+    for m in (1, 2, 2.5, 5, 10):
+        if m * e >= v * 0.999:
+            return m * e
+    return 10 * e
 
 
-def _map_axes(title: str, subtitle: str):
-    fig, ax = plt.subplots(figsize=(9, 9.6))
-    ax.set_aspect(1 / np.cos(np.radians(LAT0)))
-    ax.axis("off")
-    fig.text(0.02, 0.985, title, fontsize=15, fontweight="bold", va="top")
-    fig.text(0.02, 0.955, subtitle, fontsize=10, color=MUTED, va="top")
-    return fig, ax
+def _bar(x: float, y: float, w: float, h: float, fill: str, r: float = 2.5) -> str:
+    """Balken mit abgerundeter Oberkante, unten bündig an der Grundlinie."""
+    if h <= 0:
+        return ""
+    r = min(r, h, w / 2)
+    return (f'<path d="M{x:.1f},{y + h:.1f}V{y + r:.1f}Q{x:.1f},{y:.1f} {x + r:.1f},{y:.1f}'
+            f'H{x + w - r:.1f}Q{x + w:.1f},{y:.1f} {x + w:.1f},{y + r:.1f}V{y + h:.1f}Z" fill="{fill}"/>')
 
 
-def _bezirk_outlines(ax) -> None:
+def _grid(out: list[str], x0: float, x1: float, y0: float, y1: float, top: float, nd: int = 0) -> None:
+    for frac in (0, 0.5, 1):
+        y = y1 - (y1 - y0) * frac
+        out.append(f'<line x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{PANEL}" stroke-width="1"/>')
+        out.append(_text(x0 - 8, y + 4, de(top * frac, nd if frac else 0), 11, MUTED, anchor="end"))
+
+
+def _empty(out: list[str], cx: float, cy: float, msg: str) -> None:
+    out.append(_text(cx, cy, msg, 13, FAINT, "600", "middle"))
+
+
+# --- Projektion und Pfade für Karten --------------------------------------------------------------
+
+class _Proj:
+    """Lineare Projektion lng/lat -> Pixel, passend in ein Rechteck (x0, y0, w, h)."""
+
+    def __init__(self, bounds, x0: float, y0: float, w: float, h: float):
+        minx, miny, maxx, maxy = bounds
+        self.s = min(w / ((maxx - minx) * KX), h / (maxy - miny))
+        self.minx, self.maxy = minx, maxy
+        self.ox = x0 + (w - (maxx - minx) * KX * self.s) / 2
+        self.oy = y0 + (h - (maxy - miny) * self.s) / 2
+
+    def xy(self, lng, lat):
+        return (self.ox + (np.asarray(lng) - self.minx) * KX * self.s,
+                self.oy + (self.maxy - np.asarray(lat)) * self.s)
+
+    def lnglat(self, x: float, y: float) -> tuple[float, float]:
+        return self.minx + (x - self.ox) / (KX * self.s), self.maxy - (y - self.oy) / self.s
+
+    def m_per_px(self) -> float:
+        return 111_320 / self.s
+
+
+def _ring(coords, proj: _Proj) -> str:
+    a = np.asarray(coords)[:, :2]
+    x, y = proj.xy(a[:, 0], a[:, 1])
+    pts, last = [], None
+    for p in zip(np.round(x, 1), np.round(y, 1)):
+        if p != last:
+            pts.append(f"{p[0]:g},{p[1]:g}")
+            last = p
+    return "M" + " ".join(pts) + "Z" if len(pts) > 2 else ""
+
+
+def _path(geom, proj: _Proj, simplify: float = 0.00012) -> str:
+    g = geom.simplify(simplify, preserve_topology=True)
+    out = []
+    for p in getattr(g, "geoms", [g]):
+        out.append(_ring(p.exterior.coords, proj))
+        out.extend(_ring(r.coords, proj) for r in p.interiors)
+    return "".join(out)
+
+
+def _bezirk_paths(proj: _Proj) -> list[str]:
     props, geoms = geo.load()
-    for nr in props["nr_stadtbezirk"].unique():
-        g = geo.dissolve([geoms[i] for i in props.index[props["nr_stadtbezirk"] == nr]])
-        ax.add_patch(PathPatch(_geom_path(g), facecolor="none", edgecolor=INK, linewidth=1.1, zorder=4))
+    return [_path(geo.dissolve([geoms[i] for i in props.index[props["nr_stadtbezirk"] == nr]]), proj)
+            for nr in sorted(props["nr_stadtbezirk"].unique())]
 
 
-def choropleth(values: pd.Series, path: Path, title: str, subtitle: str, legend: str) -> None:
-    """Stadtteile eingefärbt von Weiß (0) bis Rot (Maximum), mit Namen."""
+def _legend_ramp(out: list[str], x: float, y: float, w: float, lo: str, hi: str, caption: str,
+                 gamma: float = 1.0) -> None:
+    stops = "".join(f'<stop offset="{t:.2f}" stop-color="{ramp(t ** (1 / gamma))}"/>'
+                    for t in np.linspace(0, 1, 6))
+    out.append(f'<defs><linearGradient id="rampe" x1="0" x2="1" y1="0" y2="0">{stops}</linearGradient></defs>')
+    out.append(f'<rect x="{x}" y="{y}" width="{w}" height="10" rx="5" fill="url(#rampe)"/>')
+    out.append(_text(x, y + 26, lo, 11.5, MUTED))
+    out.append(_text(x + w, y + 26, hi, 11.5, MUTED, anchor="end"))
+    out.append(_text(x + w / 2, y + 26, caption, 11.5, MUTED, anchor="middle"))
+
+
+def _label(out: list[str], x: float, y: float, s: str) -> None:
+    """Ortsname auf der Karte, mit dunkler Kontur lesbar auf Weiß und auf Rot."""
+    out.append(_text(x, y, s, 10.5, TEXT, "700", "middle",
+                     extra=f' stroke="{CARD}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"'))
+
+
+# --- Karten ---------------------------------------------------------------------------------------
+
+MAP_W, MAP_H = 400, 500
+_MAP_BOX = (20, 120, 360, 316)  # x, y, w, h
+
+
+def choropleth(values: pd.Series, path: Path, title: str, meta: str, hero_value: str, hero_label: str,
+               legend: str, unit: str) -> None:
+    """Stadtteile eingefärbt von Weiß (keine) bis Rot (die meisten); die drei stärksten mit Namen."""
     props, geoms = geo.load()
     v = values.reindex(props["nummer"]).fillna(0).to_numpy(dtype=float)
-    vmax = max(v.max(), 1)
-    norm = Normalize(0, vmax)
-    fig, ax = _map_axes(title, subtitle)
+    vmax = max(v.max(), 1.0)
+    proj = _Proj(geo.city_outline().bounds, *_MAP_BOX)
+    out = _open(MAP_W, MAP_H, f"{title}: {hero_value} {hero_label}")
+    _header(out, MAP_W, title, meta)
+    _hero(out, 24, hero_value, hero_label)
+    order = np.argsort(-v, kind="stable")
+    if v.max() > 0:
+        i = order[0]
+        _hero(out, MAP_W - 24, de(v[i]), f"Spitze: {props['name'].iloc[i]}", 22, "end", TEXT2)
     for g, val in zip(geoms, v):
-        ax.add_patch(PathPatch(_geom_path(g), facecolor=ROT_CMAP(norm(val)), edgecolor="#9A9A9A", linewidth=0.4, zorder=2))
-    _bezirk_outlines(ax)
-    for (_, row), g, val in zip(props.iterrows(), geoms, v):
-        pt = g.representative_point()
-        dark = norm(val) > 0.6
-        ax.text(pt.x, pt.y, row["name"].replace("-", "-\n", 1) if len(row["name"]) > 13 else row["name"],
-                fontsize=5, ha="center", va="center", color="white" if dark else INK, zorder=5, linespacing=0.9)
-    minx, miny, maxx, maxy = geo.city_outline().bounds
-    ax.set_xlim(minx - 0.005, maxx + 0.005)
-    ax.set_ylim(miny - 0.005, maxy + 0.005)
-    sm = plt.cm.ScalarMappable(cmap=ROT_CMAP, norm=norm)
-    cax = fig.add_axes([0.62, 0.10, 0.3, 0.015])
-    cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
-    cb.outline.set_edgecolor(GRID)
-    cb.set_label(legend, color=MUTED, fontsize=9)
-    _save(fig, path)
+        out.append(f'<path d="{_path(g, proj)}" fill="{ramp(val / vmax)}" stroke="{CARD}" '
+                   f'stroke-width="0.6" stroke-opacity="0.55" stroke-linejoin="round"/>')
+    for d in _bezirk_paths(proj):
+        out.append(f'<path d="{d}" fill="none" stroke="{CARD}" stroke-width="1.6" stroke-linejoin="round"/>')
+    for i in order[:3]:
+        if v[i] > 0:
+            pt = geoms[i].representative_point()
+            x, y = proj.xy(pt.x, pt.y)
+            _label(out, float(x), float(y) + 4, props["name"].iloc[i])
+    _legend_ramp(out, 24, MAP_H - 48, MAP_W - 48, "0", f"{de(vmax)} {unit}", legend)
+    _write(out, path)
 
 
-def density(lat, lng, path: Path, title: str, subtitle: str) -> None:
-    """Hexagon-Dichtekarte der aktuellen Positionen, auf das Stadtgebiet zugeschnitten."""
-    props, geoms = geo.load()
+def _hex_cells(x: np.ndarray, y: np.ndarray, r: float) -> pd.Series:
+    """Zählt Punkte je spitzem Sechseck (axiale Koordinaten q, r; Würfelrundung)."""
+    if not len(x):
+        return pd.Series(dtype=int)
+    fq = (math.sqrt(3) / 3 * x - y / 3) / r
+    fr = (2 / 3 * y) / r
+    fs = -fq - fr
+    q, rr, s = np.rint(fq), np.rint(fr), np.rint(fs)
+    dq, dr, ds = abs(q - fq), abs(rr - fr), abs(s - fs)
+    fix_q = (dq > dr) & (dq > ds)
+    fix_r = ~fix_q & (dr > ds)
+    q = np.where(fix_q, -rr - s, q)
+    rr = np.where(fix_r, -q - s, rr)
+    idx = pd.MultiIndex.from_arrays([q.astype(int), rr.astype(int)], names=["q", "r"])
+    return pd.Series(1, index=idx).groupby(level=[0, 1]).sum()
+
+
+def density(lat, lng, path: Path, title: str, meta: str, r_px: float = 4.6) -> None:
+    """Waben-Dichtekarte der abgestellten Räder. Das Stadtgebiet ist weiß, volle Waben werden rot
+    (Wurzelskala, damit neben der Innenstadt auch die Außenbezirke unterscheidbar bleiben)."""
+    props, _ = geo.load()
     outline = geo.city_outline()
-    minx, miny, maxx, maxy = outline.bounds
-    fig, ax = _map_axes(title, subtitle)
-    clip = PathPatch(_geom_path(outline), facecolor="none", edgecolor="none")
-    ax.add_patch(clip)
-    lng = np.asarray(lng, float)
+    proj = _Proj(outline.bounds, *_MAP_BOX)
     lat = np.asarray(lat, float)
-    hb = ax.hexbin(
-        lng, lat, gridsize=(46, 30), extent=(minx, maxx, miny, maxy), cmap=ROT_CMAP,
-        mincnt=0, linewidths=0.2, edgecolors="#F2F2F2", zorder=1, norm=PowerNorm(0.5),
-    )
-    hb.set_clip_path(clip)
-    for g in geoms:
-        ax.add_patch(PathPatch(_geom_path(g), facecolor="none", edgecolor="#B0B0B0", linewidth=0.3, zorder=3))
-    _bezirk_outlines(ax)
-    ax.set_xlim(minx - 0.005, maxx + 0.005)
-    ax.set_ylim(miny - 0.005, maxy + 0.005)
-    cax = fig.add_axes([0.62, 0.10, 0.3, 0.015])
-    cb = fig.colorbar(hb, cax=cax, orientation="horizontal")
-    cb.outline.set_edgecolor(GRID)
-    hex_km = (maxx - minx) * 111.32 * np.cos(np.radians(LAT0)) / 46
-    cb.set_label(f"Räder je Wabe (ca. {round(hex_km * 1000, -2):.0f} m breit, Wurzelskala)", color=MUTED, fontsize=9)
-    _save(fig, path)
+    lng = np.asarray(lng, float)
+    inside = np.array([outline.intersects(Point(a, b)) for a, b in zip(lng, lat)], bool)
+    x, y = proj.xy(lng[inside], lat[inside])
+    cells = _hex_cells(np.asarray(x, float), np.asarray(y, float), r_px)
+    cmax = int(cells.max()) if len(cells) else 0
+    s3 = math.sqrt(3)
 
+    def center(q: int, r: int) -> tuple[float, float]:
+        return r_px * s3 * (q + r / 2), r_px * 1.5 * r
 
-def _bar_axes(title: str, subtitle: str, figsize=(9, 3.6)):
-    fig, ax = plt.subplots(figsize=figsize)
-    for s in ["top", "right", "left"]:
-        ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color("#BDBDBD")
-    ax.grid(axis="y", color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    ax.tick_params(length=0)
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", ".")))
-    fig.text(0.0, 1.06, title, fontsize=13, fontweight="bold", transform=ax.transAxes)
-    fig.text(0.0, 1.0, subtitle, fontsize=9, color=MUTED, transform=ax.transAxes)
-    return fig, ax
-
-
-def hourly_bars(today: pd.Series, avg: pd.Series, path: Path, title: str, subtitle: str,
-                ylabel: str, today_label: str, avg_label: str, fmt: str = "{:.0f}") -> None:
-    fig, ax = _bar_axes(title, subtitle)
-    x = np.arange(24)
-    ax.bar(x, today.fillna(0).to_numpy(), width=0.72, color=ROT, label=today_label, zorder=2)
-    if avg.notna().any():
-        ax.step(np.r_[x - 0.5, 23.5], np.r_[avg.to_numpy(), avg.to_numpy()[-1]], where="post",
-                color=INK, linewidth=1.6, label=avg_label, zorder=3)
-    ax.set_xticks(x, [f"{h}" for h in x])
-    ax.set_xlim(-0.6, 23.6)
-    ax.set_xlabel("Stunde (Berliner Zeit)")
-    ax.set_ylabel(ylabel)
-    ax.legend(frameon=False, loc="upper left", fontsize=9, ncols=2, bbox_to_anchor=(0, 0.99))
-    ax.set_ylim(0, max(np.nanmax(np.r_[today.fillna(0).to_numpy(), avg.fillna(0).to_numpy()]) * 1.25, 1))
-    _save(fig, path)
-
-
-def daily_bars(daily: pd.DataFrame, path: Path, title: str, subtitle: str) -> None:
-    fig, ax = _bar_axes(title, subtitle)
-    d = daily.tail(90)
-    x = pd.to_datetime(d["datum"])
-    ax.bar(x, d["fahrten"], width=0.75, color=ROT, zorder=2)
-    ax.set_ylabel("Fahrten pro Tag")
-    if len(d) <= 14:
-        ax.set_xticks(x, [t.strftime("%-d.%-m.") for t in x])
+    out = _open(MAP_W, MAP_H, f"{title}: dichteste Wabe {cmax} Räder")
+    _header(out, MAP_W, title, meta)
+    if cmax:
+        q, r = min(cells.index[cells == cmax])
+        lng_h, lat_h = proj.lnglat(*center(q, r))
+        st = geo.assign(np.array([lat_h]), np.array([lng_h]))[0]
+        name = dict(zip(props["nummer"], props["name"])).get(st, "")
+        _hero(out, 24, de(cmax), "Räder in der dichtesten Wabe" + (f" ({name})" if name else ""))
     else:
-        import matplotlib.dates as mdates
+        _hero(out, 24, "0", "Räder in der dichtesten Wabe")
+    _hero(out, MAP_W - 24, de(int(inside.sum())), "im Stadtgebiet", 22, "end", TEXT2)
 
-        ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 8, 15, 22]))
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d.%-m."))
-    ax.set_ylim(0, max(d["fahrten"].max() * 1.15, 1) if len(d) else 1)
-    _save(fig, path)
+    city = _path(outline, proj, 0.00008)
+    out.append(f'<defs><clipPath id="stadt"><path d="{city}"/></clipPath></defs>')
+    out.append(f'<path d="{city}" fill="#FFFFFF"/>')
+    out.append('<g clip-path="url(#stadt)">')
+    corners = [(r_px * math.cos(math.radians(60 * k - 30)), r_px * math.sin(math.radians(60 * k - 30)))
+               for k in range(6)]
+    for (q, r), n in cells.sort_index().items():
+        hx, hy = center(q, r)
+        pts = " ".join(f"{hx + a:.1f},{hy + b:.1f}" for a, b in corners)
+        out.append(f'<polygon points="{pts}" fill="{ramp(math.sqrt(n / cmax))}" stroke="#FFFFFF" stroke-width="0.35"/>')
+    out.append("</g>")
+    for d in _bezirk_paths(proj):
+        out.append(f'<path d="{d}" fill="none" stroke="{CARD}" stroke-width="1.1" stroke-opacity="0.8" '
+                   f'stroke-linejoin="round"/>')
+    out.append(f'<path d="{city}" fill="none" stroke="{TEXT2}" stroke-width="1"/>')
+    hex_m = s3 * r_px * proj.m_per_px()
+    _legend_ramp(out, 24, MAP_H - 48, MAP_W - 48, "0", f"{de(cmax)} Räder",
+                 f"je Wabe (ca. {round(hex_m, -2):.0f} m, Wurzelskala)", gamma=0.5)
+    _write(out, path)
 
 
-__all__ = ["choropleth", "density", "hourly_bars", "daily_bars", "GRAU"]
+# --- Diagramme ------------------------------------------------------------------------------------
+
+HOUR_W, HOUR_H = 360, 300
+
+
+def hourly_card(today: pd.Series, avg: pd.Series, path: Path, title: str, meta: str,
+                hero_value: str, hero_label: str, side_value: str, side_label: str,
+                avg_label: str, nd: int = 0) -> None:
+    """24 Stunden: heutige Werte als rote Balken, der Durchschnitt der Vortage als helle Marke."""
+    today = today.reindex(range(24)).astype(float)
+    avg = avg.reindex(range(24)).astype(float)
+    out = _open(HOUR_W, HOUR_H, f"{title}: {hero_value} {hero_label}")
+    _header(out, HOUR_W, title, meta)
+    _hero(out, 24, hero_value, hero_label, 30)
+    _hero(out, HOUR_W - 24, side_value, side_label, 20, "end", TEXT2)
+
+    x0, x1, y0, y1 = 46, HOUR_W - 20, 134, 240
+    top = _nice(float(np.nanmax(np.r_[today.fillna(0).to_numpy(), avg.fillna(0).to_numpy(), 0.0])))
+    _grid(out, x0, x1, y0, y1, top, nd if top < 10 else 0)
+    step = (x1 - x0) / 24
+    bw = step - 3
+    for h in range(24):
+        bx = x0 + h * step + 1.5
+        val = today.iloc[h]
+        if not math.isnan(val) and val > 0:
+            bh = (y1 - y0) * min(val / top, 1)
+            out.append(_bar(bx, y1 - bh, bw, bh, ROT))
+        a = avg.iloc[h]
+        if not math.isnan(a) and a > 0:
+            ay = y1 - (y1 - y0) * min(a / top, 1)
+            out.append(f'<line x1="{bx - 1:.1f}" x2="{bx + bw + 1:.1f}" y1="{ay:.1f}" y2="{ay:.1f}" '
+                       f'stroke="{AVG}" stroke-width="2" stroke-linecap="round"/>')
+    for h in (0, 6, 12, 18, 23):
+        out.append(_text(x0 + (h + 0.5) * step, y1 + 17, f"{h}", 11, MUTED, anchor="middle"))
+    if not (today.fillna(0) > 0).any() and not (avg.fillna(0) > 0).any():
+        _empty(out, (x0 + x1) / 2, (y0 + y1) / 2 + 4, "Noch keine Fahrten erfasst")
+    ly = HOUR_H - 22
+    out.append(f'<rect x="24" y="{ly - 9}" width="10" height="10" rx="2" fill="{ROT}"/>')
+    out.append(_text(40, ly, "heute", 11.5, TEXT2))
+    out.append(f'<line x1="92" x2="106" y1="{ly - 4}" y2="{ly - 4}" stroke="{AVG}" stroke-width="2" stroke-linecap="round"/>')
+    out.append(_text(112, ly, avg_label, 11.5, TEXT2))
+    out.append(_text(HOUR_W - 24, ly, "Uhr", 11.5, FAINT, anchor="end"))
+    _write(out, path)
+
+
+DAY_W, DAY_H = 800, 304
+
+
+def daily_card(daily: pd.DataFrame, path: Path, title: str, meta: str, weekdays: list[str]) -> None:
+    """Erkannte Fahrten je Kalendertag, höchstens 90 Tage; der laufende Tag hell."""
+    d = daily.tail(90).reset_index(drop=True)
+    days = len(d)
+    total = int(d["fahrten"].sum()) if days else 0
+    out = _open(DAY_W, DAY_H, f"{title}: {de(total)} Fahrten an {days} Tagen")
+    _header(out, DAY_W, title, meta)
+    _hero(out, 24, de(total), f"Fahrten an {days} {'Tag' if days == 1 else 'Tagen'}")
+    _hero(out, 260, de(total / days) if days else "–", "Ø Fahrten je Tag")
+    if days:
+        best = d.loc[d["fahrten"].idxmax()]
+        bd = pd.Timestamp(best["datum"])
+        _hero(out, DAY_W - 24, f"{weekdays[bd.weekday()]} {bd.day}.{bd.month}.",
+              f"stärkster Tag · {de(best['fahrten'])} Fahrten", 22, "end", TEXT2)
+
+    x0, x1, y0, y1 = 60, DAY_W - 24, 138, 246
+    top = _nice(float(d["fahrten"].max()) if days else 0.0)
+    _grid(out, x0, x1, y0, y1, top)
+    if days:
+        step = (x1 - x0) / max(days, 14)
+        bw = max(step - 3, 1.5)
+        every = max(1, math.ceil(days / 10))
+        for i, row in d.iterrows():
+            bx = x0 + i * step + (step - bw) / 2
+            bh = (y1 - y0) * min(row["fahrten"] / top, 1)
+            out.append(_bar(bx, y1 - bh, bw, bh, ROT if i == days - 1 else ROT_DUNKEL))
+            if (days - 1 - i) % every == 0:
+                t = pd.Timestamp(row["datum"])
+                out.append(_text(bx + bw / 2, y1 + 17, f"{t.day}.{t.month}.", 11, MUTED, anchor="middle"))
+    else:
+        _empty(out, (x0 + x1) / 2, (y0 + y1) / 2 + 4, "Noch keine Daten")
+    out.append(_text(24, DAY_H - 14, "Höchstens die letzten 90 Tage; der heutige Tag (hellrot) läuft noch.", 11.5, FAINT))
+    _write(out, path)
+
+
+AT_W, AT_H = 800, 236
+
+
+def overview_card(path: Path, stand: str, cols: list[tuple[str, str]], strip: list[tuple[str, float, str]],
+                  footer_left: str, footer_right: str) -> None:
+    """„Auf einen Blick“: vier große Kennzahlen und ein Streifen mit der Aufteilung der Räder."""
+    out = _open(AT_W, AT_H, "KVB-Rad Köln auf einen Blick: " + ", ".join(f"{lab} {val}" for val, lab in cols))
+    _header(out, AT_W, "KVB-Rad · Köln", stand)
+    cw = (AT_W - 48) / len(cols)
+    for i, (value, label) in enumerate(cols):
+        _hero(out, 24 + i * cw, value, label, 34, y=90)
+        if i:
+            lx = 24 + i * cw - 18
+            out.append(f'<line x1="{lx:.1f}" x2="{lx:.1f}" y1="60" y2="114" stroke="{PANEL}"/>')
+    bx, by, bwid, bh, gap = 24, 138, AT_W - 48, 30, 3
+    total = sum(s[1] for s in strip)
+    out.append(f'<clipPath id="streifen"><rect x="{bx}" y="{by}" width="{bwid}" height="{bh}" rx="7"/></clipPath>')
+    if total > 0:
+        out.append('<g clip-path="url(#streifen)">')
+        usable, x, labels = bwid - gap * (len(strip) - 1), bx, []
+        for label, val, color in strip:
+            w = usable * val / total
+            out.append(f'<rect x="{x:.1f}" y="{by}" width="{w:.1f}" height="{bh}" fill="{color}"/>')
+            if w >= 7 * len(label):
+                ink = CARD if color == TEXT2 else TEXT
+                labels.append(_text(x + w / 2, by + 20, label, 12.5, ink, "700", "middle"))
+            x += w + gap
+        out.append("</g>")
+        out.extend(labels)
+    else:
+        out.append(f'<rect x="{bx}" y="{by}" width="{bwid}" height="{bh}" rx="7" fill="{PANEL}"/>')
+    out.append(_text(24, AT_H - 24, footer_left, 12, TEXT2))
+    out.append(_text(AT_W - 24, AT_H - 24, footer_right, 12, MUTED, anchor="end"))
+    _write(out, path)
+
+
+__all__ = ["choropleth", "density", "hourly_card", "daily_card", "overview_card", "de", "ramp", "TEXT2", "ROT"]
