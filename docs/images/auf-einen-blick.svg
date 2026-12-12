@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="236" viewBox="0 0 800 236" role="img" aria-label="KVB-Rad Köln auf einen Blick: Räder im Feed 2.529, Fahrten heute 53, Strecke heute (Luftlinie) 72,7 km, Ø Tempo heute 11,6 km/h">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="236" viewBox="0 0 800 236" role="img" aria-label="KVB-Rad Köln auf einen Blick: Räder im Feed 2.525, Fahrten heute 68, Strecke heute (Luftlinie) 97,6 km, Ø Tempo heute 11,0 km/h">
 <rect x="0.5" y="0.5" width="799" height="235" rx="14" fill="#161B22" stroke="#30363D"/>
 <rect x="24" y="21" width="4" height="17" rx="2" fill="#E2001A"/>
 <text x="36.0" y="35.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="1.4">KVB-RAD · KÖLN</text>
-<text x="776.0" y="35.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9AA4B2" text-anchor="end" letter-spacing="1.1">STAND 12. DEZ 2026 · 08:02 UHR</text>
-<text x="24.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">2.529</text>
+<text x="776.0" y="35.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9AA4B2" text-anchor="end" letter-spacing="1.1">STAND 12. DEZ 2026 · 08:07 UHR</text>
+<text x="24.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">2.525</text>
 <text x="24.0" y="110.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#9AA4B2" text-anchor="start" letter-spacing="0.0">Räder im Feed</text>
-<text x="212.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">53</text>
+<text x="212.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">68</text>
 <text x="212.0" y="110.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#9AA4B2" text-anchor="start" letter-spacing="0.0">Fahrten heute</text>
 <line x1="194.0" x2="194.0" y1="60" y2="114" stroke="#2A3038"/>
-<text x="400.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">72,7 km</text>
+<text x="400.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">97,6 km</text>
 <text x="400.0" y="110.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#9AA4B2" text-anchor="start" letter-spacing="0.0">Strecke heute (Luftlinie)</text>
 <line x1="382.0" x2="382.0" y1="60" y2="114" stroke="#2A3038"/>
-<text x="588.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">11,6 km/h</text>
+<text x="588.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.0">11,0 km/h</text>
 <text x="588.0" y="110.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#9AA4B2" text-anchor="start" letter-spacing="0.0">Ø Tempo heute</text>
 <line x1="570.0" x2="570.0" y1="60" y2="114" stroke="#2A3038"/>
 <clipPath id="streifen"><rect x="24" y="138" width="752" height="30" rx="7"/></clipPath>
 <g clip-path="url(#streifen)">
-<rect x="24.0" y="138" width="197.5" height="30" fill="#E2001A"/>
-<rect x="224.5" y="138" width="551.5" height="30" fill="#C9D1D9"/>
+<rect x="24.0" y="138" width="198.7" height="30" fill="#E2001A"/>
+<rect x="225.7" y="138" width="550.3" height="30" fill="#C9D1D9"/>
 </g>
-<text x="122.8" y="158.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.0">an Station 667</text>
-<text x="500.3" y="158.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#161B22" text-anchor="middle" letter-spacing="0.0">frei abgestellt 1.862</text>
-<text x="24.0" y="212.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#C9D1D9" text-anchor="start" letter-spacing="0.0">49 Räder heute bewegt · Ø 1.372 m je Fahrt · typisch 5 min</text>
+<text x="123.4" y="158.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.0">an Station 670</text>
+<text x="500.9" y="158.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#161B22" text-anchor="middle" letter-spacing="0.0">frei abgestellt 1.855</text>
+<text x="24.0" y="212.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#C9D1D9" text-anchor="start" letter-spacing="0.0">63 Räder heute bewegt · Ø 1.435 m je Fahrt · typisch 5 min</text>
 <text x="776.0" y="212.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#9AA4B2" text-anchor="end" letter-spacing="0.0">davon 84 außerhalb der Stadtgrenze</text>
 </svg>
