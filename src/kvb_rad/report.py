@@ -230,21 +230,23 @@ def build(now: datetime | None = None) -> None:
     today_t = t[t["start"] >= day0]
     ref_t = t[(t["start"] < day0) & (t["start"] >= day0 - pd.Timedelta(days=28))]
     ref_m = ref_t["km"].mean() * 1000 if len(ref_t) else float("nan")
-    charts.hourly_card(
-        hf, hr["schnitt_fahrten"], img / "fahrten-pro-stunde.svg", "Fahrten", "pro Stunde",
-        de(int(hf.sum())), "Fahrten heute",
-        f"{peak_h:02d}–{peak_h + 1:02d} Uhr" if peak_h is not None else "–", "meiste Fahrten", avg_short,
-    )
-    charts.hourly_card(
-        hr["heute_km"] * 1000, hr["schnitt_km"] * 1000, img / "distanz-pro-stunde.svg", "Strecke",
-        "Ø Meter je Fahrt",
-        f"{de(today_t['km'].mean() * 1000)} m" if len(today_t) else "– m", "Ø je Fahrt heute",
-        f"{de(ref_m)} m" if not math.isnan(ref_m) else "–", avg_short, avg_short,
-    )
-    charts.hourly_card(
-        hr["heute_kmh"], hr["schnitt_kmh"], img / "geschwindigkeit-pro-stunde.svg", "Tempo", "Ø km/h",
-        f"{de(h['kmh_heute'], 1)} km/h" if len(today_t) else "– km/h", "Ø heute (Luftlinie)",
-        f"{de(stats.speed(ref_t), 1)} km/h" if len(ref_t) else "–", avg_short, avg_short, nd=1,
+    ref_txt = f"Vortage ({avg_short.removeprefix('Ø ')})" if ref_days else "Vortage: noch keine"
+    charts.hourly_stack(
+        img / "wann-gefahren.svg",
+        [
+            dict(title="Fahrten", value=de(int(hf.sum())), label="Fahrten heute",
+                 side=(f"meiste: {peak_h:02d}–{peak_h + 1:02d} Uhr" if peak_h is not None else "noch keine Fahrten heute"),
+                 today=hf, avg=hr["schnitt_fahrten"]),
+            dict(title="Strecke", value=f"{de(today_t['km'].mean() * 1000)} m" if len(today_t) else "– m",
+                 label="Ø je Fahrt heute",
+                 side=f"Ø {ref_txt}: {de(ref_m)} m" if not math.isnan(ref_m) else ref_txt,
+                 today=hr["heute_km"] * 1000, avg=hr["schnitt_km"] * 1000),
+            dict(title="Tempo", value=f"{de(h['kmh_heute'], 1)} km/h" if len(today_t) else "– km/h",
+                 label="Ø heute",
+                 side=f"Ø {ref_txt}: {de(stats.speed(ref_t), 1)} km/h" if len(ref_t) else ref_txt,
+                 today=hr["heute_kmh"], avg=hr["schnitt_kmh"], nd=1),
+        ],
+        f"Stand {stand_kurz}", avg_short if ref_days else "Ø Vortage (noch keine)",
     )
     ht = pd.DataFrame(
         {

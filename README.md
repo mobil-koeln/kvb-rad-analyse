@@ -174,7 +174,7 @@ diese Seite neu.
 | 12 | Neuehrenfeld | Ehrenfeld | 73 | 28,8 |
 | 13 | Neustadt/Süd | Innenstadt | 60 | 21,0 |
 | 14 | Bickendorf | Ehrenfeld | 59 | 25,6 |
-| 15 | Bilderstöckchen | Nippes | 58 | 15,5 |
+| 15 | Bayenthal | Rodenkirchen | 58 | 45,0 |
 
 **Nach Stadtbezirk**
 
@@ -195,16 +195,10 @@ diese Seite neu.
 
 ## Wann wird gefahren?
 
-<table>
-  <tr>
-    <td width="33%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/main/docs/images/fahrten-pro-stunde.svg?v=06ce0f78af" width="100%"
-       alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
-    <td width="33%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/main/docs/images/distanz-pro-stunde.svg?v=6d90aa511c" width="100%"
-       alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
-    <td width="33%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/main/docs/images/geschwindigkeit-pro-stunde.svg?v=e410b00844" width="100%"
-       alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/main/docs/images/wann-gefahren.svg?v=dbe622bd67" width="800"
+       alt="Drei Balkendiagramme untereinander auf einer gemeinsamen Stundenachse: begonnene Fahrten, Ø Strecke je Fahrt und Ø Geschwindigkeit je Stunde heute, jeweils mit dem Durchschnitt der Vortage als helle Marke">
+</p>
 
 Die Geschwindigkeit ist Luftlinie geteilt durch die geschätzte Fahrzeit. Weil echte Wege länger sind als die
 Luftlinie, liegt die tatsächliche Fahrgeschwindigkeit etwas höher.
@@ -261,15 +255,15 @@ Noch keine Vortage erfasst.
 | # | Verbindung | Fahrten | Ø km |
 | ---: | :--- | ---: | ---: |
 | 1 | Ehrenfeld ↔ Neuehrenfeld | 5 | 0,5 |
-| 2 | Altstadt/Nord ↔ Neustadt/Nord | 3 | 1,4 |
-| 3 | Lindenthal ↔ Neustadt/Süd | 3 | 1,0 |
-| 4 | Humboldt/Gremberg ↔ Kalk | 3 | 0,5 |
-| 5 | Lindenthal ↔ Sülz | 3 | 1,3 |
-| 6 | Ehrenfeld ↔ Lindenthal | 2 | 1,9 |
-| 7 | Altstadt/Nord ↔ Nippes | 2 | 2,5 |
-| 8 | Altstadt/Nord ↔ Altstadt/Süd | 2 | 0,7 |
-| 9 | Junkersdorf ↔ Müngersdorf | 2 | 1,3 |
-| 10 | Altstadt/Süd ↔ Bayenthal | 2 | 1,4 |
+| 2 | Humboldt/Gremberg ↔ Kalk | 3 | 0,5 |
+| 3 | Lindenthal ↔ Sülz | 3 | 1,3 |
+| 4 | Altstadt/Nord ↔ Neustadt/Nord | 3 | 1,4 |
+| 5 | Lindenthal ↔ Neustadt/Süd | 3 | 1,0 |
+| 6 | Junkersdorf ↔ Müngersdorf | 2 | 1,3 |
+| 7 | Ehrenfeld ↔ Lindenthal | 2 | 1,9 |
+| 8 | Lindenthal ↔ Neustadt/Nord | 2 | 2,1 |
+| 9 | Altstadt/Nord ↔ Altstadt/Süd | 2 | 0,7 |
+| 10 | Neustadt/Süd ↔ Zollstock | 2 | 1,4 |
 <!-- /generated:verbindungen -->
 
 </details>
@@ -280,16 +274,16 @@ Noch keine Vortage erfasst.
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `225108` | Ehrenfeld | 34 min |
-| 2 | `29852` | Bickendorf | 34 min |
-| 3 | `220000` | außerhalb Kölns | 34 min |
-| 4 | `220001` | Maritim | 34 min |
-| 5 | `220003` | Ehrenfeld | 34 min |
-| 6 | `220004` | Zollstock | 34 min |
-| 7 | `220005` | Obenmarspforten | 34 min |
-| 8 | `220006` | Zündorf Ranzeler Str. | 34 min |
-| 9 | `220007` | Kalk | 34 min |
-| 10 | `220008` | Buchforst | 34 min |
+| 1 | `29852` | Bickendorf | 35 min |
+| 2 | `223803` | Bilderstöckchen | 35 min |
+| 3 | `223792` | Müngersdorf | 35 min |
+| 4 | `223795` | Sülz | 35 min |
+| 5 | `223796` | Anna-Lindh-Str. | 35 min |
+| 6 | `223797` | Sülz | 35 min |
+| 7 | `223798` | Sülz | 35 min |
+| 8 | `223799` | Neuehrenfeld | 35 min |
+| 9 | `223800` | Raderberg | 35 min |
+| 10 | `223804` | Kalk | 35 min |
 <!-- /generated:standzeit -->
 
 </details>

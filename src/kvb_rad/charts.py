@@ -308,46 +308,59 @@ def density(lat, lng, path: Path, title: str, meta: str, bezirke: list[tuple[str
 
 # --- Diagramme ------------------------------------------------------------------------------------
 
-HOUR_W, HOUR_H = 360, 300
+HOUR_W = 800
+_ROW_H, _ROW_Y0 = 132, 58
 
 
-def hourly_card(today: pd.Series, avg: pd.Series, path: Path, title: str, meta: str,
-                hero_value: str, hero_label: str, side_value: str, side_label: str,
-                avg_label: str, nd: int = 0) -> None:
-    """24 Stunden: heutige Werte als rote Balken, der Durchschnitt der Vortage als helle Marke."""
-    today = today.reindex(range(24)).astype(float)
-    avg = avg.reindex(range(24)).astype(float)
-    out = _open(HOUR_W, HOUR_H, f"{title}: {hero_value} {hero_label}")
-    _header(out, HOUR_W, title, meta)
-    _hero(out, 24, hero_value, hero_label, 30)
-    _hero(out, HOUR_W - 24, side_value, side_label, 20, "end", TEXT2)
+def hourly_stack(path: Path, rows: list[dict], meta: str, avg_label: str) -> None:
+    """Fahrten, Strecke und Tempo je Stunde untereinander auf einer gemeinsamen Stundenachse.
 
-    x0, x1, y0, y1 = 46, HOUR_W - 20, 134, 240
-    top = _nice(float(np.nanmax(np.r_[today.fillna(0).to_numpy(), avg.fillna(0).to_numpy(), 0.0])))
-    _grid(out, x0, x1, y0, y1, top, nd if top < 10 else 0)
+    rows: dicts mit title, value, label, side (Vergleichswert der Vortage), today, avg (je 24 Werte), nd.
+    Links je Zeile die Kennzahl, rechts die Balken; heute rot, Ø der Vortage als helle Marke."""
+    h_total = _ROW_Y0 + _ROW_H * len(rows) + 62
+    out = _open(HOUR_W, h_total, "Wann wird gefahren: " + ", ".join(f"{r['title']} {r['value']}" for r in rows))
+    _header(out, HOUR_W, "Wann wird gefahren", meta)
+    x0, x1 = 286, HOUR_W - 24
     step = (x1 - x0) / 24
-    bw = step - 3
-    for h in range(24):
-        bx = x0 + h * step + 1.5
-        val = today.iloc[h]
-        if not math.isnan(val) and val > 0:
-            bh = (y1 - y0) * min(val / top, 1)
-            out.append(_bar(bx, y1 - bh, bw, bh, ROT))
-        a = avg.iloc[h]
-        if not math.isnan(a) and a > 0:
-            ay = y1 - (y1 - y0) * min(a / top, 1)
-            out.append(f'<line x1="{bx - 1:.1f}" x2="{bx + bw + 1:.1f}" y1="{ay:.1f}" y2="{ay:.1f}" '
-                       f'stroke="{AVG}" stroke-width="2" stroke-linecap="round"/>')
-    for h in (0, 6, 12, 18, 23):
-        out.append(_text(x0 + (h + 0.5) * step, y1 + 17, f"{h}", 11, MUTED, anchor="middle"))
-    if not (today.fillna(0) > 0).any() and not (avg.fillna(0) > 0).any():
-        _empty(out, (x0 + x1) / 2, (y0 + y1) / 2 + 4, "Noch keine Fahrten erfasst")
-    ly = HOUR_H - 22
+    bw = step - 4
+    for k, r in enumerate(rows):
+        top_y = _ROW_Y0 + k * _ROW_H
+        if k:
+            out.append(f'<line x1="24" x2="{HOUR_W - 24}" y1="{top_y:.1f}" y2="{top_y:.1f}" stroke="{PANEL}"/>')
+        out.append(_text(24, top_y + 32, r["title"].upper(), 12, MUTED, "700", spacing=1.1))
+        out.append(_text(24, top_y + 72, r["value"], 30, TEXT, "800"))
+        out.append(_text(24, top_y + 93, r["label"], 12, MUTED))
+        out.append(_text(24, top_y + 114, r["side"], 12, TEXT2))
+
+        today = pd.Series(r["today"]).reindex(range(24)).astype(float)
+        avg = pd.Series(r["avg"]).reindex(range(24)).astype(float)
+        y0, y1 = top_y + 22, top_y + _ROW_H - 16
+        top = _nice(float(np.nanmax(np.r_[today.fillna(0).to_numpy(), avg.fillna(0).to_numpy(), 0.0])))
+        _grid(out, x0, x1, y0, y1, top, r.get("nd", 0) if top < 10 else 0)
+        for hh in range(24):
+            bx = x0 + hh * step + 2
+            val = today.iloc[hh]
+            if not math.isnan(val) and val > 0:
+                bh = (y1 - y0) * min(val / top, 1)
+                out.append(_bar(bx, y1 - bh, bw, bh, ROT))
+            a = avg.iloc[hh]
+            if not math.isnan(a) and a > 0:
+                ay = y1 - (y1 - y0) * min(a / top, 1)
+                out.append(f'<line x1="{bx - 1:.1f}" x2="{bx + bw + 1:.1f}" y1="{ay:.1f}" y2="{ay:.1f}" '
+                           f'stroke="{AVG}" stroke-width="2" stroke-linecap="round"/>')
+        if not (today.fillna(0) > 0).any() and not (avg.fillna(0) > 0).any():
+            _empty(out, (x0 + x1) / 2, (y0 + y1) / 2 + 4, "Noch keine Fahrten erfasst")
+
+    axis_y = _ROW_Y0 + _ROW_H * len(rows) + 2
+    for hh in range(0, 24, 3):
+        out.append(_text(x0 + (hh + 0.5) * step, axis_y, f"{hh}", 11, MUTED, anchor="middle"))
+    out.append(_text(x1, axis_y, "Uhr", 11, FAINT, anchor="end"))
+    ly = h_total - 20
     out.append(f'<rect x="24" y="{ly - 9}" width="10" height="10" rx="2" fill="{ROT}"/>')
     out.append(_text(40, ly, "heute", 11.5, TEXT2))
     out.append(f'<line x1="92" x2="106" y1="{ly - 4}" y2="{ly - 4}" stroke="{AVG}" stroke-width="2" stroke-linecap="round"/>')
     out.append(_text(112, ly, avg_label, 11.5, TEXT2))
-    out.append(_text(HOUR_W - 24, ly, "Uhr", 11.5, FAINT, anchor="end"))
+    out.append(_text(HOUR_W - 24, ly, "Strecke und Tempo: Luftlinie zwischen Start und Ziel", 11.5, FAINT, anchor="end"))
     _write(out, path)
 
 
@@ -506,4 +519,4 @@ def top_bikes_card(path: Path, columns: list[tuple[str, str, int, list[tuple[str
     _write(out, path)
 
 
-__all__ = ["choropleth", "density", "hourly_card", "daily_card", "overview_card", "de", "ramp", "TEXT2", "ROT"]
+__all__ = ["choropleth", "density", "hourly_stack", "daily_card", "overview_card", "de", "ramp", "TEXT2", "ROT"]

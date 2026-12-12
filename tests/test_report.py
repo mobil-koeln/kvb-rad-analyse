@@ -23,7 +23,7 @@ def test_report_fills_readme(project):
     assert "`7`" in text and "| 1 | `7` | 2 | 6,2 | 3,1 |" in text
     assert "Ehrenfeld ↔ Altstadt/Nord" in text or "Altstadt/Nord ↔ Ehrenfeld" in text
     for img in ["karte-stadtteile.svg", "karte-dichte.svg", "karte-fahrten.svg",
-                "fahrten-pro-stunde.svg", "distanz-pro-stunde.svg", "geschwindigkeit-pro-stunde.svg", "verlauf.svg"]:
+                "wann-gefahren.svg", "verlauf.svg", "top-raeder.svg", "stadtteile-ohne-rad.svg", "auf-einen-blick.svg"]:
         assert (project / "docs" / "images" / img).stat().st_size > 1000
 
 
