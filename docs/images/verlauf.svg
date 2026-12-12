@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="562.728906pt" height="249.337009pt" viewBox="0 0 562.728906 249.337009" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540.463281pt" height="249.337009pt" viewBox="0 0 540.463281 249.337009" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,18 +21,18 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 249.337009 
-L 562.728906 249.337009 
-L 562.728906 0 
+L 540.463281 249.337009 
+L 540.463281 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 53.328906 228.637009 
-L 555.528906 228.637009 
-L 555.528906 29.053009 
-L 53.328906 29.053009 
+    <path d="M 31.063281 228.637009 
+L 533.263281 228.637009 
+L 533.263281 29.053009 
+L 31.063281 29.053009 
 z
 " style="fill: #ffffff"/>
    </g>
@@ -40,8 +40,8 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <!-- 11.12. -->
-      <g style="fill: #6b6b6b" transform="translate(158.084223 239.734665) scale(0.1 -0.1)">
+      <!-- 12.12. -->
+      <g style="fill: #6b6b6b" transform="translate(266.260156 239.734665) scale(0.1 -0.1)">
        <defs>
         <path id="DejaVuSans-14" d="M 794 531 
 L 1825 531 
@@ -55,13 +55,6 @@ L 3481 531
 L 3481 0 
 L 794 0 
 L 794 531 
-z
-" transform="scale(0.015625)"/>
-        <path id="DejaVuSans-11" d="M 684 794 
-L 1344 794 
-L 1344 0 
-L 684 0 
-L 684 794 
 z
 " transform="scale(0.015625)"/>
         <path id="DejaVuSans-15" d="M 1228 531 
@@ -88,21 +81,14 @@ Q 2828 2175 2409 1742
 Q 1991 1309 1228 531 
 z
 " transform="scale(0.015625)"/>
+        <path id="DejaVuSans-11" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
        </defs>
-       <use xlink:href="#DejaVuSans-14"/>
-       <use xlink:href="#DejaVuSans-14" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-11" transform="translate(127.25 0)"/>
-       <use xlink:href="#DejaVuSans-14" transform="translate(159.03125 0)"/>
-       <use xlink:href="#DejaVuSans-15" transform="translate(222.65625 0)"/>
-       <use xlink:href="#DejaVuSans-11" transform="translate(286.28125 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2"/>
-     <g id="text_2">
-      <!-- 12.12. -->
-      <g style="fill: #6b6b6b" transform="translate(418.96734 239.734665) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-14"/>
        <use xlink:href="#DejaVuSans-15" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-11" transform="translate(127.25 0)"/>
@@ -115,15 +101,15 @@ z
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_3">
-      <path d="M 53.328906 228.637009 
-L 555.528906 228.637009 
-" clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     <g id="line2d_2">
+      <path d="M 31.063281 228.637009 
+L 533.263281 228.637009 
+" clip-path="url(#p88810e6b5f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_4"/>
-     <g id="text_3">
+     <g id="line2d_3"/>
+     <g id="text_2">
       <!-- 0 -->
-      <g style="fill: #6b6b6b" transform="translate(43.466406 232.435837) scale(0.1 -0.1)">
+      <g style="fill: #6b6b6b" transform="translate(21.200781 232.435837) scale(0.1 -0.1)">
        <defs>
         <path id="DejaVuSans-13" d="M 2034 4250 
 Q 1547 4250 1301 3770 
@@ -152,121 +138,76 @@ z
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_5">
-      <path d="M 53.328906 190.510624 
-L 555.528906 190.510624 
-" clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     <g id="line2d_4">
+      <path d="M 31.063281 188.720209 
+L 533.263281 188.720209 
+" clip-path="url(#p88810e6b5f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_6"/>
-     <g id="text_4">
-      <!-- 500 -->
-      <g style="fill: #6b6b6b" transform="translate(30.741406 194.309452) scale(0.1 -0.1)">
-       <defs>
-        <path id="DejaVuSans-18" d="M 691 4666 
-L 3169 4666 
-L 3169 4134 
-L 1269 4134 
-L 1269 2991 
-Q 1406 3038 1543 3061 
-Q 1681 3084 1819 3084 
-Q 2600 3084 3056 2656 
-Q 3513 2228 3513 1497 
-Q 3513 744 3044 326 
-Q 2575 -91 1722 -91 
-Q 1428 -91 1123 -41 
-Q 819 9 494 109 
-L 494 744 
-Q 775 591 1075 516 
-Q 1375 441 1709 441 
-Q 2250 441 2565 725 
-Q 2881 1009 2881 1497 
-Q 2881 1984 2565 2268 
-Q 2250 2553 1709 2553 
-Q 1456 2553 1204 2497 
-Q 953 2441 691 2322 
-L 691 4666 
-z
-" transform="scale(0.015625)"/>
-       </defs>
-       <use xlink:href="#DejaVuSans-18"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(127.25 0)"/>
+     <g id="line2d_5"/>
+     <g id="text_3">
+      <!-- 0 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 192.519037) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-13"/>
       </g>
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_7">
-      <path d="M 53.328906 152.384239 
-L 555.528906 152.384239 
-" clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     <g id="line2d_6">
+      <path d="M 31.063281 148.803409 
+L 533.263281 148.803409 
+" clip-path="url(#p88810e6b5f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_8"/>
-     <g id="text_5">
-      <!-- 1.000 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 156.183067) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-14"/>
-       <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(95.40625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(159.03125 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(222.65625 0)"/>
+     <g id="line2d_7"/>
+     <g id="text_4">
+      <!-- 0 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 152.602237) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-13"/>
       </g>
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_9">
-      <path d="M 53.328906 114.257854 
-L 555.528906 114.257854 
-" clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     <g id="line2d_8">
+      <path d="M 31.063281 108.886609 
+L 533.263281 108.886609 
+" clip-path="url(#p88810e6b5f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_10"/>
-     <g id="text_6">
-      <!-- 1.500 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 118.056682) scale(0.1 -0.1)">
+     <g id="line2d_9"/>
+     <g id="text_5">
+      <!-- 1 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 112.685437) scale(0.1 -0.1)">
        <use xlink:href="#DejaVuSans-14"/>
-       <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-18" transform="translate(95.40625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(159.03125 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(222.65625 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_11">
-      <path d="M 53.328906 76.131469 
-L 555.528906 76.131469 
-" clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     <g id="line2d_10">
+      <path d="M 31.063281 68.969809 
+L 533.263281 68.969809 
+" clip-path="url(#p88810e6b5f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_12"/>
-     <g id="text_7">
-      <!-- 2.000 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 79.930297) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-15"/>
-       <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(95.40625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(159.03125 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(222.65625 0)"/>
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <!-- 1 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 72.768637) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-14"/>
       </g>
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_13">
-      <path d="M 53.328906 38.005084 
-L 555.528906 38.005084 
-" clip-path="url(#pee769665f4)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     <g id="line2d_12">
+      <path d="M 31.063281 29.053009 
+L 533.263281 29.053009 
+" clip-path="url(#p88810e6b5f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_14"/>
-     <g id="text_8">
-      <!-- 2.500 -->
-      <g style="fill: #6b6b6b" transform="translate(21.200781 41.803912) scale(0.1 -0.1)">
-       <use xlink:href="#DejaVuSans-15"/>
-       <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
-       <use xlink:href="#DejaVuSans-18" transform="translate(95.40625 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(159.03125 0)"/>
-       <use xlink:href="#DejaVuSans-13" transform="translate(222.65625 0)"/>
+     <g id="line2d_13"/>
+     <g id="text_7">
+      <!-- 1 -->
+      <g style="fill: #6b6b6b" transform="translate(21.200781 32.851837) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-14"/>
       </g>
      </g>
     </g>
-    <g id="text_9">
+    <g id="text_8">
      <!-- Fahrten pro Tag -->
      <g style="fill: #6b6b6b" transform="translate(14.798438 167.577821) rotate(-90) scale(0.1 -0.1)">
       <defs>
@@ -530,30 +471,22 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 76.156179 228.637009 
-L 271.818517 228.637009 
-L 271.818517 55.085704 
-L 76.156179 55.085704 
+    <path d="M 53.890554 228.637009 
+L 510.436009 228.637009 
+L 510.436009 228.637009 
+L 53.890554 228.637009 
 z
-" clip-path="url(#pee769665f4)" style="fill: #e2001a"/>
+" clip-path="url(#p88810e6b5f)" style="fill: #e2001a"/>
    </g>
    <g id="patch_4">
-    <path d="M 337.039296 228.637009 
-L 532.701634 228.637009 
-L 532.701634 167.406035 
-L 337.039296 167.406035 
-z
-" clip-path="url(#pee769665f4)" style="fill: #e2001a"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 53.328906 228.637009 
-L 555.528906 228.637009 
+    <path d="M 31.063281 228.637009 
+L 533.263281 228.637009 
 " style="fill: none; stroke: #bdbdbd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
-  <g id="text_10">
+  <g id="text_9">
    <!-- Fahrten pro Tag -->
-   <g style="fill: #1a1a1a" transform="translate(53.328906 17.077969) scale(0.13 -0.13)">
+   <g style="fill: #1a1a1a" transform="translate(31.063281 17.077969) scale(0.13 -0.13)">
     <defs>
      <path id="DejaVuSans-Bold-29" d="M 588 4666 
 L 3834 4666 
@@ -819,9 +752,9 @@ z
     <use xlink:href="#DejaVuSans-Bold-4a" transform="translate(819.28125 0)"/>
    </g>
   </g>
-  <g id="text_11">
+  <g id="text_10">
    <!-- Erkannte Fahrten je Kalendertag, höchstens die letzten 90 Tage -->
-   <g style="fill: #6b6b6b" transform="translate(53.328906 29.053009) scale(0.09 -0.09)">
+   <g style="fill: #6b6b6b" transform="translate(31.063281 29.053009) scale(0.09 -0.09)">
     <defs>
      <path id="DejaVuSans-28" d="M 628 4666 
 L 3578 4666 
@@ -1135,8 +1068,8 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pee769665f4">
-   <rect x="53.328906" y="29.053009" width="502.2" height="199.584"/>
+  <clipPath id="p88810e6b5f">
+   <rect x="31.063281" y="29.053009" width="502.2" height="199.584"/>
   </clipPath>
  </defs>
 </svg>
