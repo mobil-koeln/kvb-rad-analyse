@@ -26,6 +26,13 @@ def test_report_fills_readme(project):
         assert (project / "docs" / "images" / img).stat().st_size > 1000
 
 
+def test_report_without_history(project):
+    """Frisch zurückgesetzt: keine Logs, kein Zustand. Der Bericht darf nicht abbrechen."""
+    report.build(now=datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc))
+    assert "Noch keine Fahrten erfasst" in (project / "README.md").read_text()
+    assert (project / "docs" / "images" / "verlauf.svg").exists()
+
+
 def test_periods_start_on_monday():
     p = stats.periods(datetime(2026, 12, 11, 12, tzinfo=timezone.utc))
     assert [x.key for x in p] == ["heute", "woche", "monat", "jahr"]

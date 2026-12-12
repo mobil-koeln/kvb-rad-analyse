@@ -170,7 +170,7 @@ def daily_bars(daily: pd.DataFrame, path: Path, title: str, subtitle: str) -> No
 
         ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 8, 15, 22]))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d.%-m."))
-    ax.set_ylim(0, max(d["fahrten"].max() * 1.15, 1))
+    ax.set_ylim(0, max(d["fahrten"].max() * 1.15, 1) if len(d) else 1)
     _save(fig, path)
 
 
