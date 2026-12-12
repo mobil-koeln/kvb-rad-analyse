@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 from datetime import datetime, timezone
@@ -28,6 +29,18 @@ def short_when(ts) -> str:
         return "noch kein Abruf"
     t = pd.Timestamp(ts).tz_convert(TZ)
     return f"{t.day}. {stats.MONATE[t.month - 1][:3]} {t.year} · {t:%H:%M} Uhr"
+
+
+def bust_cache(text: str, img_dir) -> str:
+    """Hängt an jede Bild-URL in der README einen Hash des Inhalts (?v=…). GitHub und Browser cachen
+    Bilder unter derselben URL; mit neuem Inhalt ändert sich die URL, und die neue Grafik wird geladen."""
+    def repl(m: re.Match) -> str:
+        f = img_dir / m.group(2)
+        if not f.exists():
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"'
+
+    return re.sub(r'(src="docs/images/)([\w.-]+\.(?:svg|png))(?:\?v=[0-9a-f]+)?"', repl, text)
 
 
 def hours_text(h: float) -> str:
@@ -145,10 +158,20 @@ def build(now: datetime | None = None) -> None:
             )[["platz", "bike", "fahrten", "km", "laengste_km"]]
             body = table(top, ["#", "Rad", "Fahrten", "km", "längste km"], ["r", "l", "r", "r", "r"])
         cells.append(f"<b>{p.label}</b>\n\n{body}\n")
+    short = {"heute": "Heute", "woche": "Diese Woche", "monat": "Dieser Monat", "jahr": "Dieses Jahr"}
+    cols = []
+    for p in pers:
+        tp = stats.in_period(t, p)
+        top5 = stats.top_bikes(tp, 5)
+        sub = re.search(r"\((.*)\)", p.label)
+        cols.append((short.get(p.key, p.label), sub.group(1) if sub else "", len(tp),
+                     [(str(r.bike), float(r.km), int(r.fahrten)) for r in top5.itertuples()]))
+    charts.top_bikes_card(img / "top-raeder.svg", cols, f"Stand {stand_kurz}")
     blocks["top"] = (
+        "<details>\n<summary>Top 10 je Zeitraum als Tabellen</summary>\n\n" +
         "<table>\n<tr>\n<td valign=\"top\">\n\n" + cells[0] + "\n</td>\n<td valign=\"top\">\n\n" + cells[1]
         + "\n</td>\n</tr>\n<tr>\n<td valign=\"top\">\n\n" + cells[2] + "\n</td>\n<td valign=\"top\">\n\n"
-        + cells[3] + "\n</td>\n</tr>\n</table>"
+        + cells[3] + "\n</td>\n</tr>\n</table>\n\n</details>"
     )
 
     # --- Stadtteile -----------------------------------------------------------
@@ -158,12 +181,12 @@ def build(now: datetime | None = None) -> None:
     charts.choropleth(
         st.set_index("nummer")["raeder"], img / "karte-stadtteile.svg", "Räder je Stadtteil", uhr,
         de(int(st["raeder"].sum())), "Räder in Kölner Stadtteilen", "Räder je Stadtteil", "",
-        "Die meisten Räder",
+        "Die meisten Räder", layout="tall",
     )
     bz_rank = stats.bezirk_table(st)
     charts.density(
         vis["lat"].astype(float), vis["lng"].astype(float), img / "karte-dichte.svg", "Dichte der Räder", uhr,
-        list(zip(bz_rank["stadtbezirk"], bz_rank["raeder"].astype(float))),
+        list(zip(bz_rank["stadtbezirk"], bz_rank["raeder"].astype(float))), layout="tall",
     )
     top_st = st.sort_values("raeder", ascending=False).head(15)
     top_st = top_st.assign(
@@ -176,13 +199,18 @@ def build(now: datetime | None = None) -> None:
         raeder=bz["raeder"].map(de), anteil=bz["anteil"].map(lambda v: f"{de(v * 100, 1)} %"),
         je=bz["je_km2"].map(lambda v: de(v, 1)),
     )[["stadtbezirk", "raeder", "anteil", "je"]]
-    leer = int((st["raeder"] == 0).sum())
+    leer = sorted(st.loc[st["raeder"] == 0, "name"])
+    charts.empty_card(img / "stadtteile-ohne-rad.svg", leer, len(st), uhr)
     blocks["stadtteile"] = (
+        '<p align="center">\n  <img src="docs/images/stadtteile-ohne-rad.svg" width="800"\n'
+        f'       alt="Karte: {len(leer)} von {len(st)} Kölner Stadtteilen ohne ein einziges abgestelltes Rad, '
+        'orange hervorgehoben, daneben ihre Namen">\n</p>\n\n'
+        "<details>\n<summary>Tabellen: die 15 Stadtteile mit den meisten Rädern und alle Stadtbezirke</summary>\n\n"
         "**Die 15 Stadtteile mit den meisten Rädern**\n\n"
         + table(top_st, ["#", "Stadtteil", "Stadtbezirk", "Räder", "je km²"], ["r", "l", "l", "r", "r"])
-        + f"\n\nIn {leer} von 86 Stadtteilen steht gerade kein einziges Rad.\n\n"
-        + "**Nach Stadtbezirk**\n\n"
+        + "\n\n**Nach Stadtbezirk**\n\n"
         + table(bz, ["Stadtbezirk", "Räder", "Anteil", "je km²"], ["l", "r", "r", "r"])
+        + "\n\n</details>"
     )
 
     # --- Stunden --------------------------------------------------------------
@@ -283,4 +311,4 @@ def build(now: datetime | None = None) -> None:
     text = readme.read_text(encoding="utf-8")
     for name, body in blocks.items():
         text = replace_block(text, name, body)
-    readme.write_text(text, encoding="utf-8")
+    readme.write_text(bust_cache(text, img), encoding="utf-8")

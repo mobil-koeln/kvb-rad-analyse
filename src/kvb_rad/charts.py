@@ -176,59 +176,66 @@ def _label(out: list[str], x: float, y: float, s: str) -> None:
 
 # --- Karten ---------------------------------------------------------------------------------------
 
-MAP_W, MAP_H = 800, 520
-_MAP_BOX = (18, 58, 468, 444)  # x, y, w, h: Karte links
-_PX0, _PX1 = 512, 776          # rechtes Panel
+# Zwei Layouts: "wide" (Karte links, Panel rechts, 800 px) für eine Karte allein in voller Breite,
+# "tall" (Karte oben, Rangliste darunter, 400 px) für zwei Karten nebeneinander. Bei "tall" wird die Karte in
+# der README etwa 1:1 angezeigt, die Schrift bleibt lesbar.
+LAYOUTS = {
+    "wide": dict(w=800, h=520, box=(18, 58, 468, 444), x0=512, x1=776, hero_y=96, list_y=154, rows_y=178,
+                 row_h=30, n=8, labels=5, divider=True),
+    "tall": dict(w=400, h=712, box=(16, 122, 368, 322), x0=24, x1=376, hero_y=84, list_y=476, rows_y=502,
+                 row_h=27, n=5, labels=3, divider=False),
+}
 
 
-def _panel(out: list[str], hero_value: str, hero_label: str, list_title: str,
-           ranking: list[tuple[str, float]], legend: tuple[str, str, str], gamma: float = 1.0,
-           value_fmt=lambda v: de(v)) -> None:
-    """Rechtes Panel einer Kartenkarte: große Zahl, Rangliste mit Balken, Farblegende."""
-    x0, x1 = _PX0, _PX1
-    out.append(f'<line x1="{x0 - 20}" x2="{x0 - 20}" y1="60" y2="{MAP_H - 24}" stroke="{PANEL}"/>')
-    _hero(out, x0, hero_value, hero_label, 34, y=96)
-    out.append(_text(x0, 154, list_title.upper(), 11.5, MUTED, "700", spacing=1.1))
+def _panel(out: list[str], L: dict, hero_value: str, hero_label: str, list_title: str,
+           ranking: list[tuple[str, float]], legend: tuple[str, str, str], gamma: float = 1.0) -> None:
+    """Große Zahl, Rangliste mit Balken und Farblegende; rechts (wide) oder unter der Karte (tall)."""
+    x0, x1, h = L["x0"], L["x1"], L["h"]
+    if L["divider"]:
+        out.append(f'<line x1="{x0 - 20}" x2="{x0 - 20}" y1="60" y2="{h - 24}" stroke="{PANEL}"/>')
+    _hero(out, x0, hero_value, hero_label, 34 if L["divider"] else 32, y=L["hero_y"])
+    out.append(_text(x0, L["list_y"], list_title.upper(), 11.5, MUTED, "700", spacing=1.1))
+    ranking = ranking[:L["n"]]
     vmax = max([v for _, v in ranking] + [1e-9])
-    row_h = min(30, 270 / max(len(ranking), 1))
     for i, (name, v) in enumerate(ranking):
-        y = 178 + i * row_h
+        y = L["rows_y"] + i * L["row_h"]
         out.append(_text(x0, y, name, 12.5, TEXT2))
-        out.append(_text(x1, y, value_fmt(v), 12.5, TEXT, "700", "end"))
+        out.append(_text(x1, y, de(v), 12.5, TEXT, "700", "end"))
         out.append(f'<rect x="{x0}" y="{y + 6:.1f}" width="{x1 - x0}" height="5" rx="2.5" fill="{PANEL}"/>')
         w = (x1 - x0) * v / vmax
         if w > 0:
             out.append(f'<rect x="{x0}" y="{y + 6:.1f}" width="{max(w, 5):.1f}" height="5" rx="2.5" '
                        f'fill="{ramp(max((v / vmax) ** gamma, 0.25))}"/>')
     if not ranking:
-        out.append(_text(x0, 182, "Noch keine Daten", 12.5, FAINT, "600"))
+        out.append(_text(x0, L["rows_y"] + 4, "Noch keine Daten", 12.5, FAINT, "600"))
     lo, hi, caption = legend
-    out.append(_text(x0, MAP_H - 66, caption, 11.5, MUTED))
-    _legend_ramp(out, x0, MAP_H - 56, x1 - x0, lo, hi, "", gamma)
+    out.append(_text(x0, h - 66, caption, 11.5, MUTED))
+    _legend_ramp(out, x0, h - 56, x1 - x0, lo, hi, "", gamma)
 
 
 def choropleth(values: pd.Series, path: Path, title: str, meta: str, hero_value: str, hero_label: str,
-               legend: str, unit: str, list_title: str = "Die meisten", n_list: int = 8) -> None:
-    """Stadtteile eingefärbt von Weiß (keine) bis Rot (die meisten), daneben die Rangliste."""
+               legend: str, unit: str, list_title: str = "Die meisten", layout: str = "wide") -> None:
+    """Stadtteile eingefärbt von Weiß (keine) bis Rot (die meisten), dazu die Rangliste."""
+    L = LAYOUTS[layout]
     props, geoms = geo.load()
     v = values.reindex(props["nummer"]).fillna(0).to_numpy(dtype=float)
     vmax = max(v.max(), 1.0)
-    proj = _Proj(geo.city_outline().bounds, *_MAP_BOX)
-    out = _open(MAP_W, MAP_H, f"{title}: {hero_value} {hero_label}")
-    _header(out, MAP_W, title, meta)
+    proj = _Proj(geo.city_outline().bounds, *L["box"])
+    out = _open(L["w"], L["h"], f"{title}: {hero_value} {hero_label}")
+    _header(out, L["w"], title, meta)
     for g, val in zip(geoms, v):
         out.append(f'<path d="{_path(g, proj)}" fill="{ramp(val / vmax)}" stroke="{CARD}" '
                    f'stroke-width="0.7" stroke-opacity="0.5" stroke-linejoin="round"/>')
     for d in _bezirk_paths(proj):
         out.append(f'<path d="{d}" fill="none" stroke="{CARD}" stroke-width="2" stroke-linejoin="round"/>')
     order = np.argsort(-v, kind="stable")
-    for i in order[:5]:
+    for i in order[:L["labels"]]:
         if v[i] > 0:
             pt = geoms[i].representative_point()
             x, y = proj.xy(pt.x, pt.y)
             _label(out, float(x), float(y) + 4, props["name"].iloc[i])
-    ranking = [(props["name"].iloc[i], v[i]) for i in order[:n_list] if v[i] > 0]
-    _panel(out, hero_value, hero_label, list_title, ranking, ("0", f"{de(vmax)}{unit}", legend))
+    ranking = [(props["name"].iloc[i], v[i]) for i in order if v[i] > 0]
+    _panel(out, L, hero_value, hero_label, list_title, ranking, ("0", f"{de(vmax)}{unit}", legend))
     _write(out, path)
 
 
@@ -250,12 +257,14 @@ def _hex_cells(x: np.ndarray, y: np.ndarray, r: float) -> pd.Series:
 
 
 def density(lat, lng, path: Path, title: str, meta: str, bezirke: list[tuple[str, float]] | None = None,
-            r_px: float = 5.6) -> None:
+            layout: str = "wide") -> None:
     """Waben-Dichtekarte der abgestellten Räder: Stadtgebiet weiß, volle Waben rot (Wurzelskala),
     daneben die Räder je Stadtbezirk."""
+    L = LAYOUTS[layout]
     props, _ = geo.load()
     outline = geo.city_outline()
-    proj = _Proj(outline.bounds, *_MAP_BOX)
+    proj = _Proj(outline.bounds, *L["box"])
+    r_px = 5.6 * L["box"][2] / 468  # Wabe immer etwa 600 m breit
     lat = np.asarray(lat, float)
     lng = np.asarray(lng, float)
     inside = np.array([outline.intersects(Point(a, b)) for a, b in zip(lng, lat)], bool)
@@ -267,8 +276,8 @@ def density(lat, lng, path: Path, title: str, meta: str, bezirke: list[tuple[str
     def center(q: int, r: int) -> tuple[float, float]:
         return r_px * s3 * (q + r / 2), r_px * 1.5 * r
 
-    out = _open(MAP_W, MAP_H, f"{title}: dichteste Wabe {cmax} Räder")
-    _header(out, MAP_W, title, meta)
+    out = _open(L["w"], L["h"], f"{title}: dichteste Wabe {cmax} Räder")
+    _header(out, L["w"], title, meta)
     city = _path(outline, proj, 0.00008)
     out.append(f'<defs><clipPath id="stadt"><path d="{city}"/></clipPath></defs>')
     out.append(f'<path d="{city}" fill="#FFFFFF"/>')
@@ -291,7 +300,7 @@ def density(lat, lng, path: Path, title: str, meta: str, bezirke: list[tuple[str
         st = geo.assign(np.array([lat_h]), np.array([lng_h]))[0]
         name = dict(zip(props["nummer"], props["name"])).get(st, "")
     hex_m = s3 * r_px * proj.m_per_px()
-    _panel(out, de(cmax), "Räder in der dichtesten Wabe" + (f" ({name})" if name else ""),
+    _panel(out, L, de(cmax), "Räder in der dichtesten Wabe" + (f" ({name})" if name else ""),
            "Räder je Stadtbezirk", bezirke or [],
            ("0", f"{de(cmax)} Räder", f"Räder je Wabe (ca. {round(hex_m, -2):.0f} m, Wurzelskala)"), gamma=0.5)
     _write(out, path)
@@ -413,6 +422,87 @@ def overview_card(path: Path, stand: str, cols: list[tuple[str, str]], strip: li
         out.append(f'<rect x="{bx}" y="{by}" width="{bwid}" height="{bh}" rx="7" fill="{PANEL}"/>')
     out.append(_text(24, AT_H - 24, footer_left, 12, TEXT2))
     out.append(_text(AT_W - 24, AT_H - 24, footer_right, 12, MUTED, anchor="end"))
+    _write(out, path)
+
+
+ORANGE = "#FF8A1F"
+
+
+def empty_card(path: Path, empty: list[str], total: int, meta: str) -> None:
+    """Stadtteile ohne ein einziges abgestelltes Rad: links die Karte (leere Stadtteile orange),
+    rechts die Namen in einer Spalte."""
+    props, geoms = geo.load()
+    names = list(props["name"])
+    empty_set = set(empty)
+    max_rows = 24
+    shown = sorted(empty)[:max_rows] if len(empty) > max_rows else sorted(empty)
+    w = 800
+    h = max(520, 190 + 24 * (len(shown) + (1 if len(empty) > len(shown) else 0)) + 40)
+    box = (18, 58, 468, h - 82)
+    proj = _Proj(geo.city_outline().bounds, *box)
+    out = _open(w, h, f"{len(empty)} von {total} Stadtteilen ohne Rad: " + ", ".join(sorted(empty)))
+    _header(out, w, "Stadtteile ohne Rad", meta)
+    for name, g in zip(names, geoms):
+        fill = ORANGE if name in empty_set else PANEL
+        out.append(f'<path d="{_path(g, proj)}" fill="{fill}" stroke="{CARD}" stroke-width="0.8" stroke-linejoin="round"/>')
+    for d in _bezirk_paths(proj):
+        out.append(f'<path d="{d}" fill="none" stroke="{MUTED}" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round"/>')
+    out.append(f'<rect x="24" y="{h - 34}" width="10" height="10" rx="2" fill="{ORANGE}"/>')
+    out.append(_text(40, h - 25, "ohne Rad", 11.5, TEXT2))
+    out.append(f'<rect x="112" y="{h - 34}" width="10" height="10" rx="2" fill="{PANEL}" stroke="{MUTED}" stroke-width="0.6"/>')
+    out.append(_text(128, h - 25, "mit mindestens einem Rad", 11.5, TEXT2))
+
+    x0 = 512
+    out.append(f'<line x1="{x0 - 20}" x2="{x0 - 20}" y1="60" y2="{h - 24}" stroke="{PANEL}"/>')
+    out.append(f'<text x="{x0}" y="96" font-family="{FONT}" font-weight="800">'
+               f'<tspan font-size="34" fill="{ORANGE if empty else TEXT}">{len(empty)}</tspan>'
+               f'<tspan font-size="18" fill="{TEXT2}" dx="8">von {total}</tspan></text>')
+    out.append(_text(x0, 116, "Stadtteilen ohne ein einziges Rad", 12, MUTED))
+    out.append(_text(x0, 154, "OHNE RAD", 11.5, MUTED, "700", spacing=1.1))
+    for i, name in enumerate(shown):
+        y = 180 + i * 24
+        out.append(f'<circle cx="{x0 + 4}" cy="{y - 4}" r="3.5" fill="{ORANGE}"/>')
+        out.append(_text(x0 + 16, y, name, 12.5, TEXT2))
+    if len(empty) > len(shown):
+        out.append(_text(x0 + 16, 180 + len(shown) * 24, f"und {len(empty) - len(shown)} weitere", 12.5, MUTED))
+    if not empty:
+        out.append(_text(x0, 180, "In jedem Stadtteil steht ein Rad.", 12.5, TEXT2))
+    _write(out, path)
+
+
+TOP_W, TOP_H = 800, 372
+
+
+def top_bikes_card(path: Path, columns: list[tuple[str, str, int, list[tuple[str, float, int]]]], meta: str) -> None:
+    """Meistgefahrene Räder: je Zeitraum (Spalte) die Fahrten insgesamt und die fünf Räder mit den meisten
+    Kilometern Luftlinie. columns: (Titel, Untertitel, Fahrten, [(Rad, km, Fahrten), …])."""
+    out = _open(TOP_W, TOP_H, "Meistgefahrene Räder: " + "; ".join(
+        f"{t}: {rows[0][0]} mit {de(rows[0][1], 1)} km" if rows else f"{t}: keine Fahrten" for t, _, _, rows in columns))
+    _header(out, TOP_W, "Meistgefahrene Räder", meta)
+    gap = 28
+    cw = (TOP_W - 48 - gap * (len(columns) - 1)) / len(columns)
+    for c, (title, sub, trips, rows) in enumerate(columns):
+        x0 = 24 + c * (cw + gap)
+        x1 = x0 + cw
+        if c:
+            out.append(f'<line x1="{x0 - gap / 2:.1f}" x2="{x0 - gap / 2:.1f}" y1="62" y2="{TOP_H - 24}" stroke="{PANEL}"/>')
+        out.append(_text(x0, 70, title.upper(), 12, TEXT, "700", spacing=1.1))
+        out.append(_text(x0, 88, sub, 11.5, MUTED))
+        out.append(_text(x0, 130, de(trips), 30, TEXT, "800"))
+        out.append(_text(x0, 150, "Fahrten", 12, MUTED))
+        vmax = max([km for _, km, _ in rows] + [1e-9])
+        for i, (bike, km, n) in enumerate(rows[:5]):
+            y = 186 + i * 31
+            out.append(_text(x0, y, f"{i + 1}", 12, FAINT, "700"))
+            out.append(_text(x0 + 16, y, bike, 12.5, TEXT2, "600"))
+            out.append(_text(x1, y, f"{de(km, 1)} km", 12.5, TEXT, "700", "end"))
+            out.append(f'<rect x="{x0}" y="{y + 7}" width="{cw:.1f}" height="5" rx="2.5" fill="{PANEL}"/>')
+            out.append(f'<rect x="{x0}" y="{y + 7}" width="{max(cw * km / vmax, 5):.1f}" height="5" rx="2.5" '
+                       f'fill="{ramp(max(km / vmax, 0.3))}"/>')
+        if not rows:
+            out.append(_text(x0, 190, "Noch keine Fahrten", 12.5, FAINT, "600"))
+    out.append(_text(24, TOP_H - 16, "Kilometer Luftlinie aller erkannten Fahrten eines Rades; die Woche beginnt am Montag.",
+                     11.5, FAINT))
     _write(out, path)
 
 

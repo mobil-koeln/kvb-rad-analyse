@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timedelta, timezone
 
 from kvb_rad import collect, report, stats
@@ -31,6 +32,14 @@ def test_report_without_history(project):
     report.build(now=datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc))
     assert "Noch keine Fahrten erfasst" in (project / "README.md").read_text()
     assert (project / "docs" / "images" / "verlauf.svg").exists()
+
+
+def test_image_urls_carry_content_hash(project):
+    report.build(now=datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc))
+    text = (project / "README.md").read_text()
+    assert re.search(r'src="docs/images/karte-dichte\.svg\?v=[0-9a-f]{10}"', text)
+    again = report.bust_cache(text, project / "docs" / "images")
+    assert again == text  # erneuter Lauf ohne neue Grafik ändert die URL nicht
 
 
 def test_periods_start_on_monday():

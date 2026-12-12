@@ -16,7 +16,7 @@ diese Seite neu.
 ## Auf einen Blick
 
 <p align="center">
-  <img src="docs/images/auf-einen-blick.svg" width="800"
+  <img src="docs/images/auf-einen-blick.svg?v=a7db964256" width="800"
        alt="Übersichtskarte: Räder im Feed, Fahrten heute, gefahrene Strecke und Ø Tempo heute, dazu die Aufteilung der Räder auf Stationen und frei abgestellte Räder">
 </p>
 
@@ -45,9 +45,15 @@ diese Seite neu.
 
 ## Welche Räder fahren am meisten?
 
-Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die Kalenderwoche beginnt am Montag.
+<p align="center">
+  <img src="docs/images/top-raeder.svg?v=84446b97cd" width="800"
+       alt="Meistgefahrene Räder heute, diese Woche, diesen Monat und dieses Jahr: je Zeitraum die Zahl der Fahrten und die fünf Räder mit den meisten Kilometern Luftlinie">
+</p>
 
 <!-- generated:top -->
+<details>
+<summary>Top 10 je Zeitraum als Tabellen</summary>
+
 <table>
 <tr>
 <td valign="top">
@@ -126,41 +132,49 @@ Gezählt werden die Kilometer Luftlinie aller erkannten Fahrten eines Rades. Die
 </td>
 </tr>
 </table>
+
+</details>
 <!-- /generated:top -->
 
 ## Wo stehen die Räder?
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/karte-stadtteile.svg" width="100%"
-       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten), daneben die Stadtteile mit den meisten Rädern"></td>
-    <td width="50%"><img src="docs/images/karte-dichte.svg" width="100%"
-       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten), daneben die Räder je Stadtbezirk"></td>
+    <td width="50%"><img src="docs/images/karte-stadtteile.svg?v=fc718d4ea7" width="100%"
+       alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Weiß (keine) bis Rot (die meisten), darunter die Stadtteile mit den meisten Rädern"></td>
+    <td width="50%"><img src="docs/images/karte-dichte.svg?v=99589eaa75" width="100%"
+       alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Weiß (keine) bis Rot (die meisten), darunter die Stadtbezirke mit den meisten Rädern"></td>
   </tr>
 </table>
 
 <!-- generated:stadtteile -->
+<p align="center">
+  <img src="docs/images/stadtteile-ohne-rad.svg?v=f0ad26520b" width="800"
+       alt="Karte: 12 von 86 Kölner Stadtteilen ohne ein einziges abgestelltes Rad, orange hervorgehoben, daneben ihre Namen">
+</p>
+
+<details>
+<summary>Tabellen: die 15 Stadtteile mit den meisten Rädern und alle Stadtbezirke</summary>
+
 **Die 15 Stadtteile mit den meisten Rädern**
 
 | # | Stadtteil | Stadtbezirk | Räder | je km² |
 | ---: | :--- | :--- | ---: | ---: |
 | 1 | Mülheim | Mülheim | 161 | 22,5 |
 | 2 | Sülz | Lindenthal | 124 | 24,0 |
-| 3 | Nippes | Nippes | 122 | 40,7 |
-| 4 | Altstadt/Nord | Innenstadt | 122 | 49,4 |
+| 3 | Altstadt/Nord | Innenstadt | 122 | 49,4 |
+| 4 | Nippes | Nippes | 122 | 40,7 |
 | 5 | Zollstock | Rodenkirchen | 116 | 23,0 |
 | 6 | Ehrenfeld | Ehrenfeld | 93 | 24,6 |
 | 7 | Niehl | Nippes | 92 | 7,7 |
 | 8 | Lindenthal | Lindenthal | 91 | 11,9 |
 | 9 | Kalk | Kalk | 81 | 27,8 |
-| 10 | Deutz | Innenstadt | 77 | 14,5 |
-| 11 | Altstadt/Süd | Innenstadt | 77 | 33,3 |
+| 10 | Altstadt/Süd | Innenstadt | 77 | 33,3 |
+| 11 | Deutz | Innenstadt | 77 | 14,5 |
 | 12 | Neuehrenfeld | Ehrenfeld | 76 | 30,0 |
 | 13 | Neustadt/Süd | Innenstadt | 62 | 21,7 |
-| 14 | Bickendorf | Ehrenfeld | 59 | 25,6 |
-| 15 | Bilderstöckchen | Nippes | 59 | 15,8 |
-
-In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
+| 14 | Bilderstöckchen | Nippes | 59 | 15,8 |
+| 15 | Bickendorf | Ehrenfeld | 59 | 25,6 |
 
 **Nach Stadtbezirk**
 
@@ -175,17 +189,19 @@ In 12 von 86 Stadtteilen steht gerade kein einziges Rad.
 | Kalk | 229 | 9,4 % | 6,1 |
 | Porz | 81 | 3,3 % | 1,0 |
 | Chorweiler | 50 | 2,0 % | 0,7 |
+
+</details>
 <!-- /generated:stadtteile -->
 
 ## Wann wird gefahren?
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/fahrten-pro-stunde.svg" width="100%"
+    <td width="33%"><img src="docs/images/fahrten-pro-stunde.svg?v=942dee28b9" width="100%"
        alt="Balkendiagramm: begonnene Fahrten je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
-    <td width="33%"><img src="docs/images/distanz-pro-stunde.svg" width="100%"
+    <td width="33%"><img src="docs/images/distanz-pro-stunde.svg?v=b9d3e804e0" width="100%"
        alt="Balkendiagramm: durchschnittliche Strecke einer Fahrt in Metern je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
-    <td width="33%"><img src="docs/images/geschwindigkeit-pro-stunde.svg" width="100%"
+    <td width="33%"><img src="docs/images/geschwindigkeit-pro-stunde.svg?v=1a9ae600a9" width="100%"
        alt="Balkendiagramm: durchschnittliche Geschwindigkeit in km/h je Stunde heute, mit dem Durchschnitt der Vortage als helle Marke"></td>
   </tr>
 </table>
@@ -234,48 +250,54 @@ Noch keine Vortage erfasst.
 ## Wohin wird gefahren?
 
 <p align="center">
-  <img src="docs/images/karte-fahrten.svg" width="800"
+  <img src="docs/images/karte-fahrten.svg?v=34384bfa57" width="800"
        alt="Karte der Kölner Stadtteile, eingefärbt nach der Zahl der dort begonnenen Fahrten in den letzten 30 Tagen">
 </p>
 
-**Häufigste Verbindungen zwischen zwei Stadtteilen** (letzte 30 Tage, beide Richtungen zusammen)
+<details>
+<summary>Häufigste Verbindungen zwischen zwei Stadtteilen (letzte 30 Tage, beide Richtungen zusammen)</summary>
 
 <!-- generated:verbindungen -->
 | # | Verbindung | Fahrten | Ø km |
 | ---: | :--- | ---: | ---: |
 | 1 | Humboldt/Gremberg ↔ Kalk | 3 | 0,5 |
-| 2 | Lindenthal ↔ Neustadt/Süd | 3 | 1,0 |
-| 3 | Ehrenfeld ↔ Neuehrenfeld | 3 | 0,4 |
-| 4 | Altstadt/Nord ↔ Altstadt/Süd | 2 | 0,7 |
-| 5 | Altstadt/Nord ↔ Nippes | 2 | 2,5 |
-| 6 | Junkersdorf ↔ Müngersdorf | 2 | 1,3 |
-| 7 | Bickendorf ↔ Ossendorf | 1 | 0,9 |
-| 8 | Altstadt/Nord ↔ Neustadt/Nord | 1 | 1,1 |
-| 9 | Ehrenfeld ↔ Lindenthal | 1 | 2,1 |
-| 10 | Deutz ↔ Nippes | 1 | 2,9 |
+| 2 | Ehrenfeld ↔ Neuehrenfeld | 3 | 0,4 |
+| 3 | Lindenthal ↔ Neustadt/Süd | 3 | 1,0 |
+| 4 | Junkersdorf ↔ Müngersdorf | 2 | 1,3 |
+| 5 | Altstadt/Nord ↔ Altstadt/Süd | 2 | 0,7 |
+| 6 | Altstadt/Nord ↔ Nippes | 2 | 2,5 |
+| 7 | Deutz ↔ Nippes | 1 | 2,9 |
+| 8 | Ehrenfeld ↔ Lindenthal | 1 | 2,1 |
+| 9 | Braunsfeld ↔ Ehrenfeld | 1 | 2,0 |
+| 10 | Ehrenfeld ↔ Neustadt/Süd | 1 | 2,5 |
 <!-- /generated:verbindungen -->
 
-**Am längsten unbewegt** (Räder, die gerade im Feed stehen; gemessen seit Beginn der Aufzeichnung)
+</details>
+
+<details>
+<summary>Am längsten unbewegt (Räder, die gerade im Feed stehen; gemessen seit Beginn der Aufzeichnung)</summary>
 
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `225054` | Mülheim | 24 min |
-| 2 | `225056` | Neustadt/Nord | 24 min |
-| 3 | `225057` | Neuehrenfeld | 24 min |
-| 4 | `225058` | Mülheim | 24 min |
-| 5 | `225061` | Humboldt/Gremberg | 24 min |
-| 6 | `225064` | Niehl | 24 min |
-| 7 | `225066` | Mülheim | 24 min |
-| 8 | `225067` | Nippes | 24 min |
-| 9 | `225044` | Altstadt/Süd | 24 min |
-| 10 | `225045` | Ehrenfeld | 24 min |
+| 1 | `29852` | Bickendorf | 27 min |
+| 2 | `223800` | Raderberg | 27 min |
+| 3 | `223791` | Neustadt/Süd | 27 min |
+| 4 | `223792` | Müngersdorf | 27 min |
+| 5 | `223795` | Sülz | 27 min |
+| 6 | `223796` | Anna-Lindh-Str. | 27 min |
+| 7 | `223797` | Sülz | 27 min |
+| 8 | `223798` | Sülz | 27 min |
+| 9 | `223799` | Neuehrenfeld | 27 min |
+| 10 | `223803` | Bilderstöckchen | 27 min |
 <!-- /generated:standzeit -->
+
+</details>
 
 ## Verlauf
 
 <p align="center">
-  <img src="docs/images/verlauf.svg" width="800" alt="Balkendiagramm: erkannte Fahrten je Tag">
+  <img src="docs/images/verlauf.svg?v=d72401713a" width="800" alt="Balkendiagramm: erkannte Fahrten je Tag">
 </p>
 
 <!-- generated:verlauf -->
