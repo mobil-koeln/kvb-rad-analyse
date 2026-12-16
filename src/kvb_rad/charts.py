@@ -421,9 +421,12 @@ def overview_card(path: Path, stand: str, cols: list[tuple[str, str]], strip: li
     _header(out, AT_W, "KVB-Rad · Köln", stand)
     cw = (AT_W - 48) / len(cols)
     for i, (value, label) in enumerate(cols):
-        _hero(out, 24 + i * cw, value, label, 34, y=90)
+        x = 24 + i * cw
+        if i == len(cols) - 1:
+            x += 28  # die Strecke davor braucht mehr Platz („24.106 km“), das Tempo weniger
+        _hero(out, x, value, label, 34, y=90)
         if i:
-            lx = 24 + i * cw - 18
+            lx = x - 18
             out.append(f'<line x1="{lx:.1f}" x2="{lx:.1f}" y1="60" y2="114" stroke="{PANEL}"/>')
     bx, by, bwid, bh, gap = 24, 138, AT_W - 48, 30, 3
     total = sum(s[1] for s in strip)
