@@ -1,7 +1,7 @@
 # KVB-Rad Analyse · Köln
 
 <!-- generated:lastrun -->
-<p align="center"><img src="https://img.shields.io/badge/Stand-21.%20Dezember%202026%2C%2012%3A25%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 21. Dezember 2026, 12:25 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.228-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.228"> <img src="https://img.shields.io/badge/Fahrten%20heute-3.996-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 3.996"></p>
+<p align="center"><img src="https://img.shields.io/badge/Stand-21.%20Dezember%202026%2C%2012%3A30%20Uhr-E2001A?style=for-the-badge&labelColor=111111" alt="Stand: 21. Dezember 2026, 12:30 Uhr"> <img src="https://img.shields.io/badge/R%C3%A4der%20im%20Feed-2.228-333333?style=for-the-badge&labelColor=111111" alt="Räder im Feed: 2.228"> <img src="https://img.shields.io/badge/Fahrten%20heute-4.070-333333?style=for-the-badge&labelColor=111111" alt="Fahrten heute: 4.070"></p>
 <!-- /generated:lastrun -->
 
 Ein offenes Datenprodukt zu den **KVB-Rädern in Köln**. Alle fünf Minuten liest eine Pipeline den
@@ -18,7 +18,7 @@ diese Seite neu.
 ## Auf einen Blick
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/auf-einen-blick.svg" width="800"
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/auf-einen-blick.svg" width="800"
        alt="Übersichtskarte: Räder im Feed, Fahrten heute, gefahrene Strecke und Ø Tempo heute, dazu die Aufteilung der Räder auf Stationen und frei abgestellte Räder">
 </p>
 
@@ -29,18 +29,18 @@ diese Seite neu.
 | Kennzahl | Wert |
 | :--- | ---: |
 | Räder im Feed (abgestellt, nicht in Fahrt) | 2.228 |
-| … davon an einer Station | 775 |
-| … davon frei im Stadtgebiet abgestellt | 1.453 |
+| … davon an einer Station | 769 |
+| … davon frei im Stadtgebiet abgestellt | 1.459 |
 | … davon außerhalb der Kölner Stadtgrenze | 49 |
-| Fahrten heute | 3.996 |
-| Bewegte Räder heute | 1.340 |
-| Gefahrene Strecke heute (Luftlinie) | 6.210,7 km |
-| Ø Strecke je Fahrt heute (Luftlinie) | 1.554 m |
+| Fahrten heute | 4.070 |
+| Bewegte Räder heute | 1.350 |
+| Gefahrene Strecke heute (Luftlinie) | 6.308,1 km |
+| Ø Strecke je Fahrt heute (Luftlinie) | 1.550 m |
 | Typische Fahrzeit heute (Median, geschätzt) | 10 min |
 | Ø Geschwindigkeit heute (Luftlinie) | 8,6 km/h |
 | Ø Geschwindigkeit letzte 7 Tage (Luftlinie) | 6,8 km/h |
-| Fahrten seit Beginn (12. Dezember 2026) | 128.933 |
-| Abrufe des Live-Feeds | 2.677 |
+| Fahrten seit Beginn (12. Dezember 2026) | 129.007 |
+| Abrufe des Live-Feeds | 2.678 |
 <!-- /generated:kennzahlen -->
 
 </details>
@@ -48,7 +48,7 @@ diese Seite neu.
 ## Welche Räder fahren am meisten?
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/top-raeder.svg" width="800"
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/top-raeder.svg" width="800"
        alt="Meistgefahrene Räder heute, diese Woche, diesen Monat und dieses Jahr: je Zeitraum die Zahl der Fahrten und die fünf Räder mit den meisten Kilometern Luftlinie">
 </p>
 
@@ -73,7 +73,7 @@ diese Seite neu.
 | 7 | `224562` | 7 | 15,3 | 4,8 |
 | 8 | `220401` | 6 | 15,2 | 4,8 |
 | 9 | `222330` | 4 | 15,1 | 5,1 |
-| 10 | `222160` | 6 | 14,9 | 4,4 |
+| 10 | `224457` | 9 | 15,0 | 3,9 |
 
 </td>
 <td valign="top">
@@ -91,7 +91,7 @@ diese Seite neu.
 | 7 | `224562` | 7 | 15,3 | 4,8 |
 | 8 | `220401` | 6 | 15,2 | 4,8 |
 | 9 | `222330` | 4 | 15,1 | 5,1 |
-| 10 | `222160` | 6 | 14,9 | 4,4 |
+| 10 | `224457` | 9 | 15,0 | 3,9 |
 
 </td>
 </tr>
@@ -142,16 +142,16 @@ diese Seite neu.
 
 <table>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/karte-stadtteile.svg" width="100%"
+    <td width="50%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/karte-stadtteile.svg" width="100%"
        alt="Karte der 86 Kölner Stadtteile, eingefärbt nach der Zahl der dort abgestellten KVB-Räder, von Dunkelgrau (keine) bis Rot (die meisten), darunter die Stadtteile mit den meisten Rädern"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/karte-dichte.svg" width="100%"
+    <td width="50%"><img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/karte-dichte.svg" width="100%"
        alt="Dichtekarte der abgestellten KVB-Räder in Köln in Waben, von Dunkelgrau (keine) bis Rot (die meisten), darunter die Stadtbezirke mit den meisten Rädern"></td>
   </tr>
 </table>
 
 <!-- generated:stadtteile -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/stadtteile-ohne-rad.svg" width="800"
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/stadtteile-ohne-rad.svg" width="800"
        alt="Karte: 11 von 86 Kölner Stadtteilen ohne ein einziges abgestelltes Rad, orange hervorgehoben, daneben ihre Namen">
 </p>
 
@@ -162,34 +162,34 @@ diese Seite neu.
 
 | # | Stadtteil | Stadtbezirk | Räder | je km² |
 | ---: | :--- | :--- | ---: | ---: |
-| 1 | Altstadt/Nord | Innenstadt | 202 | 81,8 |
-| 2 | Ehrenfeld | Ehrenfeld | 120 | 31,7 |
-| 3 | Mülheim | Mülheim | 116 | 16,2 |
-| 4 | Lindenthal | Lindenthal | 115 | 15,1 |
-| 5 | Deutz | Innenstadt | 101 | 19,1 |
+| 1 | Altstadt/Nord | Innenstadt | 200 | 81,0 |
+| 2 | Ehrenfeld | Ehrenfeld | 122 | 32,2 |
+| 3 | Mülheim | Mülheim | 122 | 17,0 |
+| 4 | Lindenthal | Lindenthal | 117 | 15,3 |
+| 5 | Deutz | Innenstadt | 103 | 19,4 |
 | 6 | Niehl | Nippes | 95 | 7,9 |
-| 7 | Neustadt/Nord | Innenstadt | 84 | 24,3 |
-| 8 | Sülz | Lindenthal | 78 | 15,1 |
-| 9 | Altstadt/Süd | Innenstadt | 78 | 33,7 |
-| 10 | Kalk | Kalk | 76 | 26,1 |
+| 7 | Altstadt/Süd | Innenstadt | 80 | 34,6 |
+| 8 | Neustadt/Nord | Innenstadt | 78 | 22,5 |
+| 9 | Kalk | Kalk | 77 | 26,5 |
+| 10 | Sülz | Lindenthal | 77 | 14,9 |
 | 11 | Ossendorf | Ehrenfeld | 73 | 10,7 |
-| 12 | Bickendorf | Ehrenfeld | 59 | 25,6 |
-| 13 | Neustadt/Süd | Innenstadt | 52 | 18,2 |
-| 14 | Nippes | Nippes | 52 | 17,3 |
-| 15 | Höhenhaus | Mülheim | 47 | 9,1 |
+| 12 | Bickendorf | Ehrenfeld | 58 | 25,1 |
+| 13 | Neustadt/Süd | Innenstadt | 55 | 19,2 |
+| 14 | Nippes | Nippes | 51 | 17,0 |
+| 15 | Poll | Porz | 47 | 9,1 |
 
 **Nach Stadtbezirk**
 
 | Stadtbezirk | Räder | Anteil | je km² |
 | :--- | ---: | ---: | ---: |
-| Innenstadt | 517 | 23,7 % | 31,5 |
-| Ehrenfeld | 315 | 14,5 % | 13,1 |
-| Lindenthal | 304 | 14,0 % | 7,3 |
-| Mülheim | 291 | 13,4 % | 5,5 |
-| Nippes | 256 | 11,7 % | 8,1 |
-| Kalk | 222 | 10,2 % | 5,9 |
-| Rodenkirchen | 135 | 6,2 % | 2,5 |
-| Porz | 90 | 4,1 % | 1,1 |
+| Innenstadt | 516 | 23,7 % | 31,4 |
+| Ehrenfeld | 319 | 14,6 % | 13,2 |
+| Lindenthal | 302 | 13,9 % | 7,3 |
+| Mülheim | 296 | 13,6 % | 5,6 |
+| Nippes | 251 | 11,5 % | 8,0 |
+| Kalk | 223 | 10,2 % | 5,9 |
+| Rodenkirchen | 132 | 6,1 % | 2,4 |
+| Porz | 91 | 4,2 % | 1,2 |
 | Chorweiler | 49 | 2,2 % | 0,7 |
 
 </details>
@@ -198,7 +198,7 @@ diese Seite neu.
 ## Wann wird gefahren?
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/wann-gefahren.svg" width="800"
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/wann-gefahren.svg" width="800"
        alt="Drei Balkendiagramme untereinander auf einer gemeinsamen Stundenachse: begonnene Fahrten, Ø Strecke je Fahrt und Ø Geschwindigkeit je Stunde heute, jeweils mit dem Durchschnitt der Vortage als helle Marke">
 </p>
 
@@ -206,7 +206,7 @@ Die Geschwindigkeit ist Luftlinie geteilt durch die geschätzte Fahrzeit. Weil e
 Luftlinie, liegt die tatsächliche Fahrgeschwindigkeit etwas höher.
 
 <!-- generated:stunden -->
-Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.554 m** Luftlinie, Ø Geschwindigkeit: **8,6 km/h**.
+Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.550 m** Luftlinie, Ø Geschwindigkeit: **8,6 km/h**.
 
 <details>
 <summary>Tabelle: Fahrten, Ø Strecke und Ø Geschwindigkeit je Stunde</summary>
@@ -226,8 +226,8 @@ Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.554 m
 | 08–09 Uhr | 659 | 623,7 | 1.569 | 1.668 | 8,9 | 7,4 |
 | 09–10 Uhr | 664 | 627,3 | 1.626 | 1.633 | 8,6 | 7,6 |
 | 10–11 Uhr | 609 | 521,7 | 1.535 | 1.565 | 8,3 | 7,4 |
-| 11–12 Uhr | 642 | 651,6 | 1.545 | 1.545 | 8,4 | 6,8 |
-| 12–13 Uhr | 229 | 759,7 | 997 | 1.520 | 8,5 | 7,0 |
+| 11–12 Uhr | 647 | 651,6 | 1.558 | 1.545 | 8,3 | 6,8 |
+| 12–13 Uhr | 298 | 759,7 | 1.038 | 1.520 | 8,5 | 7,0 |
 | 13–14 Uhr | 0 | 918,0 | – | 1.523 | – | 6,7 |
 | 14–15 Uhr | 0 | 871,9 | – | 1.582 | – | 7,1 |
 | 15–16 Uhr | 0 | 990,2 | – | 1.593 | – | 6,6 |
@@ -246,7 +246,7 @@ Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.554 m
 ## Wohin wird gefahren?
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/karte-fahrten.svg" width="800"
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/karte-fahrten.svg" width="800"
        alt="Karte der Kölner Stadtteile, eingefärbt nach der Zahl der dort begonnenen Fahrten in den letzten 30 Tagen">
 </p>
 
@@ -256,16 +256,16 @@ Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.554 m
 <!-- generated:verbindungen -->
 | # | Verbindung | Fahrten | Ø km |
 | ---: | :--- | ---: | ---: |
-| 1 | Lindenthal ↔ Neustadt/Süd | 3488 | 1,5 |
+| 1 | Lindenthal ↔ Neustadt/Süd | 3490 | 1,5 |
 | 2 | Lindenthal ↔ Sülz | 3345 | 1,2 |
-| 3 | Altstadt/Nord ↔ Neustadt/Nord | 3282 | 1,1 |
-| 4 | Altstadt/Süd ↔ Neustadt/Süd | 3107 | 1,1 |
-| 5 | Neustadt/Süd ↔ Sülz | 2925 | 1,6 |
-| 6 | Ehrenfeld ↔ Neuehrenfeld | 2436 | 1,1 |
-| 7 | Ehrenfeld ↔ Neustadt/Nord | 2378 | 1,8 |
-| 8 | Altstadt/Nord ↔ Altstadt/Süd | 2106 | 1,2 |
+| 3 | Altstadt/Nord ↔ Neustadt/Nord | 3284 | 1,1 |
+| 4 | Altstadt/Süd ↔ Neustadt/Süd | 3109 | 1,1 |
+| 5 | Neustadt/Süd ↔ Sülz | 2927 | 1,6 |
+| 6 | Ehrenfeld ↔ Neuehrenfeld | 2437 | 1,1 |
+| 7 | Ehrenfeld ↔ Neustadt/Nord | 2379 | 1,8 |
+| 8 | Altstadt/Nord ↔ Altstadt/Süd | 2107 | 1,2 |
 | 9 | Neustadt/Nord ↔ Neustadt/Süd | 2057 | 1,7 |
-| 10 | Ehrenfeld ↔ Lindenthal | 2021 | 2,2 |
+| 10 | Ehrenfeld ↔ Lindenthal | 2022 | 2,2 |
 <!-- /generated:verbindungen -->
 
 </details>
@@ -276,16 +276,16 @@ Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.554 m
 <!-- generated:standzeit -->
 | # | Rad | Ort (Station oder Stadtteil) | steht seit |
 | ---: | :--- | :--- | ---: |
-| 1 | `225039` | Lindenthal | 9,2 Tage |
-| 2 | `224205` | Flittard (H) | 9,2 Tage |
-| 3 | `220893` | Birkenweg (H) | 9,2 Tage |
-| 4 | `224219` | Teufelsbergstraße/Kallbergstraße | 9,2 Tage |
-| 5 | `224208` | Flittard (H) | 9,2 Tage |
-| 6 | `224300` | (H) Auguste-Kowalski-Str. | 9,2 Tage |
-| 7 | `220690` | Birkenweg (H) | 9,2 Tage |
-| 8 | `220746` | Bensberger Marktweg / Penningsfelder Weg | 9,2 Tage |
-| 9 | `220705` | Bhf Stümpen - KVB | 9,2 Tage |
-| 10 | `224379` | Klettenberg | 9,2 Tage |
+| 1 | `225035` | (H) Humboldtstr | 9,2 Tage |
+| 2 | `225039` | Lindenthal | 9,2 Tage |
+| 3 | `29852` | Bickendorf | 9,2 Tage |
+| 4 | `224046` | Klinik Merheim | 9,2 Tage |
+| 5 | `221415` | (H) Auguste-Kowalski-Str. | 9,2 Tage |
+| 6 | `221359` | Klinik Merheim | 9,2 Tage |
+| 7 | `224144` | Lindweiler | 9,2 Tage |
+| 8 | `224142` | Mengenich, Heinrich-Mann-Straße | 9,2 Tage |
+| 9 | `224127` | Aldi Sürth | 9,2 Tage |
+| 10 | `224913` | Birkenweg (H) | 9,2 Tage |
 <!-- /generated:standzeit -->
 
 </details>
@@ -293,13 +293,13 @@ Meiste Fahrten heute: **09–10 Uhr** (664 Fahrten). Ø Strecke heute: **1.554 m
 ## Verlauf
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/790ecc42c845b142f63f9e58fdff8dbda758f138/docs/images/verlauf.svg" width="800" alt="Balkendiagramm: erkannte Fahrten je Tag">
+  <img src="https://raw.githubusercontent.com/mobil-koeln/kvb-rad-analyse/56dc462e8162f7f8f18624e17f6d19a191c11733/docs/images/verlauf.svg" width="800" alt="Balkendiagramm: erkannte Fahrten je Tag">
 </p>
 
 <!-- generated:verlauf -->
 | Tag | Fahrten | km | Umsetzungen | Ø Räder im Feed | Abrufe |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Mo 21.12. | 3.996 | 6.210,7 | 98 | 2.319 | 151 |
+| Mo 21.12. | 4.070 | 6.308,1 | 98 | 2.318 | 152 |
 | So 20.12. | 10.581 | 18.290,3 | 120 | 2.271 | 293 |
 | Sa 19.12. | 12.631 | 20.274,4 | 90 | 2.242 | 294 |
 | Fr 18.12. | 16.803 | 26.846,2 | 99 | 2.271 | 291 |
